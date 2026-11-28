@@ -24,6 +24,7 @@
 
 - One fixed brand theme: orange `#F27534` gradient with ivory cards, logo blue `#087fae` and cyan `#00bfd6`. Product identity/palette: shared/config/product.json. API paths/validation/types: shared/contracts. Navigation tree: frontend/src/config/navigation.ts. Header/logo/menu styles: styles/navigation.css. Keep five root section IDs and the separate symbol, name and tagline. No light/dark toggle.
 - Typography metrics/fonts: frontend/src/theme/typography.ts; script-aware sizing/spacing: styles/typography.css. Keep Myanmar's smaller heading scale and zero Latin tracking; retain at least 16px form text. Read IMAGE_EDITS.md before changing the original-logo cutout or portraits. The owner's supplied JPEG and earlier assets must remain unchanged.
+- Clean section URLs and legacy aliases: shared/config/sections.json. Keep the complete single-page layout while navigating to `/`, `/about-us`, `/services`, `/resources` and `/contact-us`. Old hash links must migrate without leaving a fragment in the address bar. Do not reintroduce hash redirects in the Vercel generator or hardcode separate section paths in UI components.
 - Avoid flex gap, aspect-ratio, dynamic viewport units, CSS colour mixing and required backdrop-filter. Use existing grid/flex fallbacks and 16px form text.
 - Do not add a production auth bypass or default password. Admin writes must stay authenticated.
 - New posts should use Markdown; WordPress HTML must continue to pass through DOMPurify.

@@ -1,0 +1,14 @@
+{
+  "paths": {
+    "home": "/",
+    "about": "/about-us",
+    "services": "/services",
+    "resources": "/resources",
+    "contact": "/contact-us"
+  },
+  "aliases": {
+    "/home": "/",
+    "/news": "/resources",
+    "/publications/": "/resources"
+  }
+}

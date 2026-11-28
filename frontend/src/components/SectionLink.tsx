@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { LinkProps } from 'react-router-dom';
-import { scrollToSection } from '../lib/sections';
+import { scrollToSection, sectionForPath, sectionPaths } from '../lib/sections';
 import type { SectionId } from '../lib/sections';
 
 type Props = Omit<LinkProps, 'to'> & { section: SectionId };
@@ -14,7 +14,7 @@ export const SectionLink = forwardRef<HTMLAnchorElement, Props>(function Section
     <Link
       ref={ref}
       {...props}
-      to={`/#${section}`}
+      to={sectionPaths[section]}
       onClick={(event) => {
         onClick?.(event);
         if (
@@ -23,11 +23,12 @@ export const SectionLink = forwardRef<HTMLAnchorElement, Props>(function Section
           event.metaKey ||
           event.ctrlKey ||
           event.shiftKey ||
-          event.altKey
+          event.altKey ||
+          (props.target && props.target !== '_self')
         )
           return;
         // Clicking Home (or the current section) again must still move the viewport.
-        if (location.pathname === '/' && location.hash === `#${section}`) {
+        if (sectionForPath(location.pathname) === section && !location.hash) {
           event.preventDefault();
           scrollToSection(section);
         }

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import content from '../../shared/content/wordpress.json' with { type: 'json' };
 import { postInput, contactInput } from '../../shared/contracts/content.js';
 import {
@@ -7,6 +8,13 @@ import {
   navigationItems,
   type NavigationItem,
 } from '../../frontend/src/config/navigation.js';
+import {
+  canonicalSectionPath,
+  sectionForPath,
+  sectionPaths,
+  sectionAliases,
+  scrollToSection,
+} from '../../frontend/src/lib/sections.js';
 
 test('the shared contact contract trims input and rejects invalid or oversized messages', () => {
   const contact = {
@@ -52,7 +60,7 @@ test('all legacy submenu destinations exist and the shared navigation has no dup
   const items = flatten(navigation);
   assert.equal(new Set(items.map((item) => item.id)).size, items.length);
   const destinations = items.flatMap((item) =>
-    item.section ? [`/#${item.section}`] : item.path ? [item.path] : [],
+    item.section ? [sectionPaths[item.section]] : item.path ? [item.path] : [],
   );
   assert.equal(new Set(destinations).size, destinations.length);
   const originalPages = new Set(content.pages.map((page) => `/${page.slug}`));
@@ -79,4 +87,99 @@ test('all legacy submenu destinations exist and the shared navigation has no dup
   );
   assert.equal(navigationItems(['about'])[0]?.section, 'about');
   assert.throws(() => navigationItems(['missing']), /Unknown navigation/);
+});
+
+test('single-page sections expose clean, reloadable URLs and migrate existing hash bookmarks', () => {
+  assert.deepEqual(sectionPaths, {
+    home: '/',
+    about: '/about-us',
+    services: '/services',
+    resources: '/resources',
+    contact: '/contact-us',
+  });
+  for (const [id, path] of Object.entries(sectionPaths)) {
+    assert.equal(path.includes('#'), false);
+    assert.equal(sectionForPath(path), id);
+    assert.equal(canonicalSectionPath('/', `#${id}`), path);
+    assert.equal(canonicalSectionPath(path), path);
+  }
+  assert.equal(canonicalSectionPath('/services/', '#contact'), '/contact-us');
+  assert.equal(canonicalSectionPath('/services/', '#unknown'), '/services');
+  assert.equal(canonicalSectionPath('/services/'), '/services');
+  for (const path of [
+    '/admin',
+    '/resources/library',
+    '/resources/research-update',
+    '/credentials',
+  ]) {
+    assert.equal(sectionForPath(path), undefined);
+    assert.equal(canonicalSectionPath(path, '#services'), undefined);
+  }
+  for (const destination of Object.values(sectionAliases)) {
+    assert.ok(Object.values(sectionPaths).includes(destination));
+    assert.equal(destination.includes('#'), false);
+  }
+});
+
+test('deployment preserves clean section URLs, legacy aliases and article rewrites', () => {
+  const config = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
+  const redirects = config.redirects as { source: string; destination: string }[];
+  assert.ok(redirects.every((redirect) => !redirect.destination.includes('#')));
+  for (const path of Object.values(sectionPaths)) {
+    assert.ok(
+      !redirects.some((redirect) => redirect.source === path),
+      `Canonical route redirects: ${path}`,
+    );
+  }
+  for (const [source, destination] of Object.entries(sectionAliases)) {
+    assert.ok(
+      redirects.some(
+        (redirect) => redirect.source === source && redirect.destination === destination,
+      ),
+    );
+  }
+  assert.ok(
+    config.rewrites.some(
+      (rewrite: { source: string; destination: string }) =>
+        rewrite.source === '/resources/:slug' && rewrite.destination === '/api/article?slug=:slug',
+    ),
+  );
+});
+
+test('section scrolling keeps sticky-header offsets, repeat Home, reduced motion and old-browser fallback', () => {
+  const originalWindow = globalThis.window;
+  const originalDocument = globalThis.document;
+  const scrolls: unknown[][] = [];
+  let reduced = false;
+  let legacyBrowser = false;
+  globalThis.window = {
+    pageYOffset: 200,
+    matchMedia: () => ({ matches: reduced }),
+    scrollTo: (...args: unknown[]) => {
+      if (legacyBrowser && typeof args[0] === 'object')
+        throw new TypeError('Unsupported scroll options');
+      scrolls.push(args);
+    },
+  } as unknown as Window & typeof globalThis;
+  globalThis.document = {
+    getElementById: () => ({ getBoundingClientRect: () => ({ top: 500 }) }),
+    querySelector: () => ({ getBoundingClientRect: () => ({ height: 110 }) }),
+  } as unknown as Document;
+  try {
+    scrollToSection('services');
+    assert.deepEqual(scrolls.pop(), [{ top: 572, behavior: 'smooth' }]);
+    reduced = true;
+    scrollToSection('contact');
+    assert.deepEqual(scrolls.pop(), [{ top: 572, behavior: 'auto' }]);
+    scrollToSection('home');
+    assert.deepEqual(scrolls.pop(), [{ top: 0, behavior: 'auto' }]);
+    legacyBrowser = true;
+    scrollToSection('services');
+    assert.deepEqual(scrolls.pop(), [0, 572]);
+  } finally {
+    if (originalWindow) globalThis.window = originalWindow;
+    else Reflect.deleteProperty(globalThis, 'window');
+    if (originalDocument) globalThis.document = originalDocument;
+    else Reflect.deleteProperty(globalThis, 'document');
+  }
 });

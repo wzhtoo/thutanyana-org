@@ -9,7 +9,7 @@ A local administrator was created on the user's request. Its password is stored 
 
 The frontend preview is running. The execution approval review rejected automatic backend startup with the generic reason `blocked by policy`, including after restricting development API binding to `127.0.0.1`. No authentication bypass was added.
 
-The latest public preview is a single continuous page. Its primary sections are `/#home`, `/#about`, `/#services`, `/#resources` and `/#contact`. Old core page URLs route to these sections. The frontend was restarted as a hidden background process, with its process ID and logs under ignored `.local` files.
+The latest public preview is a single continuous page with clean section URLs: `/`, `/about-us`, `/services`, `/resources` and `/contact-us`. Old hash URLs automatically change to their matching clean path. Direct loads and browser history keep section scrolling. The frontend was restarted as a hidden background process on port 5188, with its process ID and logs under ignored `.local` files.
 
 The current revision uses one orange-gradient brand theme, an enlarged separate logo/wordmark/tagline and restored original submenu groups. Light/dark switching has been removed, including old saved theme preferences. About uses versioned edited portraits; originals and edit prompts are documented in `IMAGE_EDITS.md`. Refresh with Ctrl+F5 to load the latest revision.
 

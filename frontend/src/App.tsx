@@ -5,6 +5,7 @@ import { PublicLayout } from './layouts/PublicLayout';
 import { HomePage } from './pages/HomePage';
 import { ResourcesPage, ArticlePage } from './pages/ResourcesPage';
 import { ContentPage } from './pages/ContentPage';
+import { sectionAliases, sectionIds, sectionPaths } from './lib/sections';
 const AdminLayout = lazy(() =>
   import('./admin/AdminLayout').then((m) => ({ default: m.AdminLayout })),
 );
@@ -25,14 +26,16 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="home" element={<Navigate to="/#home" replace />} />
-          <Route path="about-us" element={<Navigate to="/#about" replace />} />
-          <Route path="services" element={<Navigate to="/#services" replace />} />
-          <Route path="resources" element={<Navigate to="/#resources" replace />} />
+          {sectionIds
+            .filter((id) => id !== 'home')
+            .map((id) => (
+              <Route key={id} path={sectionPaths[id].slice(1)} element={<HomePage />} />
+            ))}
+          {Object.entries(sectionAliases).map(([path, to]) => (
+            <Route key={path} path={path.slice(1)} element={<Navigate to={to} replace />} />
+          ))}
           <Route path="resources/library" element={<ResourcesPage />} />
-          <Route path="news" element={<Navigate to="/#resources" replace />} />
           <Route path="resources/:slug" element={<ArticlePage />} />
-          <Route path="contact-us" element={<Navigate to="/#contact" replace />} />
           <Route path="category/:category" element={<Navigate to="/resources" replace />} />
           <Route path="pages/:slug" element={<ContentPage />} />
           <Route path=":slug" element={<ContentPage />} />

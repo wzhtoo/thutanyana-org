@@ -2,21 +2,16 @@ import { readFile, writeFile } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
 const content = JSON.parse(await readFile(new URL('shared/content/wordpress.json', root), 'utf8'));
 const config = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
-const sections = {
-  '/home': 'home',
-  '/about-us': 'about',
-  '/services': 'services',
-  '/resources': 'resources',
-  '/news': 'resources',
-  '/contact-us': 'contact',
-};
-config.redirects = config.redirects.filter(
-  (x) => !x.destination.startsWith('/resources/') && !(x.source in sections),
+const sections = JSON.parse(await readFile(new URL('shared/config/sections.json', root), 'utf8'));
+const normalize = (path) => path.replace(/\/+$/, '') || '/';
+const ownedPaths = new Set(
+  [...Object.values(sections.paths), ...Object.keys(sections.aliases)].map(normalize),
 );
-for (const [source, section] of Object.entries(sections))
-  config.redirects.push({ source, destination: `/#${section}`, permanent: true });
-for (const redirect of config.redirects)
-  if (redirect.source === '/publications/') redirect.destination = '/#resources';
+config.redirects = config.redirects.filter(
+  (x) => !x.destination.startsWith('/resources/') && !ownedPaths.has(normalize(x.source)),
+);
+for (const [source, destination] of Object.entries(sections.aliases))
+  config.redirects.push({ source, destination, permanent: true });
 for (const p of content.posts)
   config.redirects.push({
     source: `/${decodeURIComponent(p.slug)}`,
@@ -27,7 +22,7 @@ await writeFile(new URL('vercel.json', root), JSON.stringify(config, null, 2) + 
 const origin = (process.env.SITE_URL || 'https://thutanyana.org').replace(/\/$/, '');
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const slugs = [
-  '',
+  ...Object.values(sections.paths).map((path) => path.slice(1)),
   'resources/library',
   'credentials',
   'activity',

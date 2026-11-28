@@ -21,7 +21,14 @@ export function PublicLayout() {
   }, [location.pathname, location.hash]);
   return (
     <div className="public-site">
-      <a className="skip-link" href="#main-content">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+      >
         Skip to content
       </a>
       <div className="utility-bar">
@@ -58,7 +65,7 @@ export function PublicLayout() {
           </div>
         </div>
       </Drawer>
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="site-footer">

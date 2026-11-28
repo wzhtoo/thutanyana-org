@@ -9,6 +9,7 @@ import { navigation, type NavigationItem } from '../config/navigation';
 import { SectionLink } from './SectionLink';
 import { usePreferences } from '../theme/Preferences';
 import type { SectionId } from '../lib/sections';
+import { sectionForPath } from '../lib/sections';
 
 type NavigationLinkProps = ComponentPropsWithoutRef<'a'> & { item: NavigationItem };
 export const NavigationLink = forwardRef<HTMLAnchorElement, NavigationLinkProps>(
@@ -44,7 +45,7 @@ function NavigationGroup({
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [expanded, setExpanded] = useState(false);
   const selected = (entry: NavigationItem): boolean =>
-    Boolean(entry.section && location.pathname === '/' && active === entry.section) ||
+    Boolean(entry.section && sectionForPath(location.pathname) && active === entry.section) ||
     Boolean(entry.path && location.pathname === entry.path) ||
     Boolean(entry.children?.some(selected));
   const isSelected = selected(item);

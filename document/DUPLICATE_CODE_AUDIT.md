@@ -1,5 +1,13 @@
 # Duplicate code audit
 
+## 28 November 2026 — Clean section URLs
+
+Before editing, inspected SectionLink, the section navigation hook, App routes, article back links and Vercel redirect/sitemap generation. All five sections share one scroll helper, but hash destinations are repeated in the link component, route redirects, article links and build script. The old build script would recreate hash redirects even after a frontend-only change.
+
+Reuse plan: one shared section-path/legacy-alias configuration will drive React routes, SectionLink, active-section detection and the deployment generator. Keep the complete single-page experience, preserve old hash links through client-side canonicalization, and keep article/library/admin routes distinct. Extend the existing scroll helper and tests rather than introducing another navigation implementation.
+
+Result: `shared/config/sections.json` now supplies the five canonical paths and legacy aliases to both frontend and deployment preparation. Removed hardcoded hash destinations from App, SectionLink, article links and the generator. The hook reuses one canonicalization helper and the existing scroll function; navigation still supports repeat selection, modifier/new-tab links and the left drawer. Added tests for canonical/legacy/trailing-slash paths, excluded article/admin routes, deployment redirects and scroll offset/reduced-motion/legacy behaviour. Account credentials were answered from the existing session and were not changed or written into the repository.
+
 ## 28 November 2026 — Myanmar type scale and original company logo
 
 Before editing, inspected the shared Brand, product configuration, MUI typography, locale selectors, responsive heading overrides and font imports. The active mark is a 150px raster; the newly supplied original is 960px. Myanmar headings inherit the large English hero sizes, bold weights and Latin tracking from several responsive rules, while locale-specific line heights live separately in CSS and MUI.

@@ -1,25 +1,31 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { isSectionId, scrollToSection, sectionIds } from '../lib/sections';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { scrollToSection, sectionIds, sectionForPath, canonicalSectionPath } from '../lib/sections';
 import type { SectionId } from '../lib/sections';
 
 export function useSectionNavigation() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const section = sectionForPath(location.pathname);
   const [active, setActive] = useState<SectionId>('home');
   useEffect(() => {
-    if (location.pathname !== '/') {
+    if (!section) {
       window.scrollTo(0, 0);
       return;
     }
-    const target = location.hash.slice(1);
+    // Accept existing bookmarks, then keep the address bar free of fragments.
+    const canonical = canonicalSectionPath(location.pathname, location.hash)!;
+    if (location.hash || location.pathname !== canonical) {
+      navigate({ pathname: canonical, search: location.search }, { replace: true });
+      return;
+    }
     const frame = requestAnimationFrame(() => {
-      if (isSectionId(target)) scrollToSection(target);
-      else if (!target) window.scrollTo(0, 0);
+      scrollToSection(section);
     });
     return () => cancelAnimationFrame(frame);
-  }, [location.pathname, location.hash]);
+  }, [location.key, location.pathname, location.hash, location.search, section, navigate]);
   useEffect(() => {
-    if (location.pathname !== '/') return;
+    if (!section) return;
     let frame = 0;
     const update = () => {
       const offset =
@@ -47,7 +53,7 @@ export function useSectionNavigation() {
       changes.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [location.pathname]);
+  }, [section]);
   useEffect(() => {
     const keyboard = (event: KeyboardEvent) => {
       if (event.key === 'Tab') document.documentElement.dataset.keyboard = 'true';

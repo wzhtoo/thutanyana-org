@@ -10,6 +10,7 @@ import { ContentBody } from '../components/ContentBody';
 import { ShareBar } from '../components/ShareBar';
 import { localizedPost, dateLabel } from '../lib/content';
 import product from '../../../shared/config/product.json';
+import { SectionLink } from '../components/SectionLink';
 export function ResourcesPage({ embedded = false }: { embedded?: boolean }) {
   const { t, locale } = usePreferences();
   const { posts } = usePosts();
@@ -138,7 +139,7 @@ export function ArticlePage() {
         ) : (
           <>
             <h1>{t('notFound')}</h1>
-            <Button component={Link} to="/#resources">
+            <Button component={SectionLink} section="resources">
               {t('backResources')}
             </Button>
           </>
@@ -151,9 +152,9 @@ export function ArticlePage() {
       <article>
         <div className="article-heading">
           <Container maxWidth="md">
-            <Link to="/#resources" className="text-link breadcrumb">
+            <SectionLink section="resources" className="text-link breadcrumb">
               {t('backResources')}
-            </Link>
+            </SectionLink>
             <div className="post-meta">
               <Chip size="small" label={post.category} />
               <span>

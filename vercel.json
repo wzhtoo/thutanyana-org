@@ -15,38 +15,18 @@
   },
   "redirects": [
     {
-      "source": "/publications/",
-      "destination": "/#resources",
-      "permanent": true
-    },
-    {
       "source": "/home",
-      "destination": "/#home",
-      "permanent": true
-    },
-    {
-      "source": "/about-us",
-      "destination": "/#about",
-      "permanent": true
-    },
-    {
-      "source": "/services",
-      "destination": "/#services",
-      "permanent": true
-    },
-    {
-      "source": "/resources",
-      "destination": "/#resources",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/news",
-      "destination": "/#resources",
+      "destination": "/resources",
       "permanent": true
     },
     {
-      "source": "/contact-us",
-      "destination": "/#contact",
+      "source": "/publications/",
+      "destination": "/resources",
       "permanent": true
     },
     {
