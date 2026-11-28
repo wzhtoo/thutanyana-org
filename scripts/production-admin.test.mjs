@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PassThrough, Writable } from 'node:stream';
+import { stripVTControlCharacters } from 'node:util';
 import { createPrompts, productionEnvironment, readProductionInputs } from './production-admin.mjs';
 
 const neon =
@@ -45,7 +46,8 @@ test('secret terminal input including edits is never echoed and visible prompts 
     input.write('admin@example.test\r');
     assert.equal(await email, 'admin@example.test');
     assert(visible.includes('admin@example.test'));
-    assert(visible.includes('Email: admin@example.test'));
+    // Linux readline inserts cursor-control sequences between prompt and echo.
+    assert(stripVTControlCharacters(visible).includes('Email: admin@example.test'));
   } finally {
     prompts.close();
   }
