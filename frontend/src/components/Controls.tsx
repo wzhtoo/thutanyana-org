@@ -1,5 +1,7 @@
 import { useId, useState } from 'react';
-import { Button, MenuItem, ListItemText } from '@mui/material';
+import { Button, IconButton, MenuItem, ListItemText } from '@mui/material';
+import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
+import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 import { DropdownMenu } from './ui/DropdownMenu';
 import LanguageOutlined from '@mui/icons-material/LanguageOutlined';
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
@@ -7,6 +9,32 @@ import CheckRounded from '@mui/icons-material/CheckRounded';
 import { usePreferences } from '../theme/Preferences';
 import { locales } from '../../../shared/contracts/content';
 import { localeNames } from '../i18n/translations';
+export function ThemeSwitcher() {
+  const { mode, toggleTheme, t } = usePreferences();
+  const label = t(mode === 'light' ? 'useDarkTheme' : 'useLightTheme');
+  return (
+    <IconButton
+      className="theme-toggle"
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      aria-pressed={mode === 'dark'}
+    >
+      {mode === 'light' ? <DarkModeOutlined /> : <LightModeOutlined />}
+    </IconButton>
+  );
+}
+
+export function SiteControls() {
+  return (
+    <div className="site-controls">
+      <ThemeSwitcher />
+      <LanguageSwitcher />
+    </div>
+  );
+}
+
 export function LanguageSwitcher() {
   const { locale, setLocale, t } = usePreferences();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);

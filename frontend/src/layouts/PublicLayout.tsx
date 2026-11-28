@@ -6,7 +6,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import Facebook from '@mui/icons-material/Facebook';
 import { Brand } from '../components/Brand';
-import { LanguageSwitcher } from '../components/Controls';
+import { SiteControls } from '../components/Controls';
 import { useSectionNavigation } from '../hooks/useSectionNavigation';
 import { SiteNavigation, NavigationLink } from '../components/SiteNavigation';
 import { navigationItems } from '../config/navigation';
@@ -47,7 +47,7 @@ export function PublicLayout() {
           </IconButton>
           <Brand />
           <SiteNavigation active={active} />
-          <LanguageSwitcher />
+          <SiteControls />
         </Container>
       </header>
       <Drawer anchor="left" open={open} onClose={() => setOpen(false)}>
@@ -61,7 +61,7 @@ export function PublicLayout() {
           <Divider />
           <SiteNavigation active={active} mobile onNavigate={() => setOpen(false)} />
           <div className="drawer-controls">
-            <LanguageSwitcher />
+            <SiteControls />
           </div>
         </div>
       </Drawer>

@@ -158,7 +158,7 @@ svg {
   padding: 18px 0 0;
 }
 .hero-eyebrow {
-  color: #a5edf7;
+  color: var(--muted);
   font-size: var(--text-caption);
   letter-spacing: 0.16em;
   display: flex;
@@ -177,7 +177,7 @@ svg {
   letter-spacing: -0.05em;
 }
 .hero-copy > p {
-  color: #daf0f6;
+  color: var(--muted);
   max-width: 440px;
   font-size: 1.0625rem;
   line-height: 1.9;
@@ -208,7 +208,7 @@ svg {
   margin-top: 47px;
   font-size: var(--text-caption);
   letter-spacing: 0.015em;
-  color: #c5e5f0;
+  color: var(--muted);
 }
 .mini-line {
   width: 31px;
@@ -263,27 +263,27 @@ svg {
   left: -17px;
   z-index: 2;
   padding: 18px 25px;
-  background: #fff;
-  color: #214252;
+  background: var(--card);
+  color: var(--accent-ink);
   box-shadow: 0 8px 25px rgba(23, 83, 109, 0.15);
   border-left: 4px solid #ed7539;
   border-radius: 3px;
 }
 .photo-note > svg {
   font-size: 34px;
-  color: #0786b4;
+  color: var(--accent-ink);
   margin-right: 15px;
 }
 .photo-note strong {
   font-size: 1rem;
 }
 .photo-note strong span {
-  color: #087fa6;
+  color: var(--accent-ink);
 }
 .photo-note small {
   display: block;
   font-size: var(--text-caption);
-  color: #60818e;
+  color: var(--accent-ink);
   margin-top: 3px;
 }
 .photo-caption {
@@ -291,7 +291,7 @@ svg {
   justify-content: space-between;
   padding: 15px 0 0 6px;
   font-size: var(--text-caption);
-  color: #b7e1ef;
+  color: var(--muted);
   letter-spacing: 0.015em;
 }
 .photo-caption span {
@@ -366,12 +366,12 @@ svg {
   font-size: 30px;
 }
 .service-icon-1 {
-  background: #fff0e7;
-  color: #e46c32;
+  background: var(--soft);
+  color: var(--accent-ink);
 }
 .service-icon-2 {
-  background: #def6f4;
-  color: #138f91;
+  background: var(--soft-blue);
+  color: var(--accent-ink);
 }
 .service-card h3 {
   margin-bottom: 15px;
@@ -545,7 +545,7 @@ svg {
   justify-content: space-between;
 }
 .cta-section .overline {
-  color: #9eeaf4;
+  color: var(--muted);
   margin-bottom: 10px;
 }
 .cta-section h2 {
@@ -554,7 +554,7 @@ svg {
   max-width: 740px;
 }
 .cta-section p {
-  color: #d6edf5;
+  color: var(--muted);
   font-size: var(--text-body);
   margin-bottom: 0;
 }
@@ -677,7 +677,7 @@ svg {
 }
 .article-byline img {
   object-fit: contain;
-  background: #fff;
+  background: var(--card);
   border-radius: 50%;
   padding: 5px;
   margin-right: 12px;
@@ -1213,12 +1213,12 @@ svg {
   color: var(--accent-ink);
 }
 .metric-icon.orange {
-  background: #fff0e5;
-  color: #dc782e;
+  background: var(--soft);
+  color: var(--accent-ink);
 }
 .metric-icon.teal {
-  background: #e1f6f2;
-  color: #279b97;
+  background: var(--soft-blue);
+  color: var(--accent-ink);
 }
 .metric-card p {
   font-size: var(--text-body);
@@ -1242,7 +1242,7 @@ svg {
   overflow: hidden;
 }
 .admin-welcome .overline {
-  color: #a8ebf4;
+  color: var(--muted);
   font-size: var(--text-caption);
   margin-bottom: 9px;
 }
@@ -1251,21 +1251,21 @@ svg {
   margin-bottom: 11px;
 }
 .admin-welcome p {
-  color: #d6edf7;
+  color: var(--muted);
   font-size: var(--text-body);
   margin-bottom: 20px;
   max-width: 540px;
 }
 .admin-welcome > svg {
   font-size: 135px;
-  color: #7bc7da;
+  color: var(--accent-ink);
   opacity: 0.65;
   transform: rotate(-12deg);
   margin-left: 25px;
 }
 .admin-welcome .MuiButton-root {
-  background: #fff;
-  color: #087a9f;
+  background: var(--card);
+  color: var(--accent-ink);
   font-size: var(--text-button);
   padding: 9px 18px;
 }
@@ -2540,6 +2540,14 @@ svg {
   }
 }
 @media print {
+  :root {
+    --ink: #102f42;
+    --muted: #173447;
+    --accent-ink: #173447;
+    --card: #fff;
+    --page: #fff;
+    --surface: #fff;
+  }
   .site-footer,
   .share-block,
   .related-section,

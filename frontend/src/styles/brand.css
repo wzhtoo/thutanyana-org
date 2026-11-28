@@ -127,7 +127,7 @@ h3 {
 }
 .hero-actions .MuiButton-containedSecondary {
   background: var(--accent);
-  color: #3d271f;
+  color: var(--accent-ink);
   border-radius: 12px;
 }
 .hero-actions .MuiButton-containedSecondary:hover {
@@ -281,12 +281,12 @@ h3 {
   transition: transform 260ms ease;
 }
 .service-icon-1 {
-  background: #fff0dc;
-  color: #a86922;
+  background: var(--soft);
+  color: var(--accent-ink);
 }
 .service-icon-2 {
-  background: #ffebe5;
-  color: #b96347;
+  background: var(--soft-blue);
+  color: var(--accent-ink);
 }
 .dream-photo img {
   border-radius: 22px;
@@ -336,22 +336,22 @@ h3 {
 }
 .cta-section {
   background: var(--accent);
-  color: #493024;
+  color: var(--accent-ink);
   position: relative;
 }
 .cta-section .overline {
-  color: #7b3c1d;
+  color: var(--accent-ink);
 }
 .cta-section p {
-  color: #603722;
+  color: var(--accent-ink);
 }
 .cta-section .MuiButton-root {
-  background: #fffaf5;
-  color: #99421e;
+  background: var(--card);
+  color: var(--accent-ink);
   border-radius: 12px;
 }
 .cta-section .MuiButton-root:hover {
-  background: #ffeadb;
+  background: var(--soft-blue);
 }
 .site-footer {
   background: var(--card);
@@ -488,37 +488,37 @@ h3 {
   color: var(--accent-ink);
 }
 .metric-icon.orange {
-  background: #fff0dc;
-  color: #a86922;
+  background: var(--soft);
+  color: var(--accent-ink);
 }
 .metric-icon.teal {
-  background: #ffebe5;
-  color: #b96347;
+  background: var(--soft-blue);
+  color: var(--accent-ink);
 }
 .admin-welcome {
   background: var(--accent);
-  color: #493024;
+  color: var(--accent-ink);
   border-radius: 21px;
   padding: 34px 37px;
 }
 .admin-welcome .overline {
-  color: #7b3c1d;
+  color: var(--accent-ink);
 }
 .admin-welcome h2 {
   font-size: 1.9rem;
   font-weight: 700;
 }
 .admin-welcome p {
-  color: #603722;
+  color: var(--accent-ink);
   font-size: var(--text-body);
 }
 .admin-welcome > svg {
-  color: #ffe2c8;
+  color: var(--muted);
   opacity: 0.8;
 }
 .admin-welcome .MuiButton-root {
-  background: #fffaf5;
-  color: #99421e;
+  background: var(--card);
+  color: var(--accent-ink);
   border-radius: 11px;
 }
 .dashboard-panel,
@@ -662,7 +662,7 @@ h3 {
   [data-motion='ready'] .metric-card[data-visible='true']:hover {
     transform: translateY(-7px);
     box-shadow: 0 22px 44px rgba(139, 74, 42, 0.13);
-    border-color: #eeb999;
+    border-color: var(--line);
   }
   .service-card:hover:before {
     transform: scaleX(1);

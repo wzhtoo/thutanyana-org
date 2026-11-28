@@ -26,7 +26,7 @@ import CloseOutlined from '@mui/icons-material/CloseOutlined';
 import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined';
 import { Brand } from '../components/Brand';
-import { LanguageSwitcher } from '../components/Controls';
+import { SiteControls } from '../components/Controls';
 import { usePreferences } from '../theme/Preferences';
 import { api, ApiError, apiPaths, errorMessage } from '../lib/api';
 import type { Post, Message, Notification } from '../types';
@@ -70,7 +70,7 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
     <div className="login-page">
       <header>
         <Brand />
-        <LanguageSwitcher />
+        <SiteControls />
       </header>
       <Container maxWidth="sm">
         <form className="login-form panel" onSubmit={(e) => void submit(e)}>
@@ -214,6 +214,9 @@ export function AdminLayout() {
         </IconButton>
       </div>
       <div className="workspace-label">{t('admin')}</div>
+      <div className="sidebar-preferences">
+        <SiteControls />
+      </div>
       <nav>
         {nav.map((x) => (
           <NavLink key={x.path} to={x.path} end={x.end}>
@@ -272,7 +275,7 @@ export function AdminLayout() {
               </span>
             </div>
             <div className="admin-header-actions">
-              <LanguageSwitcher />
+              <SiteControls />
               <IconButton
                 aria-label={t('notifications')}
                 onClick={(e) => setAnchor(e.currentTarget)}

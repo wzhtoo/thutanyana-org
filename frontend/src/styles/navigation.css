@@ -16,6 +16,25 @@
   padding: 0;
   background: transparent;
 }
+.site-controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.site-controls > .theme-toggle {
+  margin-right: 6px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.sidebar-preferences {
+  display: none;
+}
+.admin-mobile-sidebar .sidebar-preferences {
+  display: block;
+  margin: 0 12px 20px;
+}
 .brand .brand-mark {
   display: block;
   width: var(--brand-mark-size);
@@ -176,7 +195,7 @@
   }
 }
 .utility-bar {
-  background: var(--hero-gradient);
+  background: var(--header-gradient);
   color: var(--ink);
   font-size: var(--text-caption);
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
@@ -304,6 +323,7 @@
 }
 .login-page > header {
   background: var(--header-gradient);
+  flex-wrap: wrap;
 }
 .admin-header {
   background: var(--header-gradient);
@@ -338,7 +358,7 @@
   .header-inner {
     min-height: 114px;
   }
-  .header-inner > .preference-controls {
+  .header-inner > .site-controls {
     margin-left: 15px;
   }
 }
@@ -356,6 +376,14 @@
   }
 }
 @media (max-width: 600px) {
+  .site-header .theme-toggle,
+  .admin-header .theme-toggle {
+    display: none;
+  }
+  .login-page > header > .site-controls {
+    margin-left: auto;
+    margin-top: 8px;
+  }
   .utility-location {
     display: none;
   }
@@ -375,7 +403,7 @@
     width: 40px;
     min-width: 40px;
   }
-  .header-inner > .preference-controls {
+  .header-inner > .site-controls {
     margin-left: 5px;
   }
   .header-inner .language-trigger {
@@ -394,6 +422,14 @@
   .admin-header {
     padding-left: 12px;
     padding-right: 12px;
+  }
+  .admin-header .language-trigger {
+    min-width: 50px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .admin-header .language-trigger .MuiButton-endIcon {
+    margin-left: 2px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

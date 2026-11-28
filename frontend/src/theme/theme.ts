@@ -4,26 +4,30 @@ import type { Locale } from '../types';
 import product from '../../../shared/config/product.json';
 import { fontFamilies, readingSizes, typographyMetrics, myanmarTypeVariables } from './typography';
 
+import { appearanceFor } from './appearance';
+import type { ThemeMode } from './appearance';
+
 export const brandOrange = product.colors.accent;
-export function createSiteTheme(locale: Locale) {
+export function createSiteTheme(locale: Locale, mode: ThemeMode = 'light') {
+  const { colors, gradients } = appearanceFor(mode);
   const metrics = typographyMetrics(locale);
   return createTheme({
     shadows: ['none', ...Array(24).fill('0 12px 40px rgba(25,114,153,.12)')] as Shadows,
     palette: {
-      mode: 'light',
+      mode,
       primary: {
-        main: product.colors.action,
-        light: product.colors['soft-blue'],
-        dark: product.colors['action-hover'],
-        contrastText: '#ffffff',
+        main: colors.action,
+        light: colors['soft-blue'],
+        dark: colors['action-hover'],
+        contrastText: colors['on-action'],
       },
-      secondary: { main: product.colors['blue'], contrastText: '#ffffff' },
-      background: { default: product.colors['page'], paper: product.colors['card'] },
-      text: { primary: product.colors['ink'], secondary: product.colors['muted'] },
-      divider: product.colors['line'],
-      common: { black: product.colors['ink'], white: '#ffffff' },
+      secondary: { main: colors['blue'], contrastText: '#ffffff' },
+      background: { default: colors['page'], paper: colors['card'] },
+      text: { primary: colors['ink'], secondary: colors['muted'] },
+      divider: colors['line'],
+      common: { black: colors['ink'], white: '#ffffff' },
       action: {
-        active: product.colors['muted'],
+        active: colors['muted'],
         hover: 'rgba(8,127,174,.08)',
         selected: 'rgba(8,127,174,.15)',
         disabled: '#aa9284',
@@ -67,10 +71,10 @@ export function createSiteTheme(locale: Locale) {
           ':root': {
             ...myanmarTypeVariables,
             ...Object.fromEntries(
-              Object.entries(product.colors).map(([key, value]) => [`--${key}`, value]),
+              Object.entries(colors).map(([key, value]) => [`--${key}`, value]),
             ),
             ...Object.fromEntries(
-              Object.entries(product.gradients).map(([key, value]) => [`--${key}`, value]),
+              Object.entries(gradients).map(([key, value]) => [`--${key}`, value]),
             ),
             '--shadow': '0 18px 50px rgba(25,114,153,.1)',
             '--font-body': fontFamilies[locale],
@@ -81,7 +85,7 @@ export function createSiteTheme(locale: Locale) {
           },
           body: { overflowX: 'hidden' },
           '*': { boxSizing: 'border-box' },
-          '::selection': { backgroundColor: '#b9edf4', color: '#17475b' },
+          '::selection': { backgroundColor: colors.selection, color: colors['on-selection'] },
         },
       },
       MuiButton: {
@@ -96,7 +100,7 @@ export function createSiteTheme(locale: Locale) {
             transition: 'transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease',
             '&:hover': { transform: 'translateY(-2px)' },
             '&:active': { transform: 'translateY(0)' },
-            '&.Mui-focusVisible': { outline: `3px solid ${product.colors.ink}`, outlineOffset: 3 },
+            '&.Mui-focusVisible': { outline: `3px solid ${colors.ink}`, outlineOffset: 3 },
           },
           contained: {
             boxShadow: '0 7px 18px rgba(7,91,124,.2)',
@@ -105,62 +109,62 @@ export function createSiteTheme(locale: Locale) {
             },
           },
           containedPrimary: {
-            backgroundColor: product.colors.action,
-            color: '#ffffff',
-            '&:hover': { backgroundColor: product.colors['action-hover'] },
+            backgroundColor: colors.action,
+            color: colors['on-action'],
+            '&:hover': { backgroundColor: colors['action-hover'] },
           },
           containedSecondary: {
-            backgroundColor: product.colors['blue'],
+            backgroundColor: colors['blue'],
             color: '#ffffff',
             boxShadow: '0 8px 22px rgba(8,127,174,.2)',
             '&:hover': { backgroundColor: '#066d97', boxShadow: '0 11px 26px rgba(8,127,174,.26)' },
           },
           outlined: {
-            backgroundColor: product.colors.card,
-            borderColor: product.colors.action,
-            color: product.colors.action,
+            backgroundColor: colors.card,
+            borderColor: colors.action,
+            color: colors.action,
             '&:hover': {
-              borderColor: product.colors['action-hover'],
-              backgroundColor: product.colors['soft-blue'],
+              borderColor: colors['action-hover'],
+              backgroundColor: colors['soft-blue'],
             },
           },
-          text: { color: product.colors.ink, fontWeight: 750 },
+          text: { color: colors.ink, fontWeight: 750 },
         },
       },
       MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
       MuiDrawer: { styleOverrides: { paper: { backgroundImage: 'none' } } },
-      MuiBackdrop: { styleOverrides: { root: { backgroundColor: 'rgba(34,82,106,.5)' } } },
+      MuiBackdrop: { styleOverrides: { root: { backgroundColor: colors.overlay } } },
       MuiAlert: {
         styleOverrides: {
           root: { borderRadius: 12, lineHeight: 1.8 },
           standardInfo: {
-            backgroundColor: '#edf8fb',
-            color: '#286780',
+            backgroundColor: colors['info-surface'],
+            color: colors['info-ink'],
           },
           standardSuccess: {
-            backgroundColor: '#edf5e9',
-            color: '#45633d',
+            backgroundColor: colors['success-surface'],
+            color: colors['success-ink'],
           },
           standardError: {
-            backgroundColor: '#fff0eb',
-            color: '#a6442d',
+            backgroundColor: colors['error-surface'],
+            color: colors['error-ink'],
           },
           standardWarning: {
-            backgroundColor: '#fff4e5',
-            color: '#8e611b',
+            backgroundColor: colors['warning-surface'],
+            color: colors['warning-ink'],
           },
         },
       },
       MuiSnackbarContent: {
         styleOverrides: {
-          root: { backgroundColor: '#187da0', color: '#ffffff', borderRadius: 12 },
+          root: { backgroundColor: colors.action, color: colors['on-action'], borderRadius: 12 },
         },
       },
       MuiTextField: { defaultProps: { variant: 'outlined', fullWidth: true } },
       MuiInputLabel: {
         styleOverrides: {
           root: {
-            color: product.colors.muted,
+            color: colors.muted,
             fontWeight: 600,
             ...(locale === 'my' ? { lineHeight: 1.8, letterSpacing: 0 } : {}),
           },
@@ -180,11 +184,18 @@ export function createSiteTheme(locale: Locale) {
             fontSize: readingSizes.body,
             fontWeight: 500,
             borderRadius: 12,
-            backgroundColor: product.colors.card,
+            backgroundColor: colors.card,
           },
-          input: { padding: '15px', '&::placeholder': { color: product.colors.muted, opacity: 1 } },
+          input: {
+            padding: '15px',
+            '&::placeholder': { color: colors.muted, opacity: 1 },
+            '&:-webkit-autofill': {
+              WebkitBoxShadow: `0 0 0 100px ${colors.card} inset`,
+              WebkitTextFillColor: colors.ink,
+            },
+          },
           notchedOutline: {
-            borderColor: '#7b9aa7',
+            borderColor: colors['input-border'],
             '& legend': { fontSize: '0.875em', fontWeight: 600 },
           },
         },
@@ -206,8 +217,8 @@ export function createSiteTheme(locale: Locale) {
             borderRadius: 7,
           },
           colorPrimary: {
-            backgroundColor: '#ffeadb',
-            color: '#a44921',
+            backgroundColor: colors['soft'],
+            color: colors['accent-ink'],
           },
         },
       },
@@ -216,13 +227,17 @@ export function createSiteTheme(locale: Locale) {
           root: {
             fontSize: readingSizes.label,
             fontWeight: locale === 'my' ? 600 : 650,
-            '&.Mui-selected': { color: product.colors.action },
+            '&.Mui-selected': { color: colors.action },
           },
         },
       },
       MuiTooltip: {
         styleOverrides: {
-          tooltip: { backgroundColor: product.colors.action, fontSize: readingSizes.caption },
+          tooltip: {
+            backgroundColor: colors.action,
+            color: colors['on-action'],
+            fontSize: readingSizes.caption,
+          },
         },
       },
       MuiTableCell: {

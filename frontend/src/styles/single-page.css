@@ -1,11 +1,9 @@
 /* Orange gradient canvas, with blue and cyan taken from the original quill mark. */
 body,
 .public-site,
+.admin-shell,
 .login-page {
-  background: var(--brand-gradient);
-}
-.admin-shell {
-  background: var(--admin-gradient);
+  background: var(--canvas-gradient);
 }
 .public-site {
   min-height: 100vh;
@@ -27,7 +25,7 @@ body,
 
 /* A full orange hero, with legible navy copy and the logo's blue as the action colour. */
 .public-site .hero {
-  background: var(--hero-gradient);
+  background: var(--canvas-gradient);
   color: var(--ink);
 }
 .public-site .hero:before {
@@ -71,7 +69,7 @@ body,
   border-left-color: #00bfd6;
 }
 .public-site .photo-note > svg {
-  color: #00a8c4;
+  color: var(--accent-ink);
 }
 .public-site .hero-photo {
   box-shadow: 0 24px 54px rgba(25, 114, 153, 0.16);
@@ -120,19 +118,19 @@ body,
   background: var(--card);
 }
 .public-site .cta-section {
-  background: linear-gradient(115deg, var(--action), var(--action-hover));
-  color: #ffffff;
+  background: var(--feature-gradient);
+  color: var(--on-feature);
 }
 .public-site .cta-section .overline,
 .public-site .cta-section p {
-  color: #e5faff;
+  color: var(--on-feature);
 }
 .public-site .cta-section .MuiButton-root {
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--card);
+  color: var(--accent-ink);
 }
 .public-site .cta-section .MuiButton-root:hover {
-  background: #ffad7e;
+  background: var(--soft);
 }
 .public-site .contact-grid {
   gap: 38px;
@@ -398,21 +396,21 @@ body,
   font-size: var(--text-label);
 }
 .language-check {
-  color: #00a6be;
+  color: var(--accent-ink);
   font-size: 17px !important;
   margin-left: 10px;
 }
 
 .admin-welcome {
-  background: linear-gradient(115deg, var(--accent), #ffad75);
-  color: var(--ink);
+  background: var(--feature-gradient);
+  color: var(--on-feature);
 }
 .admin-welcome p,
 .admin-welcome .overline {
-  color: var(--ink);
+  color: var(--on-feature);
 }
 .admin-welcome .MuiButton-root {
-  color: #08779f;
+  color: var(--accent-ink);
 }
 .admin-sidebar nav > a.active,
 .admin-mobile-sidebar nav > a.active {
@@ -427,7 +425,7 @@ body,
   background: var(--soft-blue);
 }
 .login-page {
-  background-image: var(--brand-gradient);
+  background-image: var(--canvas-gradient);
 }
 
 @media (max-width: 1199px) {

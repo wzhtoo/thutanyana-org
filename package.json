@@ -16,7 +16,7 @@
     "production:admin": "node --import tsx scripts/production-admin.mjs",
     "build": "npm run build -w frontend && npm run build -w backend",
     "typecheck": "npm run typecheck -w frontend && npm run typecheck -w backend && tsc -p tsconfig.api.json",
-    "test": "npm run test -w backend && node --test scripts/production-admin.test.mjs",
+    "test": "npm run test -w backend && node --test scripts/production-admin.test.mjs && node --import tsx --test scripts/appearance.test.mjs",
     "db:generate": "npm run db:generate -w backend",
     "db:migrate": "npm run db:migrate -w backend",
     "db:seed": "npm run db:seed -w backend",

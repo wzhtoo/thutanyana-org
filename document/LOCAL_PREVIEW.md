@@ -5,13 +5,13 @@
 - API: `http://127.0.0.1:4000`
 - Isolated local PostgreSQL cluster: `.local/postgres`, port 15432. This is separate from the existing system PostgreSQL service on port 5432. The previous 55432 port is now inside a Windows reserved range; the same database files were restarted on 15432 without resetting data.
 
-A local administrator was created on the user's request. Its password is stored as a bcrypt hash in the local database; login credentials are delivered privately in the task reply and are never committed. No production administrator was created.
+A local administrator was created on the user's request. Its password is stored as a bcrypt hash in the local database; login credentials are delivered privately in the task reply and are never committed. The owner later created a separate production administrator through the interactive setup helper and confirmed production login; production credentials are not stored here.
 
 The database, API and frontend are running on loopback. Actual login, authenticated account lookup, admin resource retrieval and logout were verified through the frontend proxy on port 5189 using the existing local account. The password was not changed.
 
 The latest public preview is a single continuous page with clean section URLs: `/`, `/about-us`, `/services`, `/resources` and `/contact-us`. Old hash URLs automatically change to their matching clean path. Direct loads and browser history keep section scrolling. Services run as hidden background processes, with process IDs and logs under ignored `.local` files.
 
-The current revision uses one orange-gradient brand theme, an enlarged separate logo/wordmark/tagline and restored original submenu groups. Light/dark switching has been removed, including old saved theme preferences. About uses versioned edited portraits; originals and edit prompts are documented in `IMAGE_EDITS.md`. Refresh with Ctrl+F5 to load the latest revision.
+The current revision uses one shared orange-accent brand with light peach/ivory and dark slate/blue appearances. Public/admin/login share the same canvas per appearance, and thin orange scrollbars style supported native scroll areas. Theme switching is restored on the owner's latest request and persists the choice; desktop headers and mobile left drawers expose the control. Logo/wordmark/tagline, original submenu groups and versioned About portraits remain. Originals and edit prompts are documented in `IMAGE_EDITS.md`. Refresh with Ctrl+F5 to load the latest revision.
 
 To start or check the complete local application from the repository root:
 

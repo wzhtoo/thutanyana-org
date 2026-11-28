@@ -16,6 +16,7 @@ import './styles/single-page.css';
 import './styles/navigation.css';
 import './styles/dropdown.css';
 import './styles/typography.css';
+import './styles/scrollbars.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
