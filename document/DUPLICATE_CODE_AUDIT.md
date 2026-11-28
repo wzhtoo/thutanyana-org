@@ -1,5 +1,13 @@
 # Duplicate code audit
 
+## 28 November 2026 — Compact dropdown refinement
+
+Before editing, inspected `SiteNavigation`, `LanguageSwitcher`, their CSS, the global focus selector and MUI backdrop overrides. Both public dropdowns repeat the same modal Menu wrapper; the global backdrop colour causes the dimmed page in the owner's screenshot, while `a:focus` draws the oversized orange outline on the automatically focused first link.
+
+Reuse plan: extract one non-modal `DropdownMenu` for navigation and language controls, retain MUI MenuList keyboard navigation, and give it one compact paper/item stylesheet. Keep all submenu destinations and gradient values in their existing configurations. Remove superseded menu-paper styles rather than adding another override layer. Mobile section groups keep their existing shared tree and left drawer.
+
+Result: both controls now reuse `components/ui/DropdownMenu` and `styles/dropdown.css`. Removed the separate paper/item styling from navigation and single-page stylesheets. Navigation popups align with the complete parent control, use compact 40px rows and subtle directional icons; language badges/text/checks are reduced proportionately. Focus stays visible for keyboard users with a contained blue inset treatment. Shared gradient stops now retain more orange through the page, hero and header. Browser host was unavailable; frontend typecheck/build and existing navigation-contract tests are the verification scope for this batch.
+
 ## 28 November 2026 — Navigation, single theme and portrait batch
 
 Before editing, inspected the public layout, admin layout/pages, contact/editor flows, API feature modules, shared snapshot and the three CSS layers. Searched for navigation arrays, theme selectors, validation schemas, repeated page headings, loading indicators, form alerts and status chips.

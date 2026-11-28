@@ -106,3 +106,11 @@ The requested subject for this delivery is exactly `initial commit`. No AGENTS.m
 - Website, `/admin`, updated navigation/theme modules, stylesheet and all three new portrait assets returned HTTP 200 on port 5188. The existing preview process was kept running.
 - Browser inspection was attempted but the browser access host was unavailable. No visual browser or physical iPhone verification is claimed. The API's previously rejected automatic startup remains a separate local limitation; use the existing manual launcher for admin/contact writes as documented in `LOCAL_PREVIEW.md`.
 - Commit subject remains exactly `initial commit`. Refer to Git history and the delivery reply for the revision and remote CI status.
+
+## 28 November 2026 — Compact dropdowns and stronger orange gradient
+
+- The owner's screenshot showed the whole page dimming behind an oversized dropdown, with a large orange focus frame around its first item. Traced this to modal Menu/backdrop behaviour and the global link focus outline.
+- Replaced navigation and language Menu wrappers with one reusable non-modal Popper/MenuList component. Popup opening no longer creates a backdrop, scroll lock or modal focus trap. Click-away, Escape/Tab closing, trigger focus return, ArrowDown opening, collision-aware placement, responsive resize closing and reduced-motion transitions are retained in the shared component.
+- Aligned navigation popups with their full parent control and tightened paper width, row spacing, typography and corner radius. Added small directional icons and a contained keyboard focus indicator. Language menu badges/checks use the same compact surface. Original menu destinations and mobile left drawer structure are unchanged.
+- Increased the orange saturation of page, hero and header gradient stops in the existing shared product configuration, keeping #F27534 as the base and ivory cards for readable content.
+- Updated duplicate audit and component/style ownership documentation. Frontend TypeScript checks, modern/legacy production builds and all six existing API/contract/navigation tests passed. Preview and updated popup modules/styles/product configuration returned HTTP 200 on port 5188. Browser inspection was attempted but the browser access host remained unavailable; no direct visual/device verification is claimed.

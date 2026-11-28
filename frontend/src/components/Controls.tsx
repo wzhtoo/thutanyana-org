@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { Button, Menu, MenuItem, ListItemText } from '@mui/material';
+import { Button, MenuItem, ListItemText } from '@mui/material';
+import { DropdownMenu } from './ui/DropdownMenu';
 import LanguageOutlined from '@mui/icons-material/LanguageOutlined';
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
 import CheckRounded from '@mui/icons-material/CheckRounded';
@@ -20,7 +21,13 @@ export function LanguageSwitcher() {
         aria-controls={anchor ? `${id}-menu` : undefined}
         aria-haspopup="menu"
         aria-expanded={Boolean(anchor)}
-        onClick={(event) => setAnchor(event.currentTarget)}
+        onClick={(event) => setAnchor(anchor ? null : event.currentTarget)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            setAnchor(event.currentTarget);
+          }
+        }}
         startIcon={<LanguageOutlined />}
         endIcon={
           <ExpandMoreRounded className={anchor ? 'language-chevron is-open' : 'language-chevron'} />
@@ -28,15 +35,13 @@ export function LanguageSwitcher() {
       >
         {codes[locale]}
       </Button>
-      <Menu
+      <DropdownMenu
         id={`${id}-menu`}
         anchorEl={anchor}
-        open={Boolean(anchor)}
+        labelledBy={`${id}-trigger`}
         onClose={() => setAnchor(null)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        PaperProps={{ className: 'language-menu' }}
-        MenuListProps={{ 'aria-labelledby': `${id}-trigger` }}
+        align="end"
+        className="language-menu"
       >
         {locales.map((value) => (
           <MenuItem
@@ -55,7 +60,7 @@ export function LanguageSwitcher() {
             {locale === value && <CheckRounded className="language-check" />}
           </MenuItem>
         ))}
-      </Menu>
+      </DropdownMenu>
     </div>
   );
 }

@@ -1,8 +1,10 @@
 import { forwardRef, useId, useState } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Button, Collapse, IconButton, Menu, MenuItem } from '@mui/material';
+import { Button, Collapse, IconButton, MenuItem } from '@mui/material';
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
+import ChevronRightRounded from '@mui/icons-material/ChevronRightRounded';
+import { DropdownMenu } from './ui/DropdownMenu';
 import { navigation, type NavigationItem } from '../config/navigation';
 import { SectionLink } from './SectionLink';
 import { usePreferences } from '../theme/Preferences';
@@ -54,13 +56,19 @@ function NavigationGroup({
   };
   function toggle(event: React.MouseEvent<HTMLElement>) {
     if (mobile) setExpanded((value) => !value);
-    else setAnchor(event.currentTarget);
+    else setAnchor(anchor === event.currentTarget ? null : event.currentTarget);
   }
   const triggerProps = {
     'aria-controls': open ? `${id}-submenu` : undefined,
     'aria-expanded': open,
     'aria-haspopup': mobile ? undefined : ('menu' as const),
     onClick: toggle,
+    onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
+      if (event.key === 'ArrowDown' && !mobile) {
+        event.preventDefault();
+        setAnchor(event.currentTarget);
+      }
+    },
   };
   return (
     <div className={`navigation-group${isSelected ? ' is-active' : ''}`}>
@@ -102,22 +110,27 @@ function NavigationGroup({
             </div>
           </Collapse>
         ) : (
-          <Menu
+          <DropdownMenu
             id={`${id}-submenu`}
-            anchorEl={anchor}
-            open={Boolean(anchor)}
+            anchorEl={anchor?.parentElement || null}
+            focusTarget={anchor}
+            labelledBy={`${id}-trigger`}
             onClose={() => setAnchor(null)}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-            transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-            PaperProps={{ className: 'navigation-menu' }}
-            MenuListProps={{ 'aria-labelledby': `${id}-trigger` }}
+            className="navigation-menu"
           >
             {item.children.map((child) => (
-              <MenuItem component={NavigationLink} item={child} key={child.id} onClick={close}>
-                {t(child.label)}
+              <MenuItem
+                component={NavigationLink}
+                item={child}
+                key={child.id}
+                onClick={close}
+                selected={selected(child)}
+              >
+                <span className="dropdown-label">{t(child.label)}</span>
+                <ChevronRightRounded className="dropdown-item-arrow" />
               </MenuItem>
             ))}
-          </Menu>
+          </DropdownMenu>
         ))}
     </div>
   );

@@ -19,8 +19,9 @@
     "cyan": "#00bfd6"
   },
   "gradients": {
-    "brand-gradient": "linear-gradient(152deg, #F27534 0%, #ffab73 25%, #ffe9cd 62%, #fff7ef 100%)",
-    "hero-gradient": "linear-gradient(116deg, #F27534 0%, #ffab72 57%, #ffd6a0 100%)",
-    "header-gradient": "linear-gradient(110deg, #fffdf9 0%, #fff4e8 65%, #ffe2cc 100%)"
+    "brand-gradient": "linear-gradient(152deg, #F27534 0%, #ff9c5f 30%, #ffd0a3 72%, #ffe9d1 100%)",
+    "hero-gradient": "linear-gradient(116deg, #F27534 0%, #ff9859 58%, #ffbd83 100%)",
+    "header-gradient": "linear-gradient(110deg, #fff4e7 0%, #ffdfc3 64%, #ffc28e 100%)",
+    "dropdown-gradient": "linear-gradient(150deg, #fffdf9 0%, #fff4e8 100%)"
   }
 }

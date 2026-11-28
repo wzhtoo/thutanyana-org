@@ -374,58 +374,31 @@ body,
 .language-chevron.is-open {
   transform: rotate(180deg);
 }
-.language-menu.MuiPaper-root {
-  min-width: 218px;
-  margin-top: 9px;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--card);
-  box-shadow: 0 15px 40px rgba(25, 114, 153, 0.17);
-}
-.language-menu .MuiList-root {
-  padding: 0;
-}
-.language-menu .language-option {
-  min-height: 53px;
-  border-radius: 11px;
-  padding: 10px 12px;
-  color: var(--ink);
-  margin-bottom: 3px;
-}
-.language-menu .language-option:last-child {
-  margin-bottom: 0;
-}
-.language-menu .language-option.Mui-selected,
-.language-menu .language-option.Mui-selected:hover {
-  color: var(--accent-ink);
-  background: var(--soft-blue);
-}
 .language-code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 33px;
-  height: 30px;
+  width: 28px;
+  height: 26px;
   background: var(--soft-blue);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 6px;
   font-family: 'Manrope Variable', sans-serif;
   font-size: 0.625rem;
   font-weight: 750;
-  margin-right: 12px;
+  margin-right: 9px;
 }
 .language-menu .MuiListItemText-root {
   margin: 0;
 }
 .language-menu .MuiTypography-root {
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
 }
 .language-check {
   color: #00a6be;
-  font-size: 20px !important;
-  margin-left: 17px;
+  font-size: 17px !important;
+  margin-left: 10px;
 }
 
 .admin-welcome {
@@ -501,9 +474,6 @@ body,
   }
   .language-trigger .MuiButton-endIcon {
     margin-left: 3px;
-  }
-  .language-menu.MuiPaper-root {
-    min-width: 208px;
   }
   .about-intro {
     padding: 27px 23px;

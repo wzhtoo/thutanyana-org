@@ -41,11 +41,13 @@ flowchart LR
 
 ## Current identity and motion
 
-The single design system uses a `#F27534` gradient canvas, ivory surfaces and the logo's blue/cyan accents. Product identity and palette live in `shared/config/product.json`; `frontend/src/theme/theme.ts` supplies both MUI tokens and CSS variables from it. `styles/navigation.css` owns header, menu and brand sizing; `styles/brand.css` owns component refinements; `styles/single-page.css` owns section layouts. The shared brand renders the original symbol and two editable text elements. Fonts are served locally from Fontsource packages. Motion is progressive enhancement with reduced-motion support. Development API traffic binds to loopback, and the frontend port is 5188.
+The single design system uses a `#F27534` gradient canvas, ivory surfaces and the logo's blue/cyan accents. Product identity and palette live in `shared/config/product.json`; `frontend/src/theme/theme.ts` supplies both MUI tokens and CSS variables from it. `styles/navigation.css` owns header, navigation triggers and brand sizing; `styles/dropdown.css` owns shared popup/item sizing and focus states; `styles/brand.css` owns component refinements; `styles/single-page.css` owns section layouts. The shared brand renders the original symbol and two editable text elements. Fonts are served locally from Fontsource packages. Motion is progressive enhancement with reduced-motion support. Development API traffic binds to loopback, and the frontend port is 5188.
 
 ## Single-page public navigation
 
 The five primary sections live on the root page and are addressed by hash. SectionLink handles repeated selection of the current anchor; useSectionNavigation handles offsets, active sections and legacy route changes. The shared navigation tree contains the original Home/Activity/Services/Resources submenu hierarchy. Parent section links scroll; their chevrons open accessible MUI menus. Mobile uses the same tree in collapsible groups inside the left drawer. Service details use a dialog. Resources and Contact expose embedded variants. About extracts all three biographies from the preserved snapshot and uses versioned edited portraits with original path fallbacks. Articles keep their routes and metadata; original informational pages remain accessible through `/pages/:slug`.
+
+Navigation and language popups use `components/ui/DropdownMenu` with MUI Popper/MenuList, not a modal. Opening them does not dim or lock the page. The shared component handles click-away closing, Escape/Tab focus return, resize closing, collision-aware positioning and reduced-motion transitions. MUI MenuList supplies arrow/Home/End navigation; triggers also open with ArrowDown. Keyboard focus uses a contained blue inset indicator rather than the global orange link outline. Dialogs and mobile drawers retain their intended modal behaviour.
 
 ## Maintenance ownership
 
