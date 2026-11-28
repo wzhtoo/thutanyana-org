@@ -9,7 +9,7 @@ export default defineConfig({
       modernPolyfills: true,
     }),
   ],
-  server: { proxy: { '/api': 'http://127.0.0.1:4000' } },
+  server: { port: 5188, proxy: { '/api': 'http://127.0.0.1:4000' } },
   build: {
     cssTarget: 'safari12',
     chunkSizeWarningLimit: 900,

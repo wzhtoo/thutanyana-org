@@ -23,7 +23,13 @@ export function createApp(
   app.set('trust proxy', env.TRUST_PROXY);
   app.use(helmet());
   const origins = [new URL(env.FRONTEND_URL).origin];
-  if (env.NODE_ENV !== 'production') origins.push('http://127.0.0.1:5173', 'http://localhost:5173');
+  if (env.NODE_ENV !== 'production')
+    origins.push(
+      'http://127.0.0.1:5173',
+      'http://localhost:5173',
+      'http://127.0.0.1:5188',
+      'http://localhost:5188',
+    );
   app.use(cors({ origin: origins, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());

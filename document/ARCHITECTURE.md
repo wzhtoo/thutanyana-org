@@ -38,3 +38,7 @@ flowchart LR
 - Interface, home-page copy and editorial translations are supported in three languages. Historical pages/posts retain their original wording; missing translations display an explicit original-language notice.
 - The snapshot is a migration fallback. If a historical article is archived in the database and the API is subsequently unavailable, its bundled original can still be shown. If removal must be absolute, remove it from the snapshot and redeploy as well.
 - No actual cloud database, SMTP account, production admin account or domain change is embedded in this repository.
+
+## Current identity and motion
+
+The shared design system uses orange `#F27534`, warm light surfaces and a plum dark theme. MUI tokens live in `frontend/src/theme/theme.ts`; layout and visual refinements live in `styles/brand.css`. The brand component renders the original symbol and two editable text elements. Fonts are served locally from Fontsource packages. Scroll reveals are progressive enhancement with IntersectionObserver and respect reduced-motion preferences. Development API traffic binds to loopback, and the default frontend port is 5188.

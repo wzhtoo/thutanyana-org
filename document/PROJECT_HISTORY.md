@@ -49,3 +49,21 @@ Requested migration from the owner's WordPress website to React/TypeScript + MUI
 ### Commit convention
 
 The requested subject for this delivery is exactly `initial commit`. No AGENTS.md file is created.
+
+## 28 November 2026 — Orange identity and local administrator
+
+- The user selected the orange of the existing Explore our services button (`#F27534`) as the shared brand accent for the public website and admin panel.
+- Replaced the flattened header image with three independent elements: the existing quill symbol, the editable Thuta Nyana wordmark and the Research & Consultancy Services descriptor. The original full logo remains preserved.
+- Added locally served Manrope, Noto Sans Myanmar and Noto Sans SC fonts. Reworked typography, warm surfaces, spacing, service/resource cards, dashboard metrics, sidebar and buttons. The dark theme now uses warm plum surfaces without black. Previous ocean preferences migrate to the new dark theme.
+- Added staggered hero entrances, scroll reveals, card/image hover effects and gentle photo-caption motion. Reduced-motion preferences disable these effects; browsers without IntersectionObserver show the content immediately.
+- Created a local administrator in the isolated development database. Credentials are not in Git. See `LOCAL_PREVIEW.md` for the current preview and manual startup instructions.
+- Development API binding is restricted to loopback; production still binds the hosting service interface. Vite's default port is now 5188 and development origins accept both 5188 and the earlier 5173.
+- Automatic backend startup was rejected by execution approval review with `blocked by policy`. The frontend remains available; a machine-local manual launcher is supplied for the user. No auth bypass was added.
+- Browser inspection was attempted again, but the browser access host remained unavailable. Final checks for this revision are recorded after validation.
+
+### Revision verification
+
+- Local administrator creation and bcrypt password verification completed successfully against the isolated database. Passwords were not written to the repository.
+- TypeScript checks, the modern/legacy production build, three API workflows and the PostgreSQL integration workflow passed. `npm audit` reported zero vulnerabilities.
+- Website, `/admin`, the updated entry module, orange stylesheet and separate logo mark returned HTTP 200 from port 5188. Full browser visual inspection remains unavailable.
+- The frontend preview and local database remain running for the user. The API is not running because automatic startup was rejected; `.local/start-api.cmd` is provided for manual use.

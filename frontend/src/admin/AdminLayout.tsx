@@ -260,7 +260,15 @@ export function AdminLayout() {
               </IconButton>
               <Avatar
                 className="header-avatar"
-                sx={{ width: 34, height: 34, bgcolor: 'primary.main', fontSize: 15 }}
+                sx={{
+                  width: 34,
+                  height: 34,
+                  bgcolor: 'primary.main',
+                  color: 'primary.contrastText',
+                  borderRadius: '11px',
+                  fontSize: 15,
+                  fontWeight: 750,
+                }}
               >
                 {user.name.slice(0, 1)}
               </Avatar>

@@ -2,7 +2,7 @@
 
 React + TypeScript + MUI website and an Express + Prisma API for Thuta Nyana Research & Consultancy Services.
 
-Frontend ကို Vercel၊ backend ကို Render၊ PostgreSQL database ကို Neon အတွက် ပြင်ဆင်ထားပါသည်။ Logo အခြေခံ light/ocean theme၊ EN/မြန်မာ/中文 interface၊ resources publishing၊ contact inbox၊ email replies နှင့် notifications ပါဝင်ပါသည်။
+Frontend ကို Vercel၊ backend ကို Render၊ PostgreSQL database ကို Neon အတွက် ပြင်ဆင်ထားပါသည်။ Logo အခြေခံ light/warm dark theme၊ EN/မြန်မာ/中文 interface၊ resources publishing၊ contact inbox၊ email replies နှင့် notifications ပါဝင်ပါသည်။
 
 ## Run locally
 
@@ -28,7 +28,7 @@ npm.cmd run admin:create -w backend
 npm.cmd run dev
 ```
 
-Open `http://127.0.0.1:5173` and `/admin`. No default or public admin account exists. Remove `ADMIN_PASSWORD` from the environment after creating the account. The creation command does not overwrite an existing password.
+Open `http://127.0.0.1:5188` and `/admin`. No default or public admin account exists. Remove `ADMIN_PASSWORD` from the environment after creating the account. The creation command does not overwrite an existing password.
 
 To preview just the public frontend, use `npm.cmd run dev -w frontend`. It can show the archived WordPress content without an API; contact forms and admin require the configured backend.
 
@@ -72,3 +72,5 @@ npm.cmd audit
 The database integration test needs an isolated, migrated and seeded test database. CI supplies PostgreSQL and runs the seed twice to verify idempotency. Never run test workflows against production.
 
 See [deployment](document/DEPLOYMENT.md), [project history](document/PROJECT_HISTORY.md), [workflow](document/WORKFLOW.md), [content migration](document/CONTENT_MIGRATION.md) and [future Codex sessions](document/CODEX_CONTINUATION.md).
+
+For the current machine-local admin preview, see [local preview](document/LOCAL_PREVIEW.md).

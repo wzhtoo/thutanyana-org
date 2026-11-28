@@ -4,7 +4,7 @@ import { z } from 'zod';
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().default(4000),
-  FRONTEND_URL: z.string().url().default('http://localhost:5173'),
+  FRONTEND_URL: z.string().url().default('http://127.0.0.1:5188'),
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
   API_PROXY_SECRET: z.string().min(32).optional(),
   SMTP_HOST: z.string().optional(),

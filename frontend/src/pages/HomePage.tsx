@@ -83,7 +83,7 @@ export function HomePage() {
       </section>
       <section className="intro-section section">
         <Container maxWidth="lg">
-          <div className="intro-grid">
+          <div className="intro-grid" data-reveal>
             <div>
               <span className="overline">{t('introLabel')}</span>
               <h2>{t('introTitle')}</h2>
@@ -107,7 +107,12 @@ export function HomePage() {
           </div>
           <div className="services-grid">
             {services.map((service, i) => (
-              <article className="service-card" key={service.path}>
+              <article
+                className="service-card"
+                key={service.path}
+                data-reveal
+                data-reveal-delay={i}
+              >
                 <div className={`service-icon service-icon-${i}`}>{service.icon}</div>
                 <h3>{service.title}</h3>
                 <p>{service.body}</p>
@@ -121,7 +126,7 @@ export function HomePage() {
       </section>
       <section className="section dream-section">
         <Container maxWidth="lg">
-          <div className="dream-grid">
+          <div className="dream-grid" data-reveal>
             <div className="dream-photo">
               <img
                 src={workshopImage}
@@ -146,7 +151,7 @@ export function HomePage() {
       </section>
       <section className="resources-section section">
         <Container maxWidth="lg">
-          <div className="heading-row">
+          <div className="heading-row" data-reveal>
             <div>
               <span className="overline">{t('resourcesLabel')}</span>
               <h2>{t('resourcesTitle')}</h2>

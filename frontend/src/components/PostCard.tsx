@@ -7,7 +7,7 @@ export function PostCard({ post }: { post: Post }) {
   const { t, locale } = usePreferences();
   const row = localizedPost(post, locale);
   return (
-    <article className="post-card">
+    <article className="post-card" data-reveal>
       <Link
         to={`/resources/${row.slug}`}
         className="post-image-link"

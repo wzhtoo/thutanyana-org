@@ -65,7 +65,7 @@ Until those settings are present, the admin inbox shows a configuration notice a
 4. A test contact submission appears in Inbox and Notifications.
 5. Send a reply to your own test address and verify receipt and sender authentication.
 6. Check Facebook/LinkedIn/X previews on a deployed article URL.
-7. Check a physical iPhone 7 (iOS 12.5+), 375 × 667 layout, keyboard interaction, language selection, left hamburger and both themes.
+7. Check a physical iPhone 7 (iOS 12.5+), 375 × 667 layout, keyboard interaction, language selection, left hamburger and both warm themes.
 8. Update DNS only after the preview is accepted. Keep a backup of the WordPress site and database.
 
 ## Current deployment state

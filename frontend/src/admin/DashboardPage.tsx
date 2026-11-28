@@ -50,8 +50,14 @@ export function DashboardPage() {
         </Button>
       </div>
       <div className="metrics-grid">
-        {metrics.map((m) => (
-          <Paper variant="outlined" className="metric-card" key={m.label}>
+        {metrics.map((m, i) => (
+          <Paper
+            variant="outlined"
+            className="metric-card"
+            key={m.label}
+            data-reveal
+            data-reveal-delay={i}
+          >
             <span className={`metric-icon ${m.className}`}>{m.icon}</span>
             <div>
               <p>{m.label}</p>
@@ -60,7 +66,7 @@ export function DashboardPage() {
           </Paper>
         ))}
       </div>
-      <section className="admin-welcome">
+      <section className="admin-welcome" data-reveal>
         <div>
           <span className="overline">{t('resourcesLabel')}</span>
           <h2>{t('resourcesTitle')}</h2>
@@ -72,7 +78,7 @@ export function DashboardPage() {
         <ArticleOutlined />
       </section>
       <div className="admin-overview-grid">
-        <Paper variant="outlined" className="dashboard-panel">
+        <Paper variant="outlined" className="dashboard-panel" data-reveal>
           <div className="panel-heading">
             <h2>{t('recent')}</h2>
             <Link to="/admin/resources">{t('viewAll')}</Link>
@@ -98,7 +104,7 @@ export function DashboardPage() {
           ))}
           {!posts.length && <p className="empty-message">{t('noPosts')}</p>}
         </Paper>
-        <Paper variant="outlined" className="dashboard-panel">
+        <Paper variant="outlined" className="dashboard-panel" data-reveal data-reveal-delay="1">
           <div className="panel-heading">
             <h2>{t('inbox')}</h2>
             <Link to="/admin/inbox">{t('viewAll')}</Link>
