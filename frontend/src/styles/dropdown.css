@@ -18,6 +18,17 @@
 .dropdown-paper.language-menu {
   width: 200px;
 }
+.dropdown-paper.theme-menu {
+  width: 200px;
+}
+.theme-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  margin-right: 9px;
+  color: var(--accent-ink);
+}
 .dropdown-paper .MuiMenuItem-root {
   min-height: 40px;
   padding: 8px 12px;

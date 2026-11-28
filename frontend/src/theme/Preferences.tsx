@@ -6,7 +6,7 @@ import { translations } from '../i18n/translations';
 import type { TranslationKey } from '../i18n/translations';
 import { createSiteTheme } from './theme';
 import { isLocale } from '../../../shared/contracts/content';
-import { normalizeThemeMode } from './appearance';
+import { defaultThemeMode, normalizeThemeMode } from './appearance';
 import type { ThemeMode } from './appearance';
 
 function read(key: string, fallback: string) {
@@ -19,12 +19,14 @@ function read(key: string, fallback: string) {
 const PreferencesContext = createContext({
   locale: 'en' as Locale,
   setLocale: (_v: Locale) => {},
-  mode: 'light' as ThemeMode,
-  toggleTheme: () => {},
+  mode: defaultThemeMode,
+  setThemeMode: (_mode: ThemeMode) => {},
   t: (key: TranslationKey) => translations.en[key],
 });
 export function Preferences({ children }: { children: ReactNode }) {
-  const [mode, setMode] = useState<ThemeMode>(() => normalizeThemeMode(read('tn-theme', 'light')));
+  const [mode, setMode] = useState<ThemeMode>(() =>
+    normalizeThemeMode(read('tn-theme', defaultThemeMode)),
+  );
   const [locale, setLocale] = useState<Locale>(() => {
     const value = read('tn-locale', 'en');
     return isLocale(value) ? value : 'en';
@@ -44,15 +46,12 @@ export function Preferences({ children }: { children: ReactNode }) {
     } catch {}
   }, [mode]);
   const theme = useMemo(() => createSiteTheme(locale, mode), [locale, mode]);
-  const toggleTheme = useCallback(
-    () => setMode((current) => (current === 'light' ? 'dark' : 'light')),
-    [],
-  );
+  const setThemeMode = useCallback((next: ThemeMode) => setMode(normalizeThemeMode(next)), []);
   // Appearance changes must not restart locale-dependent API polling or editor effects.
   const t = useCallback((key: TranslationKey) => translations[locale][key], [locale]);
   const value = useMemo(
-    () => ({ locale, setLocale, mode, toggleTheme, t }),
-    [locale, mode, toggleTheme, t],
+    () => ({ locale, setLocale, mode, setThemeMode, t }),
+    [locale, mode, setThemeMode, t],
   );
   return (
     <PreferencesContext.Provider value={value}>

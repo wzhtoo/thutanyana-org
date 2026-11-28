@@ -34,7 +34,7 @@
 - API tests exercise authentication, origin protection, draft/publish/archive, contact persistence boundaries, notification read state, SMTP success/failure and retry idempotency.
 - The PostgreSQL integration test verifies migrations/seeding, session records, publishing visibility and message/notification relations.
 - CI repeats the seed to detect accidental duplication.
-- Browser QA must cover desktop and 375 × 667, both light/dark appearances, three languages, keyboard-operated submenus, long Myanmar titles and left-side drawers. A successful build is not proof of old Safari compatibility.
+- Browser QA must cover desktop and 375 × 667, all Light/Warm/Dark appearances, three languages, keyboard-operated submenus, long Myanmar titles and left-side drawers. A successful build is not proof of old Safari compatibility.
 
 ## Production changes
 

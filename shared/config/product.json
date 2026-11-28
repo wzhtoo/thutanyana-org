@@ -14,7 +14,7 @@
     "input-border": "#7b9aa7",
     "scrollbar-thumb": "#d65e20",
     "scrollbar-hover": "#b54413",
-    "scrollbar-track": "#fff0e0",
+    "scrollbar-track": "#f0f4f7",
     "overlay": "rgba(34,82,106,.5)",
     "selection": "#b9edf4",
     "on-selection": "#17475b",
@@ -28,63 +28,91 @@
     "warning-ink": "#8e611b",
     "ink": "#102f42",
     "muted": "#173447",
-    "wordmark": "#c84811",
-    "brand-tagline": "#a53c13",
-    "page": "#fff7ef",
+    "page": "#f7f9fb",
     "card": "#fffdf9",
-    "surface": "#fff0e0",
-    "soft": "#ffeadb",
+    "surface": "#f0f4f7",
+    "soft": "#fff0e5",
     "soft-blue": "#e3f5fa",
-    "line": "#d5e8ee",
+    "line": "#d5e1e8",
     "halo": "#ffe0ca",
     "blue": "#087fae",
     "cyan": "#00bfd6"
   },
   "gradients": {
-    "canvas-gradient": "linear-gradient(135deg, #fff8ef 0%, #ffe6d0 70%, #ffd3ad 100%)",
-    "header-gradient": "linear-gradient(110deg, #fff6eb 0%, #ffd4b0 64%, #ffb47b 100%)",
+    "canvas-gradient": "linear-gradient(135deg, #f9fbfc 0%, #f3f6f8 70%, #edf2f6 100%)",
+    "header-gradient": "linear-gradient(110deg, #fffdf9 0%, #f3f6f8 100%)",
     "feature-gradient": "linear-gradient(115deg, #075b7c, #06465f)",
-    "dropdown-gradient": "linear-gradient(150deg, #fffdf9 0%, #fff4e8 100%)"
+    "dropdown-gradient": "linear-gradient(150deg, #fffdf9 0%, #f0f4f7 100%)"
   },
-  "darkTheme": {
-    "colors": {
-      "accent-ink": "#b9eafa",
-      "action": "#ffb37b",
-      "action-hover": "#ffc99f",
-      "on-action": "#173447",
-      "on-feature": "#eef7fb",
-      "ink": "#eef7fb",
-      "muted": "#d2e5ef",
-      "wordmark": "#ffb37b",
-      "brand-tagline": "#ffd5b8",
-      "page": "#243f55",
-      "card": "#2a485f",
-      "surface": "#35566d",
-      "soft": "#4b4e51",
-      "soft-blue": "#285d74",
-      "line": "#638096",
-      "halo": "#466279",
-      "input-border": "#89a4b7",
-      "scrollbar-thumb": "#F27534",
-      "scrollbar-hover": "#ffb37b",
-      "scrollbar-track": "#2a485f",
-      "overlay": "rgba(32,57,76,.65)",
-      "selection": "#416b85",
-      "on-selection": "#eef7fb",
-      "info-surface": "#33566e",
-      "info-ink": "#cceeff",
-      "success-surface": "#33564f",
-      "success-ink": "#cff5dc",
-      "error-surface": "#624b51",
-      "error-ink": "#ffd7cc",
-      "warning-surface": "#5d5043",
-      "warning-ink": "#ffe1ad"
+  "brandIdentity": {
+    "wordmark": "#c84811",
+    "tagline": "#a53c13",
+    "surface": "#fffdf9"
+  },
+  "themes": {
+    "warm": {
+      "colors": {
+        "accent-ink": "#744124",
+        "action": "#92441f",
+        "action-hover": "#733315",
+        "on-action": "#ffffff",
+        "ink": "#3d2f27",
+        "muted": "#514034",
+        "page": "#fff6ed",
+        "card": "#fffaf5",
+        "surface": "#fff0e0",
+        "soft": "#ffe4cf",
+        "soft-blue": "#fff0df",
+        "line": "#dfc9b8",
+        "halo": "#ffe0ca",
+        "input-border": "#aa8063",
+        "scrollbar-track": "#fff0e0"
+      },
+      "gradients": {
+        "canvas-gradient": "linear-gradient(135deg, #fff8ef 0%, #ffe6d0 70%, #ffd3ad 100%)",
+        "header-gradient": "linear-gradient(110deg, #fff6eb 0%, #ffd4b0 64%, #ffb47b 100%)",
+        "feature-gradient": "linear-gradient(115deg, #8c4b2f, #703922)",
+        "dropdown-gradient": "linear-gradient(150deg, #fffaf5 0%, #fff0e0 100%)"
+      }
     },
-    "gradients": {
-      "canvas-gradient": "linear-gradient(135deg, #243f55 0%, #2d4d64 70%, #3b5064 100%)",
-      "header-gradient": "linear-gradient(110deg, #2a485f 0%, #35566d 100%)",
-      "feature-gradient": "linear-gradient(115deg, #34516b, #3b5c74)",
-      "dropdown-gradient": "linear-gradient(150deg, #2a485f 0%, #35566d 100%)"
+    "dark": {
+      "colors": {
+        "accent-ink": "#ffc59a",
+        "action": "#f4a66d",
+        "action-hover": "#ffc18c",
+        "on-action": "#21160f",
+        "on-feature": "#f5f3f0",
+        "ink": "#f5f3f0",
+        "muted": "#d0cdca",
+        "page": "#0a0a0b",
+        "card": "#161618",
+        "surface": "#202023",
+        "soft": "#2b2724",
+        "soft-blue": "#272b30",
+        "line": "#434348",
+        "halo": "#302b26",
+        "input-border": "#727278",
+        "scrollbar-thumb": "#F27534",
+        "scrollbar-hover": "#ffb37b",
+        "scrollbar-track": "#161618",
+        "overlay": "rgba(0,0,0,.6)",
+        "selection": "#624a36",
+        "on-selection": "#f5f3f0",
+        "info-surface": "#172b33",
+        "info-ink": "#cceeff",
+        "success-surface": "#1f3128",
+        "success-ink": "#cff5dc",
+        "error-surface": "#3a2526",
+        "error-ink": "#ffd7cc",
+        "warning-surface": "#392f22",
+        "warning-ink": "#ffe1ad"
+      },
+      "gradients": {
+        "canvas-gradient": "linear-gradient(135deg, #080809 0%, #101012 70%, #171719 100%)",
+        "header-gradient": "linear-gradient(110deg, #111113 0%, #1b1b1e 100%)",
+        "feature-gradient": "linear-gradient(115deg, #202023, #2b2522)",
+        "dropdown-gradient": "linear-gradient(150deg, #161618 0%, #202023 100%)"
+      }
     }
   }
 }

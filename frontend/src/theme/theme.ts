@@ -4,17 +4,17 @@ import type { Locale } from '../types';
 import product from '../../../shared/config/product.json';
 import { fontFamilies, readingSizes, typographyMetrics, myanmarTypeVariables } from './typography';
 
-import { appearanceFor } from './appearance';
+import { appearanceFor, defaultThemeMode } from './appearance';
 import type { ThemeMode } from './appearance';
 
 export const brandOrange = product.colors.accent;
-export function createSiteTheme(locale: Locale, mode: ThemeMode = 'light') {
-  const { colors, gradients } = appearanceFor(mode);
+export function createSiteTheme(locale: Locale, mode: ThemeMode = defaultThemeMode) {
+  const { colors, gradients, identity } = appearanceFor(mode);
   const metrics = typographyMetrics(locale);
   return createTheme({
     shadows: ['none', ...Array(24).fill('0 12px 40px rgba(25,114,153,.12)')] as Shadows,
     palette: {
-      mode,
+      mode: mode === 'dark' ? 'dark' : 'light',
       primary: {
         main: colors.action,
         light: colors['soft-blue'],
@@ -75,6 +75,9 @@ export function createSiteTheme(locale: Locale, mode: ThemeMode = 'light') {
             ),
             ...Object.fromEntries(
               Object.entries(gradients).map(([key, value]) => [`--${key}`, value]),
+            ),
+            ...Object.fromEntries(
+              Object.entries(identity).map(([key, value]) => [`--brand-${key}`, value]),
             ),
             '--shadow': '0 18px 50px rgba(25,114,153,.1)',
             '--font-body': fontFamilies[locale],

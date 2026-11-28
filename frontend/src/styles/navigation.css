@@ -15,6 +15,21 @@
   text-align: left;
   padding: 0;
   background: transparent;
+  position: relative;
+  isolation: isolate;
+}
+/* The same logo colours and backing in every appearance; no image filters. */
+.brand::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  bottom: -4px;
+  left: -6px;
+  background: var(--brand-surface);
+  border-radius: 10px;
+  z-index: -1;
+  pointer-events: none;
 }
 .site-controls {
   display: flex;
@@ -52,7 +67,7 @@
 }
 .brand-name {
   display: block;
-  color: var(--wordmark);
+  color: var(--brand-wordmark);
   font-family: 'Manrope Variable', sans-serif;
   font-size: var(--brand-name-size);
   font-weight: 800;

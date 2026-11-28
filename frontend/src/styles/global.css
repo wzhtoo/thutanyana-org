@@ -677,7 +677,7 @@ svg {
 }
 .article-byline img {
   object-fit: contain;
-  background: var(--card);
+  background: var(--brand-surface);
   border-radius: 50%;
   padding: 5px;
   margin-right: 12px;
