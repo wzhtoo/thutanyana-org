@@ -2,14 +2,11 @@ import { createTheme } from '@mui/material/styles';
 import type { Shadows } from '@mui/material/styles/shadows';
 import type { Locale } from '../types';
 import product from '../../../shared/config/product.json';
+import { fontFamilies, typographyMetrics, myanmarTypeVariables } from './typography';
 
 export const brandOrange = product.colors.accent;
-export const fontFamilies = {
-  en: '"Manrope Variable", "Noto Sans Myanmar", "Noto Sans SC Variable", Arial, sans-serif',
-  my: '"Noto Sans Myanmar", "Manrope Variable", "Myanmar Text", sans-serif',
-  zh: '"Noto Sans SC Variable", "Manrope Variable", "PingFang SC", "Microsoft YaHei", sans-serif',
-};
 export function createSiteTheme(locale: Locale) {
+  const metrics = typographyMetrics(locale);
   return createTheme({
     shadows: ['none', ...Array(24).fill('0 12px 40px rgba(25,114,153,.12)')] as Shadows,
     palette: {
@@ -33,25 +30,29 @@ export function createSiteTheme(locale: Locale) {
       fontFamily: fontFamilies[locale],
       fontSize: 14,
       h1: {
-        fontWeight: 700,
-        lineHeight: locale === 'my' ? 1.55 : 1.16,
-        letterSpacing: locale === 'en' ? '-.045em' : '0',
+        fontWeight: metrics.headingWeight,
+        lineHeight: metrics.h1Leading,
+        letterSpacing: metrics.tracking,
       },
       h2: {
-        fontWeight: 700,
-        lineHeight: locale === 'my' ? 1.6 : 1.25,
+        fontWeight: metrics.headingWeight,
+        lineHeight: metrics.h2Leading,
         letterSpacing: locale === 'en' ? '-.035em' : '0',
       },
-      h3: { fontWeight: 650, lineHeight: 1.5 },
-      button: { fontWeight: 750, textTransform: 'none', letterSpacing: 0 },
-      body1: { fontWeight: 400, lineHeight: 1.85 },
-      body2: { lineHeight: 1.75 },
+      h3: {
+        fontWeight: locale === 'my' ? metrics.headingWeight : 650,
+        lineHeight: metrics.h3Leading,
+      },
+      button: { fontWeight: metrics.buttonWeight, textTransform: 'none', letterSpacing: 0 },
+      body1: { fontWeight: 400, lineHeight: metrics.bodyLeading },
+      body2: { lineHeight: locale === 'my' ? metrics.bodyLeading : 1.75 },
     },
     shape: { borderRadius: 16 },
     components: {
       MuiCssBaseline: {
         styleOverrides: {
           ':root': {
+            ...myanmarTypeVariables,
             ...Object.fromEntries(
               Object.entries(product.colors).map(([key, value]) => [`--${key}`, value]),
             ),
@@ -74,6 +75,7 @@ export function createSiteTheme(locale: Locale) {
             padding: '12px 24px',
             fontSize: '.9375rem',
             minHeight: 46,
+            ...(locale === 'my' && { lineHeight: 1.9, fontWeight: metrics.buttonWeight }),
             transition: 'transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease',
             '&:hover': { transform: 'translateY(-2px)' },
             '&:active': { transform: 'translateY(0)' },
@@ -129,6 +131,9 @@ export function createSiteTheme(locale: Locale) {
         },
       },
       MuiTextField: { defaultProps: { variant: 'outlined', fullWidth: true } },
+      MuiInputLabel: {
+        styleOverrides: { root: locale === 'my' ? { lineHeight: 1.8, letterSpacing: 0 } : {} },
+      },
       MuiOutlinedInput: {
         styleOverrides: {
           root: { fontSize: '1rem', borderRadius: 12 },
@@ -147,7 +152,7 @@ export function createSiteTheme(locale: Locale) {
       },
       MuiChip: {
         styleOverrides: {
-          root: { fontWeight: 650, borderRadius: 7 },
+          root: { fontWeight: locale === 'my' ? 600 : 650, borderRadius: 7 },
           colorPrimary: {
             backgroundColor: '#ffeadb',
             color: '#a44921',
@@ -156,7 +161,7 @@ export function createSiteTheme(locale: Locale) {
       },
       MuiTab: {
         styleOverrides: {
-          root: { fontWeight: 650, '&.Mui-selected': { color: '#08779f' } },
+          root: { fontWeight: locale === 'my' ? 600 : 650, '&.Mui-selected': { color: '#08779f' } },
         },
       },
       MuiTooltip: { styleOverrides: { tooltip: { backgroundColor: '#187da0', fontSize: 13 } } },

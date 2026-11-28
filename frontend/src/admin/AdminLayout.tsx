@@ -27,6 +27,7 @@ import { LanguageSwitcher } from '../components/Controls';
 import { usePreferences } from '../theme/Preferences';
 import { api, ApiError, apiPaths, errorMessage } from '../lib/api';
 import type { Post, Message, Notification } from '../types';
+import product from '../../../shared/config/product.json';
 interface User {
   id: string;
   name: string;
@@ -98,7 +99,9 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
           </Link>
         </form>
       </Container>
-      <footer>Thuta Nyana Co., Ltd. · Research & Consultancy Services</footer>
+      <footer lang="en">
+        {product.legalName} · {product.tagline}
+      </footer>
     </div>
   );
 }
@@ -240,8 +243,12 @@ export function AdminLayout() {
               >
                 <MenuOutlined />
               </IconButton>
-              <span>
-                Thuta Nyana <span className="header-divider">/</span> <strong>{t('admin')}</strong>
+              <div className="admin-header-brand">
+                <Brand />
+              </div>
+              <span className="admin-header-context">
+                <span lang="en">{product.name}</span> <span className="header-divider">/</span>{' '}
+                <strong>{t('admin')}</strong>
               </span>
             </div>
             <div className="admin-header-actions">
@@ -307,7 +314,9 @@ export function AdminLayout() {
             <Outlet />
           </main>
           <footer className="admin-footer">
-            <span>© {new Date().getFullYear()} Thuta Nyana Co., Ltd.</span>
+            <span lang="en">
+              © {new Date().getFullYear()} {product.legalName}
+            </span>
             <Link to="/">{t('website')}</Link>
           </footer>
         </div>

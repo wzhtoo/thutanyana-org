@@ -1,0 +1,136 @@
+/* Myanmar shaping and scale. English wordmarks and original English prose keep lang="en". */
+body:lang(my),
+h1:lang(my),
+h2:lang(my),
+h3:lang(my),
+p:lang(my),
+a:lang(my),
+button:lang(my),
+label:lang(my),
+.overline:lang(my),
+.MuiMenuItem-root:lang(my) {
+  letter-spacing: 0;
+  word-break: normal;
+}
+h1:lang(my),
+h2:lang(my),
+h3:lang(my),
+p:lang(my) {
+  font-family: var(--my-font);
+  overflow-wrap: break-word;
+}
+h1:lang(my),
+h2:lang(my),
+h3:lang(my) {
+  font-weight: var(--my-heading-weight);
+}
+h1:lang(my) {
+  font-size: var(--my-page-size);
+  line-height: var(--my-h1-leading);
+}
+h2:lang(my) {
+  font-size: var(--my-section-size);
+  line-height: var(--my-h2-leading);
+}
+h3:lang(my) {
+  font-size: var(--my-card-size);
+  line-height: var(--my-h3-leading);
+}
+p:lang(my),
+.prose:lang(my) {
+  line-height: var(--my-body-leading);
+}
+.hero h1:lang(my) {
+  font-size: var(--my-hero-size);
+  max-width: 100%;
+  margin-bottom: 24px;
+}
+.hero-copy > p:lang(my) {
+  font-size: 1rem;
+  line-height: var(--my-body-leading);
+}
+.overline:lang(my),
+.hero-eyebrow:lang(my) {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 2;
+}
+.navigation-row > a:lang(my),
+.navigation-row > .navigation-label:lang(my) {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.9;
+}
+.mobile-nav .navigation-row > a:lang(my),
+.mobile-nav .navigation-label:lang(my) {
+  font-size: 0.9375rem;
+}
+.dropdown-paper .MuiMenuItem-root:lang(my) {
+  font-weight: 600;
+  line-height: 1.95;
+}
+.admin-shell h1:lang(my),
+.login-form h1:lang(my) {
+  font-size: var(--my-admin-title-size);
+}
+.admin-sidebar nav > a:lang(my),
+.admin-mobile-sidebar nav > a:lang(my) {
+  line-height: 1.95;
+  font-weight: 600;
+}
+.title-field textarea:lang(my) {
+  font-weight: 600;
+  line-height: var(--my-body-leading);
+}
+/* Chinese keeps its script-specific spacing without borrowing Myanmar metrics. */
+h1:lang(zh),
+h2:lang(zh),
+h3:lang(zh) {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+@media (max-width: 1199px) {
+  .hero h1:lang(my) {
+    font-size: var(--my-hero-tablet-size);
+  }
+}
+@media (max-width: 699px) {
+  h1:lang(my) {
+    font-size: var(--my-page-mobile-size);
+  }
+  h2:lang(my) {
+    font-size: var(--my-section-mobile-size);
+  }
+  h3:lang(my) {
+    font-size: var(--my-card-mobile-size);
+  }
+  .hero h1:lang(my) {
+    font-size: var(--my-hero-mobile-size);
+    margin-bottom: 22px;
+  }
+  .hero-actions .MuiButton-root:lang(my) {
+    font-size: 0.875rem;
+  }
+  .hero-actions:lang(my) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .hero-actions:lang(my) > a + a {
+    margin: 16px 0 0;
+    font-size: 0.8125rem;
+    line-height: 2;
+  }
+  .utility-bar:lang(my) {
+    font-size: 0.6875rem;
+    line-height: 2;
+  }
+  .admin-shell h1:lang(my),
+  .login-form h1:lang(my) {
+    font-size: var(--my-admin-mobile-size);
+  }
+}
+@media (max-width: 359px) {
+  .hero h1:lang(my) {
+    font-size: var(--my-hero-narrow-size);
+  }
+}

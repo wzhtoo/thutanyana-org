@@ -9,6 +9,7 @@ import { PostCard } from '../components/PostCard';
 import { ContentBody } from '../components/ContentBody';
 import { ShareBar } from '../components/ShareBar';
 import { localizedPost, dateLabel } from '../lib/content';
+import product from '../../../shared/config/product.json';
 export function ResourcesPage({ embedded = false }: { embedded?: boolean }) {
   const { t, locale } = usePreferences();
   const { posts } = usePosts();
@@ -167,9 +168,9 @@ export function ArticlePage() {
               </p>
             )}
             <div className="article-byline">
-              <img src="/media/wordpress/2019/09/sitelogo.png" alt="" width="44" height="44" />
+              <img src={product.logo} alt="" width="44" height="44" />
               <div>
-                <strong>Thuta Nyana</strong>
+                <strong lang="en">{product.name}</strong>
                 <span>
                   {t('publishedLabel')} {dateLabel(post.publishedAt, locale)}
                 </span>

@@ -5,9 +5,10 @@ export function Brand() {
     <SectionLink
       section="home"
       className="brand"
+      lang="en"
       aria-label={`${product.name} — ${product.tagline}`}
     >
-      <img className="brand-mark" src={product.logo} alt="" width="80" height="80" />
+      <img className="brand-mark" src={product.logo} alt="" width="76" height="76" />
       <span className="brand-type">
         <span className="brand-name">{product.name}</span>
         <span className="brand-tagline">{product.tagline}</span>

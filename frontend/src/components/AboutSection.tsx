@@ -48,7 +48,7 @@ export function AboutSection() {
               </div>
               <div className="director-biography">
                 <span className="director-role">{t('researchDirector')}</span>
-                <h3>{director.name}</h3>
+                <h3 lang="en">{director.name}</h3>
                 <div lang="en">
                   <ContentBody content={director.biography} />
                 </div>

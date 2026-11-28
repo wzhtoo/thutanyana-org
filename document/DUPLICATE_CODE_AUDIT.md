@@ -1,5 +1,13 @@
 # Duplicate code audit
 
+## 28 November 2026 — Myanmar type scale and original company logo
+
+Before editing, inspected the shared Brand, product configuration, MUI typography, locale selectors, responsive heading overrides and font imports. The active mark is a 150px raster; the newly supplied original is 960px. Myanmar headings inherit the large English hero sizes, bold weights and Latin tracking from several responsive rules, while locale-specific line heights live separately in CSS and MUI.
+
+Reuse plan: preserve the new original file; derive one transparent mark and reference it through the existing product configuration/Brand for public, login and admin sidebar. Reduce the shared wordmark modestly rather than introducing a second brand component. Centralize locale type metrics and feed both MUI and script-aware CSS from them, remove superseded Myanmar heading rules, keep historical content unchanged and retain 16px form inputs.
+
+Result: one `theme/typography.ts` owns font families, locale metrics and Myanmar size variables; `styles/typography.css` applies them by inherited language, including Myanmar articles under another interface locale. Removed the older locale heading rules from `brand.css`. The original 960px source is preserved; the selected 1254px transparent cutout is referenced by the shared product configuration. Existing Brand renders it in public/footer/login/sidebar and the new mobile admin header; article bylines reuse the same path. The company wordmark is modestly smaller. Supplied-original hash, alpha/dimensions, frontend typecheck/build and local HTTP responses were verified. Browser host remains unavailable.
+
 ## 28 November 2026 — Compact dropdown refinement
 
 Before editing, inspected `SiteNavigation`, `LanguageSwitcher`, their CSS, the global focus selector and MUI backdrop overrides. Both public dropdowns repeat the same modal Menu wrapper; the global backdrop colour causes the dimmed page in the owner's screenshot, while `a:focus` draws the oversized orange outline on the automatically focused first link.

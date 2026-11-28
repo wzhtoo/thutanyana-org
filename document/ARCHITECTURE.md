@@ -52,3 +52,9 @@ Navigation and language popups use `components/ui/DropdownMenu` with MUI Popper/
 ## Maintenance ownership
 
 Read `ENGINEERING_GUIDELINES.md` and update `DUPLICATE_CODE_AUDIT.md` for each implementation batch. `components/ui` holds shared page headers, tables, loading and form feedback. Admin uses the same brand and palette. Authorization remains centralized in the backend guard; shared browser contracts contain no server secrets or database imports.
+
+## Script-aware typography and company logo
+
+`theme/typography.ts` supplies font families, MUI locale metrics and Myanmar size variables. `styles/typography.css` applies a smaller Myanmar heading scale, 600 heading weight, zero Latin letter-spacing, and sufficient line height for vowel/tone marks. Its `:lang(my)` selectors respect nested `lang="en"` wordmarks, director names and English source prose. Mobile Myanmar hero actions stack to avoid a cramped secondary link; form input text remains at least 16px.
+
+`shared/config/product.json` points to the transparent cutout made from the owner's higher-resolution original. The supplied JPEG is preserved byte-for-byte and remains the authority; original image files and the former mark are retained. Extraction prompts and saved paths are in `IMAGE_EDITS.md`. All public/admin Brand instances share the same asset/name/descriptor, including the mobile admin header; no separate admin logo implementation exists.

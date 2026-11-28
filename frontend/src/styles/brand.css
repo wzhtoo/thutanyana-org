@@ -61,21 +61,6 @@ h3 {
   letter-spacing: -0.025em;
   line-height: 1.5;
 }
-html[lang='my'] h1,
-html[lang='my'] h2,
-html[lang='my'] h3,
-h1[lang='my'],
-h2[lang='my'],
-h3[lang='my'] {
-  letter-spacing: 0;
-  line-height: 1.65;
-}
-html[lang='zh'] h1,
-html[lang='zh'] h2,
-html[lang='zh'] h3 {
-  letter-spacing: 0;
-  line-height: 1.5;
-}
 .overline {
   font-weight: 700;
   letter-spacing: 0.14em;
