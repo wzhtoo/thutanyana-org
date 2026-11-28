@@ -1,0 +1,119 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build -w frontend",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/article.ts": {
+      "includeFiles": "frontend/dist/index.html",
+      "maxDuration": 15
+    },
+    "api/proxy.ts": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/publications/",
+      "destination": "/resources",
+      "permanent": true
+    },
+    {
+      "source": "/1682-2",
+      "destination": "/resources/1682-2",
+      "permanent": true
+    },
+    {
+      "source": "/new-exciting-research-service-program-knowledge-information-network-has-launched-in-2023",
+      "destination": "/resources/new-exciting-research-service-program-knowledge-information-network-has-launched-in-2023",
+      "permanent": true
+    },
+    {
+      "source": "/လူငယ်များနှင့်-အလုပ်အကိ",
+      "destination": "/resources/%e1%80%9c%e1%80%b0%e1%80%84%e1%80%9a%e1%80%ba%e1%80%99%e1%80%bb%e1%80%ac%e1%80%b8%e1%80%94%e1%80%be%e1%80%84%e1%80%b7%e1%80%ba-%e1%80%a1%e1%80%9c%e1%80%af%e1%80%95%e1%80%ba%e1%80%a1%e1%80%80%e1%80%ad",
+      "permanent": true
+    },
+    {
+      "source": "/specific-training-statistical-analytical-software",
+      "destination": "/resources/specific-training-statistical-analytical-software",
+      "permanent": true
+    },
+    {
+      "source": "/monitoring-evaluation-me-training",
+      "destination": "/resources/monitoring-evaluation-me-training",
+      "permanent": true
+    },
+    {
+      "source": "/consultancy-services",
+      "destination": "/resources/consultancy-services",
+      "permanent": true
+    },
+    {
+      "source": "/basic-research-and-interviewer-training-for-youth-brity-all-states-regions-coming-soon",
+      "destination": "/resources/basic-research-and-interviewer-training-for-youth-brity-all-states-regions-coming-soon",
+      "permanent": true
+    },
+    {
+      "source": "/basic-research-and-interviewer-training-arit-level-i-yangon",
+      "destination": "/resources/basic-research-and-interviewer-training-arit-level-i-yangon",
+      "permanent": true
+    },
+    {
+      "source": "/research-technical-training",
+      "destination": "/resources/research-technical-training",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/proxy?path=:path*"
+    },
+    {
+      "source": "/resources/:slug",
+      "destination": "/api/article?slug=:slug"
+    },
+    {
+      "source": "/((?!api/|assets/|media/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

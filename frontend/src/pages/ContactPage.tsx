@@ -1,0 +1,134 @@
+import { useState } from 'react';
+import { Container, TextField, Button, Alert } from '@mui/material';
+import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
+import CallOutlined from '@mui/icons-material/CallOutlined';
+import MailOutline from '@mui/icons-material/MailOutline';
+import { usePreferences } from '../theme/Preferences';
+import { api } from '../lib/api';
+export function ContactPage() {
+  const { t } = usePreferences();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setBusy(true);
+    setError('');
+    try {
+      await api('/contact', { method: 'POST', body: JSON.stringify(Object.fromEntries(data)) });
+      setSent(true);
+      form.reset();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t('unavailable'));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <>
+      <div className="page-banner">
+        <Container maxWidth="lg">
+          <span className="overline">{t('contact')}</span>
+          <h1>{t('contactIntro')}</h1>
+          <p>{t('contactBody')}</p>
+        </Container>
+      </div>
+      <section className="section">
+        <Container maxWidth="lg">
+          <div className="contact-grid">
+            <div className="contact-info">
+              <div>
+                <PlaceOutlined />
+                <h2>{t('address')}</h2>
+                <p>
+                  THUTA NYANA CO., LTD.
+                  <br />
+                  56, 6th Flr (A), Oak Zanar 9th Street,
+                  <br />
+                  Tatalingyaik Quarter, North Okkalapa Tsp,
+                  <br />
+                  Yangon, Myanmar. Post Office: 11031
+                </p>
+              </div>
+              <div>
+                <CallOutlined />
+                <h2>{t('phone')}</h2>
+                <a href="tel:+959450064401">+959 450 064 401</a>
+                <a href="tel:+959420024102">+959 420 024 102</a>
+                <a href="tel:+959408280128">+959 408 280 128</a>
+              </div>
+              <div>
+                <MailOutline />
+                <h2>{t('directors')}</h2>
+                <p>
+                  Kyaw Lin
+                  <br />
+                  <a href="mailto:kyawlin@thutanyana.org">kyawlin@thutanyana.org</a>Myint Zaw
+                  <br />
+                  <a href="mailto:myintzaw@thutanyana.org">myintzaw@thutanyana.org</a>Win Thein
+                  <br />
+                  <a href="mailto:winthein@thutanyana.org">winthein@thutanyana.org</a>
+                </p>
+              </div>
+            </div>
+            <form className="contact-form panel" onSubmit={(e) => void submit(e)}>
+              <h2>{t('message')}</h2>
+              {sent && (
+                <Alert severity="success" role="status">
+                  {t('sent')}
+                </Alert>
+              )}
+              {error && (
+                <Alert severity="error" role="alert">
+                  {error}
+                </Alert>
+              )}
+              <div className="form-row">
+                <TextField
+                  label={t('name')}
+                  name="name"
+                  required
+                  autoComplete="name"
+                  inputProps={{ minLength: 2, maxLength: 100 }}
+                />
+                <TextField
+                  label={t('email')}
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  inputProps={{ maxLength: 254 }}
+                />
+              </div>
+              <TextField
+                label={t('subject')}
+                name="subject"
+                required
+                inputProps={{ minLength: 2, maxLength: 200 }}
+              />
+              <TextField
+                label={t('message')}
+                name="body"
+                required
+                multiline
+                minRows={6}
+                inputProps={{ minLength: 10, maxLength: 10000 }}
+              />
+              <div className="honeypot" aria-hidden="true">
+                <label>
+                  Website
+                  <input name="website" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
+              <Button variant="contained" type="submit" disabled={busy}>
+                {t(busy ? 'sending' : 'send')}
+              </Button>
+            </form>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}

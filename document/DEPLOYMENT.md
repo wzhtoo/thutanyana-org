@@ -1,0 +1,75 @@
+# Deployment: Neon → Render → Vercel
+
+## 1. Neon PostgreSQL
+
+1. Create a project and a separate development branch for testing.
+2. Copy the pooled connection URL into backend `DATABASE_URL`.
+3. Copy the direct connection URL into `DIRECT_URL`. Keep `sslmode=require` in both URLs. The PostgreSQL driver uses a maximum pool size of five.
+4. Store these values in Render's environment, not Git or Vercel's browser variables.
+5. Run `npm run db:migrate` and `npm run db:seed` against the selected deployment database. The seed preserves previously imported/edited records.
+
+Prisma 7 configuration is in `backend/prisma.config.ts`. The database URLs do not belong in `schema.prisma`.
+
+## 2. Render API
+
+Connect this repository to a Render Web Service or use `render.yaml`. Root directory is the repository root.
+
+| Setting        | Value                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------- |
+| Runtime        | Node 22.16+                                                                           |
+| Build          | `npm ci --include=dev && npm run build -w backend`                                    |
+| Start          | `npm run db:migrate -w backend && npm run start -w backend`                           |
+| Health check   | `/api/ready`                                                                          |
+| `NODE_ENV`     | `production`                                                                          |
+| `FRONTEND_URL` | Exact Vercel production origin, e.g. `https://thutanyana.org`                         |
+| `DATABASE_URL` | Neon pooled PostgreSQL URL                                                            |
+| `DIRECT_URL`   | Neon direct PostgreSQL URL                                                            |
+| `TRUST_PROXY`  | `2` for the Vercel → Render path; verify actual proxy hops in the selected deployment |
+
+Run the seed once from a secure local shell or Render shell with the deployment environment. Create an administrator with `npm run admin:create -w backend` after setting the three `ADMIN_*` variables. Remove `ADMIN_PASSWORD` afterward. No environment values should be printed or pasted into chat.
+
+The start command applies checked-in migrations before starting the service; new migrations should remain backward compatible when old and new instances overlap. Render's free service may sleep when idle. Configure SMTP with your provider's supported port; providers and hosting plans can restrict outbound SMTP. Prefer a supported authenticated TLS endpoint such as port 465 when the selected plan restricts port 587.
+
+## 3. Vercel frontend
+
+Set a random 32+ character `API_PROXY_SECRET` on both Render and Vercel. The Render blueprint generates one; copy that value into Vercel's server-only environment. Production requests to the Render API require this header through the Vercel proxy. Do not prefix this variable with `VITE_`.
+
+Import the repository. Keep the Vercel project root at the repository root so `/api` functions and `shared` content are included.
+
+| Setting        | Value                                                                          |
+| -------------- | ------------------------------------------------------------------------------ |
+| Framework      | Vite                                                                           |
+| Install        | `npm ci`                                                                       |
+| Build          | `npm run build -w frontend`                                                    |
+| Output         | `frontend/dist`                                                                |
+| Node           | 22.x                                                                           |
+| `BACKEND_URL`  | Render origin, e.g. `https://thutanyana-api.onrender.com` (no trailing `/api`) |
+| `SITE_URL`     | Canonical frontend origin, e.g. `https://thutanyana.org`                       |
+| `VITE_API_URL` | Leave unset                                                                    |
+
+`vercel.json` preserves React routes, redirects old WordPress article URLs, sends `/api/*` through a same-origin server function and renders article-specific Open Graph/Twitter metadata. The proxy preserves secure cookies so older Safari does not need third-party cookies.
+
+For a preview deployment, use a separate backend whose `FRONTEND_URL` matches that preview's exact origin. Production intentionally does not allow every Vercel preview origin.
+
+## 4. Email replies
+
+Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` on Render. For port 465 use `SMTP_SECURE=true`; for STARTTLS on 587 use `false`. Use an authenticated sender and complete the provider's SPF/DKIM setup.
+
+Until those settings are present, the admin inbox shows a configuration notice and disables Send. Replies are sent as plain text, with delivery failures recorded. If a send times out, check provider delivery logs before retrying.
+
+## 5. Verify before domain cutover
+
+1. `/api/ready` returns 200 on the deployed service.
+2. Home, all original pages and resource articles display their copied images/PDFs.
+3. Admin sign-in, draft, publish, edit, archive and sign-out work through the Vercel origin.
+4. A test contact submission appears in Inbox and Notifications.
+5. Send a reply to your own test address and verify receipt and sender authentication.
+6. Check Facebook/LinkedIn/X previews on a deployed article URL.
+7. Check a physical iPhone 7 (iOS 12.5+), 375 × 667 layout, keyboard interaction, language selection, left hamburger and both themes.
+8. Update DNS only after the preview is accepted. Keep a backup of the WordPress site and database.
+
+## Current deployment state
+
+Cloud deployment is prepared but has not been performed. Vercel, Render and Neon integrations were found but were not connected during implementation. No production credentials or SMTP settings were supplied, and no DNS records were changed.
+
+References: [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite), [Express on Render](https://render.com/docs/deploy-node-express-app), [Prisma with Neon](https://neon.com/docs/guides/prisma), [Prisma 7 configuration](https://www.prisma.io/docs/orm/v7/reference/prisma-config-reference).

@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ReplyStatus {
+  SENDING
+  SENT
+  FAILED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+  posts        Post[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+model Post {
+  id           String     @id @default(cuid())
+  wordpressId  String?    @unique
+  slug         String     @unique
+  title        String
+  excerpt      String     @default("")
+  content      String     @db.Text
+  format       String     @default("markdown")
+  coverImage   String     @default("")
+  category     String     @default("Resources")
+  locale       String     @default("en")
+  translations Json       @default("{}")
+  tags         String[]   @default([])
+  status       PostStatus @default(DRAFT)
+  sourceUrl    String?
+  publishedAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  authorId     String?
+  author       User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  @@index([status, publishedAt])
+}
+
+model Page {
+  id           String   @id @default(cuid())
+  wordpressId  String   @unique
+  slug         String   @unique
+  title        String
+  content      String   @db.Text
+  sourceUrl    String
+  translations Json     @default("{}")
+  updatedAt    DateTime @updatedAt
+}
+
+model Message {
+  id        String         @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  body      String         @db.Text
+  readAt    DateTime?
+  createdAt DateTime       @default(now())
+  replies   Reply[]
+  alerts    Notification[]
+  @@index([createdAt])
+}
+
+model Reply {
+  id           String      @id @default(cuid())
+  requestId    String      @unique
+  messageId    String
+  body         String      @db.Text
+  status       ReplyStatus @default(SENDING)
+  error        String?
+  createdAt    DateTime    @default(now())
+  sentAt       DateTime?
+  message      Message     @relation(fields: [messageId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  title     String
+  messageId String?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  message   Message? @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  @@index([readAt, createdAt])
+}
