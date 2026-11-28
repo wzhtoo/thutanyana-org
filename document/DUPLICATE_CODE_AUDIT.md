@@ -1,5 +1,9 @@
 # Duplicate code audit
 
+## 28 November 2026 — Sample editorial post and cover
+
+Inspected the existing editor fields, Markdown renderer, media selection and shared post schema before preparing sample data. Reused the current title/slug/excerpt/locale/category/tags/cover/format/status fields without introducing a new UI or import flow. The generated cover lives under the already-supported `/media/` path; it can be pasted into the existing Cover image field. Sample Markdown and JSON use the same content, keep translations optional and default to DRAFT. No database post was created or published, and original WordPress content/media remain unchanged. The cover's built-in ImageGen prompt and path are recorded beside the sample.
+
 ## 28 November 2026 — Local admin connection failure
 
 Before editing, inspected the login HTTP client, Vite proxy, API startup/env loading, origin guard and local launch instructions. The user's browser is on port 5189 while the configured origin/default examples refer to 5188. Neither API port 4000 nor the isolated database port 55432 was listening. The user also edited `.env.example`, which is a template rather than the runtime `.env`.
