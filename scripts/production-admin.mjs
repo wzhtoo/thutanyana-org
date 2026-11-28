@@ -45,10 +45,12 @@ export function createPrompts(input = process.stdin, output = process.stdout) {
   return {
     async ask(label, secret = false) {
       if (closed.signal.aborted) throw new Error('Input closed.');
-      output.write(label);
+      // Let readline own its prompt so editing/redraws cannot erase the label.
+      hidden = false;
+      const answer = rl.question(label, { signal: closed.signal });
       hidden = secret;
       try {
-        return await rl.question('', { signal: closed.signal });
+        return await answer;
       } finally {
         hidden = false;
         if (secret) output.write('\n');
@@ -58,6 +60,55 @@ export function createPrompts(input = process.stdin, output = process.stdout) {
       rl.close();
     },
   };
+}
+
+export async function readProductionInputs(prompts, schema, write = console.log) {
+  async function field(key, label, secret, message, fallback = '') {
+    while (true) {
+      const raw = await prompts.ask(label, secret);
+      const value = secret ? raw : raw.trim() || fallback;
+      const parsed = schema.shape[key].safeParse(value);
+      if (parsed.success) return parsed.data;
+      write(message);
+    }
+  }
+  const email = await field(
+    'ADMIN_EMAIL',
+    '[1/5] Admin email: ',
+    false,
+    'Enter a complete email address.',
+  );
+  const name = await field(
+    'ADMIN_NAME',
+    '[2/5] Display name [Administrator]: ',
+    false,
+    'Enter a name.',
+    'Administrator',
+  );
+  let connection;
+  while (true) {
+    connection = await prompts.ask(
+      '[3/5] Neon production DIRECT_URL (hidden; paste then Enter): ',
+      true,
+    );
+    try {
+      productionEnvironment(connection, email, name, '');
+      break;
+    } catch {
+      write('Enter the complete production Neon URL including sslmode=require.');
+    }
+  }
+  write('Production Neon URL received.');
+  const password = await field(
+    'ADMIN_PASSWORD',
+    '[4/5] Choose admin password (12-128 characters; hidden): ',
+    true,
+    'Password must contain 12-128 characters.',
+  );
+  while ((await prompts.ask('[5/5] Repeat password (hidden): ', true)) !== password) {
+    write('Passwords did not match. Repeat the password chosen in step 4.');
+  }
+  return productionEnvironment(connection, email, name, password);
 }
 
 async function runCli(relative, env) {
@@ -91,20 +142,12 @@ export async function main() {
   const prompts = createPrompts();
   let env;
   try {
-    const connection = await prompts.ask(
-      'Neon production DIRECT_URL (hidden; paste then Enter): ',
-      true,
-    );
-    const email = await prompts.ask('Admin email: ');
-    const name = await prompts.ask('Admin display name [Administrator]: ');
-    const password = await prompts.ask('Choose admin password (12-128 characters; hidden): ', true);
-    const confirm = await prompts.ask('Repeat password (hidden): ', true);
-    if (password !== confirm) throw new Error('Passwords did not match. No account was created.');
-    // The existing CLI owns email/password validation, hashing and duplicate-account checks.
-    env = productionEnvironment(connection, email, name, password);
+    const { adminSetupSchema } = await import('../backend/scripts/admin-input.ts');
+    env = await readProductionInputs(prompts, adminSetupSchema);
   } finally {
     prompts.close();
   }
+  console.log('Creating production admin; connecting to Neon...');
   const result = await runCli('scripts/create-admin.ts', env);
   if (result.exists)
     throw new Error('This production admin already exists. Its password was not changed.');

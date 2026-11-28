@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PassThrough, Writable } from 'node:stream';
-import { createPrompts, productionEnvironment } from './production-admin.mjs';
+import { createPrompts, productionEnvironment, readProductionInputs } from './production-admin.mjs';
 
 const neon =
   'postgresql://test:synthetic@ep-test.ap-southeast-1.aws.neon.tech/neondb?sslmode=require';
@@ -45,9 +45,45 @@ test('secret terminal input including edits is never echoed and visible prompts 
     input.write('admin@example.test\r');
     assert.equal(await email, 'admin@example.test');
     assert(visible.includes('admin@example.test'));
+    assert(visible.includes('Email: admin@example.test'));
   } finally {
     prompts.close();
   }
+});
+
+test('blank email cannot advance; invalid URL/password are retried before any connection', async () => {
+  // Import the same production CLI schema through tsx, not a copy of its rules.
+  const { tsImport } = await import('tsx/esm/api');
+  const { adminSetupSchema } = await tsImport('../backend/scripts/admin-input.ts', import.meta.url);
+  const answers = [
+    '',
+    'wrong',
+    'admin@example.test',
+    '',
+    'bad-url',
+    neon,
+    'short',
+    'synthetic-password',
+    'wrong',
+    'synthetic-password',
+  ];
+  const labels = [];
+  const messages = [];
+  const prompts = {
+    async ask(label) {
+      labels.push(label);
+      return answers.shift();
+    },
+  };
+  const env = await readProductionInputs(prompts, adminSetupSchema, (message) =>
+    messages.push(message),
+  );
+  assert.equal(env.ADMIN_EMAIL, 'admin@example.test');
+  assert.equal(env.ADMIN_PASSWORD, 'synthetic-password');
+  assert.equal(labels.filter((x) => x.includes('[1/5]')).length, 3);
+  assert(messages.includes('Production Neon URL received.'));
+  assert(messages.every((x) => !x.includes('synthetic')));
+  assert.equal(answers.length, 0);
 });
 
 test('cancelling a secret prompt rejects without needing database access', async () => {

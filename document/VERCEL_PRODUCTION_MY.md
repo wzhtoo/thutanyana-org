@@ -102,7 +102,7 @@ Free service တွင် Shell မရပါ။ ဤ repository ကို ဖွ�
 npm.cmd run production:admin
 ```
 
-မေးလာသည့်အတိုင်း production Neon project ၏ **DIRECT_URL**၊ admin email၊ display name၊ မိမိရွေးချယ်သည့် password နှင့် password အတည်ပြုချက်ကို ဖြည့်ပါ။ URL နှင့် password သည် screen ပေါ် မပေါ်ပါ။ Paste/type ပြီး Enter နှိပ်ပါ။ Password သည် 12–128 characters ဖြစ်ရပါမည်။ URL/password ကို chat၊ command arguments သို့မဟုတ် .env.example ထဲ မရေးပါနှင့်။
+မေးလာသည့် numbered steps အတိုင်း **admin email → display name → production Neon DIRECT_URL → password → password အတည်ပြုချက်** ကို ဖြည့်ပါ။ Email မမှန်/လွတ်နေလျှင် step 1 မှ မကျော်ပါ။ URL နှင့် password သည် screen ပေါ် မပေါ်ပါ။ Paste/type ပြီး Enter နှိပ်ပါ။ URL လက်ခံပြီးလျှင် `Production Neon URL received` ပြမည်။ Password သည် 12–128 characters ဖြစ်ရပါမည်။ URL/password ကို chat၊ command arguments သို့မဟုတ် .env.example ထဲ မရေးပါနှင့်။ Git Bash မှ repository root သို့ ဝင်ရန် `cd /d/GitHub_Wzhtoo/thutanyana-org` သုံးပါ။
 
 ဤ helper သည် local .env ကို မပြင်ဘဲ မိမိထည့်သော Neon URL ကို child processes အတွက်သာ သုံးမည်။ ရှိပြီးသား account ကို reset မလုပ်ဘဲ လက်ရှိ create-admin CLI ကို ပြန်သုံးသည်။ Account အသစ်ရပြီးနောက် မူရင်း WordPress content ကို existing seed ဖြင့် import လုပ်ပေးမည်။ Local database/account များကို မပြောင်းပါ။ Neon schema migrations ကို Render start command က ပြုလုပ်ပြီးဖြစ်ရပါမည်။
 

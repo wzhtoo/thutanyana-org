@@ -1,5 +1,9 @@
 # Duplicate code audit
 
+## 28 November 2026 — Terminal prompt visibility and required admin email
+
+The owner's screenshot reached the password prompt without visible email/name entries. Audited the shared masked readline wrapper and input sequence. It wrote labels outside readline, allowing terminal redraws to erase labels; email/password validation was deferred until all inputs were collected. Reused the existing schema by extracting it to backend/scripts/admin-input.ts, shared by both setup CLIs. Readline now owns its labels, email is the first numbered step and is validated immediately, invalid inputs retry in place, and URL receipt/connection progress are explicit. Hidden input and cancellation protections remain. Added regression coverage for persistent labels and blank/invalid input retries before any database access.
+
 ## 28 November 2026 — Production admin setup on Render Free
 
 The owner's Vercel deployment now reaches /api/ready (200), but no production administrator was created in this workflow. Render Free has no dashboard Shell. Inspected the existing create-admin CLI, seed, database adapter and local environment ownership. Reuse those CLIs unchanged; add an interactive local wrapper that asks for the production Neon URL and credentials without echo/history, passes them only through child-process environment, rejects local/non-Neon databases, and preserves all .env files and existing accounts. Do not add default credentials, SQL/password-hash copies or an HTTP account-creation endpoint.
