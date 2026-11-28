@@ -14,7 +14,8 @@
 
 ## နောက်ဆက်လုပ်ရန်
 
-- Cloud deployment အတွက် `VERCEL_PRODUCTION_MY.md` နှင့် `DEPLOYMENT.md` အတိုင်း Vercel/Render/Neon ကို ချိတ်ပါ။ Repository root မှ deploy လုပ်ပြီး Node 24.x ကို ရွေးပါ။ Local account/posts များသည် Neon သို့ seed ဖြင့် မပြောင်းကြောင်း သတိပြုပါ။ Domain မပြောင်းမီ preview ကို စစ်ပါ။
+- [REMAINING_WORK.md](REMAINING_WORK.md) ကို ဦးစွာဖတ်ပြီး ပြီးပြီးသား deployment/account setup ကို ထပ်မလုပ်ပါနှင့်။ Vercel/Render/Neon ချိတ်ပြီး production admin ဝင်နိုင်ကြောင်း ပိုင်ရှင်အတည်ပြုပြီးဖြစ်သည်။ Custom domain cutover နှင့် စာရင်းပါ smoke tests ကျန်သည်။ Configuration အသေးစိတ်ကို `VERCEL_PRODUCTION_MY.md` နှင့် `DEPLOYMENT.md` တွင် ကြည့်ပါ။ Local account/posts များသည် Neon သို့ seed ဖြင့် မပြောင်းပါ။
+- နောက်ပြင်ဆင်မှုများကို feature branch → Pull Request → ပိုင်ရှင် review → merge ပုံစံသုံးပါ။ [WORKFLOW.md](WORKFLOW.md) နှင့် [handoff PR draft](PULL_REQUEST_DRAFT.md) ကို ဖတ်ပါ။ `main` တွင် auto-deploy ရှိနိုင်သဖြင့် review မတိုင်မီ `main` သို့ တိုက်ရိုက်မတင်ပါနှင့်။
 - SMTP settings ဖြည့်ပြီး မိမိပိုင် test email သို့ အမှန်တကယ်ပို့စမ်းပါ။
 - Browser service ပြန်ရလျှင် desktop/mobile screenshots စစ်ပါ။ Physical iPhone 7 နှင့် Safari စစ်ဆေးမှုကို သီးခြားမှတ်တမ်းတင်ပါ။
 - မူရင်းစာသားကိုမပျောက်စေဘဲ လူဖြင့်စစ်ဆေးပြီးသော မြန်မာ/တရုတ် article translations ထည့်ပါ။

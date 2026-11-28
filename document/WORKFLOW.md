@@ -39,3 +39,12 @@
 ## Production changes
 
 Use the connected deployment services or follow `DEPLOYMENT.md`. Run schema migrations before features depending on new columns. Back up the database, keep compatible releases available for rollback, and never reset or drop a production database to fix migration errors.
+
+## Pull request before the next release
+
+1. Start a feature branch from current `main`; keep unrelated local work out of the commit. Use the requested commit subject `initial commit`.
+2. Push the feature branch and open a GitHub Pull Request with `main` as base. The owner writes/edits the description before submitting it. Use `.github/pull_request_template.md` for future PRs and [the prepared handoff draft](PULL_REQUEST_DRAFT.md) for this documentation branch.
+3. Review Files changed and wait for the PR's own Verify workflow. Record actual checks and outstanding device tests. CI provides an isolated PostgreSQL database; never run integration tests against production.
+4. Review UI on Vercel Preview when applicable. Preview admin writes need a separate backend/database and exact matching `FRONTEND_URL`; production rejects arbitrary preview origins.
+5. Merge after owner review. A merge to `main` can trigger configured Vercel/Render production auto-deployments. A PR alone does not prevent direct pushes; configure GitHub branch rules if PR-only merging is required. Cloud settings and repository rules have not been changed by this handoff.
+6. Verify the deployed release and update [remaining work](REMAINING_WORK.md). The live `.vercel.app` deployment already exists; the original custom-domain cutover remains separate.
