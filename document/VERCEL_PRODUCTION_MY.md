@@ -94,6 +94,22 @@ Production API ၏ health/readiness မှလွဲ၍ အခြား endpoints
 
 ## 5. မူရင်း content နှင့် production admin ဖန်တီးရန်
 
+### Render Free သုံးထားလျှင်
+
+Free service တွင် Shell မရပါ။ ဤ repository ကို ဖွင့်ထားသော VS Code Terminal မှ အောက်ပါ command ကို run ပါ။
+
+```powershell
+npm.cmd run production:admin
+```
+
+မေးလာသည့်အတိုင်း production Neon project ၏ **DIRECT_URL**၊ admin email၊ display name၊ မိမိရွေးချယ်သည့် password နှင့် password အတည်ပြုချက်ကို ဖြည့်ပါ။ URL နှင့် password သည် screen ပေါ် မပေါ်ပါ။ Paste/type ပြီး Enter နှိပ်ပါ။ Password သည် 12–128 characters ဖြစ်ရပါမည်။ URL/password ကို chat၊ command arguments သို့မဟုတ် .env.example ထဲ မရေးပါနှင့်။
+
+ဤ helper သည် local .env ကို မပြင်ဘဲ မိမိထည့်သော Neon URL ကို child processes အတွက်သာ သုံးမည်။ ရှိပြီးသား account ကို reset မလုပ်ဘဲ လက်ရှိ create-admin CLI ကို ပြန်သုံးသည်။ Account အသစ်ရပြီးနောက် မူရင်း WordPress content ကို existing seed ဖြင့် import လုပ်ပေးမည်။ Local database/account များကို မပြောင်းပါ။ Neon schema migrations ကို Render start command က ပြုလုပ်ပြီးဖြစ်ရပါမည်။
+
+`Administrator created` ပြလျှင် production website ၏ `/admin` တွင် **မိမိခုဖြည့်ခဲ့သော email/password** ဖြင့် ဝင်ပါ။ Password ကို Vercel က အလိုအလျောက် ထုတ်မပေးပါ။ Existing account message ပြလျှင် ယင်း account ၏ password ကို မပြောင်းပေးပါ။
+
+### Paid Render Shell သုံးလျှင်
+
 Render service → **Shell** ကို ဖွင့်ပါ။ Shell သည် repository root တွင် ရှိကြောင်း `pwd` နှင့် `ls` ဖြင့် စစ်ပြီး root `package.json`၊ `backend`၊ `frontend` ရှိကြောင်း အတည်ပြုပါ။
 
 မူရင်း WordPress content ကို တစ်ကြိမ် import လုပ်ရန်:

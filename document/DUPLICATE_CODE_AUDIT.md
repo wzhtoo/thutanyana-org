@@ -1,5 +1,11 @@
 # Duplicate code audit
 
+## 28 November 2026 — Production admin setup on Render Free
+
+The owner's Vercel deployment now reaches /api/ready (200), but no production administrator was created in this workflow. Render Free has no dashboard Shell. Inspected the existing create-admin CLI, seed, database adapter and local environment ownership. Reuse those CLIs unchanged; add an interactive local wrapper that asks for the production Neon URL and credentials without echo/history, passes them only through child-process environment, rejects local/non-Neon databases, and preserves all .env files and existing accounts. Do not add default credentials, SQL/password-hash copies or an HTTP account-creation endpoint.
+
+Result: scripts/production-admin.mjs wraps existing CLIs; email/password validation, duplicate detection and bcrypt remain owned by create-admin.ts, and seed preservation remains owned by prisma/seed.ts. Root npm command works without changing PowerShell policy. Tests exercise target restrictions, environment isolation, actual readline secret echo/editing and cancellation. No credentials or database mutations were used in verification.
+
 ## 28 November 2026 — Original-style brand proportions and production walkthrough
 
 Inspected the shared Brand, all header/sidebar/footer/drawer profiles, product palette, script typography, deployment configuration, API proxy and current deployment instructions. The mark has transparent padding, and the small tagline plus many independent size overrides make the complete brand look much smaller than the original reference. Deployment instructions also retained an old fixed Node patch and a superseded two-theme check.
