@@ -1,33 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import {
-  Button,
-  Container,
-  Drawer,
-  IconButton,
-  List,
-  ListItemButton,
-  ListItemText,
-  Divider,
-} from '@mui/material';
+import { Container, Drawer, IconButton, Divider } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import Facebook from '@mui/icons-material/Facebook';
 import { Brand } from '../components/Brand';
-import { PreferenceControls } from '../components/Controls';
-import { SectionLink } from '../components/SectionLink';
+import { LanguageSwitcher } from '../components/Controls';
 import { useSectionNavigation } from '../hooks/useSectionNavigation';
-import type { SectionId } from '../lib/sections';
+import { SiteNavigation, NavigationLink } from '../components/SiteNavigation';
+import { navigationItems } from '../config/navigation';
 import { usePreferences } from '../theme/Preferences';
-import type { TranslationKey } from '../i18n/translations';
-const navigation: { key: TranslationKey; section: SectionId }[] = [
-  { key: 'home', section: 'home' },
-  { key: 'about', section: 'about' },
-  { key: 'services', section: 'services' },
-  { key: 'resources', section: 'resources' },
-  { key: 'contact', section: 'contact' },
-];
 export function PublicLayout() {
   const { t } = usePreferences();
   const [open, setOpen] = useState(false);
@@ -56,21 +39,8 @@ export function PublicLayout() {
             <MenuIcon />
           </IconButton>
           <Brand />
-          <nav className="desktop-nav" aria-label="Main navigation">
-            {navigation.map((item) => (
-              <SectionLink
-                section={item.section}
-                key={item.key}
-                className={location.pathname === '/' && active === item.section ? 'active' : ''}
-                aria-current={
-                  location.pathname === '/' && active === item.section ? 'location' : undefined
-                }
-              >
-                {t(item.key)}
-              </SectionLink>
-            ))}
-          </nav>
-          <PreferenceControls />
+          <SiteNavigation active={active} />
+          <LanguageSwitcher />
         </Container>
       </header>
       <Drawer anchor="left" open={open} onClose={() => setOpen(false)}>
@@ -82,36 +52,9 @@ export function PublicLayout() {
             </IconButton>
           </div>
           <Divider />
-          <List>
-            {navigation.map((item) => (
-              <ListItemButton
-                component={SectionLink}
-                section={item.section}
-                key={item.key}
-                selected={location.pathname === '/' && active === item.section}
-                onClick={() => setOpen(false)}
-              >
-                <ListItemText primary={t(item.key)} />
-              </ListItemButton>
-            ))}
-            <Divider sx={{ my: 1 }} />
-            {[
-              { key: 'news' as TranslationKey, path: '/news' },
-              { key: 'activity' as TranslationKey, path: '/activity' },
-              { key: 'careers' as TranslationKey, path: '/carrier-opportunities' },
-            ].map((item) => (
-              <ListItemButton
-                component={Link}
-                to={item.path}
-                key={item.key}
-                selected={location.pathname === item.path}
-              >
-                <ListItemText primary={t(item.key)} />
-              </ListItemButton>
-            ))}
-          </List>
+          <SiteNavigation active={active} mobile onNavigate={() => setOpen(false)} />
           <div className="drawer-controls">
-            <PreferenceControls />
+            <LanguageSwitcher />
           </div>
         </div>
       </Drawer>
@@ -136,23 +79,19 @@ export function PublicLayout() {
             </div>
             <div>
               <h3>{t('quickLinks')}</h3>
-              <SectionLink section="about">{t('about')}</SectionLink>
-              {[
-                { key: 'training', path: '/research-training' },
-                { key: 'credentials', path: '/credentials' },
-                { key: 'careers', path: '/carrier-opportunities' },
-              ].map((x) => (
-                <Link to={x.path} key={x.key}>
-                  {t(x.key as TranslationKey)}
-                </Link>
+              {navigationItems(['about', 'training', 'credentials', 'careers']).map((item) => (
+                <NavigationLink item={item} key={item.id}>
+                  {t(item.label)}
+                </NavigationLink>
               ))}
             </div>
             <div>
               <h3>{t('resources')}</h3>
-              <SectionLink section="resources">{t('resources')}</SectionLink>
-              <Link to="/publications-of-thuta-nyana-team">{t('publications')}</Link>
-              <Link to="/sharing-knowledge">{t('knowledge')}</Link>
-              <Link to="/news">{t('news')}</Link>
+              {navigationItems(['resources', 'publications', 'knowledge', 'news']).map((item) => (
+                <NavigationLink item={item} key={item.id}>
+                  {t(item.label)}
+                </NavigationLink>
+              ))}
             </div>
             <div>
               <h3>{t('connect')}</h3>

@@ -1,0 +1,381 @@
+/* Shared identity and navigation. Brand colours come from shared/config/product.json. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  text-align: left;
+  padding: 0;
+  background: transparent;
+}
+.brand .brand-mark {
+  display: block;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  object-fit: contain;
+  margin-right: 12px;
+}
+.brand-type {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.brand-name {
+  color: var(--accent);
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.brand-tagline {
+  color: var(--muted);
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  max-width: 210px;
+  margin-top: 5px;
+}
+.utility-bar {
+  background: var(--hero-gradient);
+  color: var(--ink);
+  font-size: 0.72rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+.utility-bar > .MuiContainer-root {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.utility-location {
+  display: inline-flex;
+  align-items: center;
+}
+.site-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: var(--header-gradient);
+  border-bottom: 1px solid rgba(242, 117, 52, 0.16);
+  box-shadow: 0 5px 22px rgba(127, 82, 48, 0.06);
+}
+.header-inner {
+  height: 110px;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+}
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  margin: 0 12px;
+}
+.navigation-group {
+  position: relative;
+}
+.navigation-row {
+  display: flex;
+  align-items: center;
+  border-radius: 11px;
+}
+.navigation-row > a,
+.navigation-row > .navigation-label {
+  display: block;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 13px 7px;
+  min-width: 0;
+  white-space: nowrap;
+  line-height: 1.6;
+  border: 0;
+  border-radius: 11px;
+}
+.navigation-row > .navigation-label {
+  text-transform: none;
+}
+.navigation-row:hover,
+.navigation-group.is-active > .navigation-row {
+  background: var(--soft);
+}
+.navigation-row:hover > a,
+.navigation-group.is-active > .navigation-row > a {
+  color: var(--accent-ink);
+}
+.navigation-row .submenu-trigger {
+  min-width: 24px;
+  width: 24px;
+  height: 44px;
+  min-height: 44px;
+  padding: 2px;
+  margin-right: 3px;
+  color: var(--accent-ink);
+}
+.submenu-trigger svg {
+  font-size: 18px;
+  transition: transform 180ms ease;
+}
+.submenu-trigger .is-open {
+  transform: rotate(180deg);
+}
+.navigation-menu.MuiPaper-root {
+  margin-top: 10px;
+  min-width: 225px;
+  max-width: 300px;
+  padding: 7px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.navigation-menu .MuiMenuItem-root {
+  min-height: 46px;
+  padding: 12px 16px;
+  white-space: normal;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.navigation-menu .MuiMenuItem-root:hover {
+  background: var(--soft);
+}
+.mobile-menu.MuiIconButton-root {
+  display: none;
+  color: var(--ink);
+}
+.mobile-nav {
+  padding: 15px;
+}
+.mobile-nav .navigation-row > a,
+.mobile-nav .navigation-label {
+  flex: 1;
+  text-align: left;
+  font-size: 0.95rem;
+  padding: 15px 12px;
+}
+.mobile-nav .submenu-trigger {
+  width: 44px;
+  min-width: 44px;
+}
+.mobile-submenu {
+  padding: 4px 0 9px 14px;
+  margin-left: 13px;
+  border-left: 2px solid var(--accent);
+}
+.mobile-submenu a {
+  display: block;
+  padding: 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.mobile-submenu a:hover {
+  background: var(--soft);
+  color: var(--accent-ink);
+}
+.drawer-heading {
+  padding: 18px 0;
+}
+.drawer-heading .brand-type,
+.admin-sidebar-brand .brand-type {
+  width: 135px;
+}
+.drawer-heading .brand-mark,
+.admin-sidebar-brand .brand-mark {
+  width: 57px;
+  height: 57px;
+  flex-basis: 57px;
+  margin-right: 8px;
+}
+.drawer-heading .brand-name,
+.admin-sidebar-brand .brand-name {
+  font-size: 1.35rem;
+}
+.drawer-heading .brand-tagline,
+.admin-sidebar-brand .brand-tagline {
+  font-size: 0.5rem;
+  max-width: 160px;
+}
+.login-page > header {
+  background: var(--header-gradient);
+}
+.admin-header {
+  background: var(--header-gradient);
+}
+.site-footer {
+  background: var(--header-gradient);
+}
+.footer-brand .brand-mark {
+  width: 72px;
+  height: 72px;
+  flex-basis: 72px;
+}
+.footer-brand > .brand {
+  margin-bottom: 18px;
+}
+.footer-brand .brand-name {
+  font-size: 1.6rem;
+}
+.footer-brand .brand-tagline {
+  max-width: 190px;
+  font-size: 0.55rem;
+}
+@media (max-width: 1279px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu.MuiIconButton-root {
+    display: inline-flex;
+    margin-right: 8px;
+  }
+  .header-inner > .brand {
+    margin-right: auto;
+  }
+  .header-inner {
+    height: 102px;
+  }
+  .header-inner > .preference-controls {
+    margin-left: 15px;
+  }
+}
+@media (min-width: 960px) {
+  .admin-header .mobile-menu.MuiIconButton-root {
+    display: none;
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .admin-sidebar-brand .brand-mark {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+    margin-right: 7px;
+  }
+  .admin-sidebar-brand .brand-type {
+    width: 128px;
+  }
+  .admin-sidebar-brand .brand-name {
+    font-size: 1.18rem;
+  }
+  .admin-sidebar-brand .brand-tagline {
+    font-size: 0.45rem;
+  }
+}
+.admin-mobile-sidebar .brand-mark {
+  width: 50px;
+  height: 50px;
+  flex-basis: 50px;
+  margin-right: 7px;
+}
+.admin-mobile-sidebar .brand-type {
+  width: 128px;
+}
+.admin-mobile-sidebar .brand-name {
+  font-size: 1.18rem;
+}
+@media (max-width: 600px) {
+  .utility-location {
+    display: none;
+  }
+  .utility-bar {
+    font-size: 0.65rem;
+  }
+  .utility-bar > .MuiContainer-root {
+    min-height: 28px;
+  }
+  .header-inner {
+    height: 88px;
+    padding-left: 9px !important;
+    padding-right: 12px !important;
+  }
+  .header-inner .mobile-menu {
+    margin-right: 4px;
+    width: 40px;
+    min-width: 40px;
+  }
+  .header-inner .brand-mark {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+    margin-right: 7px;
+  }
+  .header-inner .brand-name {
+    font-size: 1.25rem;
+  }
+  .header-inner .brand-tagline {
+    font-size: 0.47rem;
+    max-width: 152px;
+    margin-top: 3px;
+    letter-spacing: 0.015em;
+  }
+  .header-inner > .preference-controls {
+    margin-left: 5px;
+  }
+  .header-inner .language-trigger {
+    min-width: 60px;
+    padding: 7px 6px;
+    font-size: 0.75rem;
+  }
+  .header-inner .language-trigger .MuiButton-startIcon {
+    display: none;
+  }
+  .header-inner .language-trigger .MuiButton-endIcon {
+    margin-left: 3px;
+  }
+  .login-page > header .brand-mark {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
+  .login-page > header .brand-name {
+    font-size: 1.3rem;
+  }
+  .login-page > header .brand-tagline {
+    max-width: 155px;
+    font-size: 0.48rem;
+  }
+}
+@media (max-width: 359px) {
+  .header-inner .brand-mark {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    margin-right: 5px;
+  }
+  .header-inner .brand-name {
+    font-size: 1.1rem;
+  }
+  .header-inner .brand-tagline {
+    max-width: 131px;
+    font-size: 0.43rem;
+  }
+  .login-page > header .brand-mark {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+    margin-right: 8px;
+  }
+  .login-page > header .brand-name {
+    font-size: 1.15rem;
+  }
+  .login-page > header .brand-tagline {
+    max-width: 132px;
+    font-size: 0.43rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .submenu-trigger svg {
+    transition: none;
+  }
+}

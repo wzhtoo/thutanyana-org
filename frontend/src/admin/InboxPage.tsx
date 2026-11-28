@@ -1,3 +1,5 @@
+import { PageHeader } from '../components/ui/PageHeader';
+import { FormFeedback } from '../components/ui/FormFeedback';
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Alert, Avatar, Button, Chip, Paper, TextField } from '@mui/material';
@@ -6,7 +8,7 @@ import MailOutline from '@mui/icons-material/MailOutline';
 import { useAdmin } from './AdminLayout';
 import { usePreferences } from '../theme/Preferences';
 import { dateLabel } from '../lib/content';
-import { api } from '../lib/api';
+import { api, messagePath, errorMessage } from '../lib/api';
 function requestId() {
   if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
   const b = crypto.getRandomValues(new Uint8Array(16));
@@ -29,7 +31,7 @@ export function InboxPage() {
     setError('');
     setSent(false);
     if (selected && !selected.readAt)
-      api(`/admin/messages/${selected.id}/read`, { method: 'PATCH' })
+      api(messagePath(selected.id, 'read'), { method: 'PATCH' })
         .then(refresh)
         .catch(() => {});
   }, [selected?.id]);
@@ -39,7 +41,7 @@ export function InboxPage() {
     setError('');
     setSent(false);
     try {
-      await api(`/admin/messages/${selected.id}/reply`, {
+      await api(messagePath(selected.id, 'reply'), {
         method: 'POST',
         body: JSON.stringify({ body: reply, requestId: requestId() }),
       });
@@ -47,24 +49,26 @@ export function InboxPage() {
       setSent(true);
       await refresh();
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('unavailable'));
+      setError(errorMessage(e, t('unavailable')));
     } finally {
       setBusy(false);
     }
   }
   return (
     <>
-      <div className="admin-page-heading">
-        <div>
-          <span className="overline">{t('connect')}</span>
-          <h1>{t('inbox')}</h1>
-          <p>{t('activityIntro')}</p>
-        </div>
-        <Chip
-          label={`${messages.filter((m) => !m.readAt).length} ${t('unread')}`}
-          color="primary"
-        />
-      </div>
+      <PageHeader
+        eyebrow={<>{t('connect')}</>}
+        title={<>{t('inbox')}</>}
+        description={<>{t('activityIntro')}</>}
+        actions={
+          <>
+            <Chip
+              label={`${messages.filter((m) => !m.readAt).length} ${t('unread')}`}
+              color="primary"
+            />
+          </>
+        }
+      />
       {!messages.length ? (
         <Paper className="empty-state" variant="outlined">
           <MailOutline />
@@ -115,8 +119,7 @@ export function InboxPage() {
               <div className="reply-composer">
                 <h3>{t('reply')}</h3>
                 {!emailReady && <Alert severity="info">{t('smtpDisabled')}</Alert>}
-                {error && <Alert severity="error">{error}</Alert>}
-                {sent && <Alert severity="success">{t('replySent')}</Alert>}
+                <FormFeedback error={error} success={sent ? t('replySent') : undefined} />
                 <TextField
                   multiline
                   minRows={5}

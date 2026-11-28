@@ -5,13 +5,8 @@ import { z } from 'zod';
 import { asyncRoute, HttpError } from '../../lib/errors.js';
 import { sendReply } from '../../services/mail.js';
 import type { MailReply } from '../../services/mail.js';
-export const contactInput = z.object({
-  name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email().max(254),
-  subject: z.string().trim().min(2).max(200),
-  body: z.string().trim().min(10).max(10000),
-  website: z.string().max(200).optional().default(''),
-});
+import { contactInput } from '../../../../shared/contracts/content.js';
+export { contactInput } from '../../../../shared/contracts/content.js';
 
 export function contactRouter(db: PrismaClient) {
   const router = Router();

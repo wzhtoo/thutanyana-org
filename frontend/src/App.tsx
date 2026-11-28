@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { CircularProgress } from '@mui/material';
+import { LoadingState } from './components/ui/LoadingState';
 import { PublicLayout } from './layouts/PublicLayout';
 import { HomePage } from './pages/HomePage';
 import { ResourcesPage, ArticlePage } from './pages/ResourcesPage';
@@ -21,13 +21,7 @@ const NotificationsPage = lazy(() =>
 );
 export default function App() {
   return (
-    <Suspense
-      fallback={
-        <div className="empty-state">
-          <CircularProgress />
-        </div>
-      }
-    >
+    <Suspense fallback={<LoadingState />}>
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />

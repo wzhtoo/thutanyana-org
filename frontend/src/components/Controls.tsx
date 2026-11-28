@@ -1,25 +1,18 @@
 import { useId, useState } from 'react';
-import { IconButton, Tooltip, Button, Menu, MenuItem, ListItemText } from '@mui/material';
-import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
-import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
+import { Button, Menu, MenuItem, ListItemText } from '@mui/material';
 import LanguageOutlined from '@mui/icons-material/LanguageOutlined';
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
 import CheckRounded from '@mui/icons-material/CheckRounded';
 import { usePreferences } from '../theme/Preferences';
-import type { Locale } from '../types';
+import { locales } from '../../../shared/contracts/content';
 import { localeNames } from '../i18n/translations';
-export function PreferenceControls() {
-  const { locale, setLocale, dark, toggleTheme, t } = usePreferences();
+export function LanguageSwitcher() {
+  const { locale, setLocale, t } = usePreferences();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const id = useId();
   const codes = { en: 'EN', my: 'MY', zh: '中文' };
   return (
     <div className="preference-controls">
-      <Tooltip title={t(dark ? 'light' : 'dark')}>
-        <IconButton aria-label={t(dark ? 'light' : 'dark')} onClick={toggleTheme} color="inherit">
-          {dark ? <LightModeOutlined fontSize="small" /> : <DarkModeOutlined fontSize="small" />}
-        </IconButton>
-      </Tooltip>
       <Button
         className="language-trigger"
         id={`${id}-trigger`}
@@ -45,7 +38,7 @@ export function PreferenceControls() {
         PaperProps={{ className: 'language-menu' }}
         MenuListProps={{ 'aria-labelledby': `${id}-trigger` }}
       >
-        {(['en', 'my', 'zh'] as Locale[]).map((value) => (
+        {locales.map((value) => (
           <MenuItem
             className="language-option"
             key={value}

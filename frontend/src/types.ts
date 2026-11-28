@@ -1,17 +1,12 @@
-export type Locale = 'en' | 'my' | 'zh';
-export interface Translation {
-  title: string;
-  excerpt: string;
-  content: string;
-  format: 'html' | 'markdown';
-}
+import type { Locale, Translation, PostStatus } from '../../shared/contracts/content';
+export type { Locale, Translation } from '../../shared/contracts/content';
 export interface Post extends Translation {
   id: string;
   slug: string;
   coverImage: string;
   category: string;
   locale: string;
-  status?: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  status?: PostStatus;
   tags?: string[];
   translations?: Partial<Record<Locale, Translation>>;
   publishedAt: string | null;

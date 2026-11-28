@@ -1,6 +1,11 @@
 import { content } from './content';
 
 const about = content.pages.find((page) => page.slug === 'about-us')?.content || '';
+const portraits: Record<string, string> = {
+  'Kyaw Lin': '/media/team/kyaw-lin-portrait-v2.png',
+  'Myint Zaw': '/media/team/myint-zaw-portrait-v2.png',
+  'Win Thein': '/media/team/win-thein-portrait-v2.png',
+};
 export const companyStory =
   content.pages.find((page) => page.slug === 'home')?.content.split('<h2>About Us</h2>')[0] || '';
 // Keep the original names, portraits and complete biographies from the WordPress snapshot.
@@ -10,7 +15,8 @@ export const directors = Array.from(
   ),
   (match) => ({
     name: match[2]!,
-    photo: match[1]!,
+    photo: portraits[match[2]!.trim()] || match[1]!,
+    originalPhoto: match[1]!,
     biography: `<p>${match[3]!}</p>`,
   }),
 );

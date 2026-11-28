@@ -109,65 +109,6 @@ svg {
 .skip-link:focus {
   top: 10px;
 }
-.utility-bar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-.utility-bar > .MuiContainer-root {
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.utility-location {
-  display: flex;
-  align-items: center;
-}
-.site-header {
-  background: var(--page);
-  border-bottom: 1px solid var(--line);
-}
-.header-inner {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  height: 99px;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  max-width: 250px;
-  background: #fff;
-  border-radius: 3px;
-  padding: 4px;
-}
-.brand img {
-  display: block;
-  width: 242px;
-  height: auto;
-}
-.desktop-nav {
-  display: flex;
-  align-items: center;
-  margin: 0 24px;
-}
-.desktop-nav a {
-  font-size: 0.875rem;
-  font-weight: 650;
-  padding: 37px 0 35px;
-  margin: 0 13px;
-  border-bottom: 3px solid transparent;
-  white-space: nowrap;
-}
-.desktop-nav a:hover,
-.desktop-nav a.active {
-  color: var(--accent-ink);
-  border-bottom-color: var(--accent);
-}
 .preference-controls {
   display: flex;
   align-items: center;
@@ -175,16 +116,6 @@ svg {
 }
 .preference-controls > * + * {
   margin-left: 5px !important;
-}
-.preference-controls .MuiNativeSelect-select {
-  font-size: 0.8125rem;
-  min-width: 28px;
-  padding-right: 23px;
-  padding-left: 4px;
-  font-weight: 650;
-}
-.mobile-menu.MuiIconButton-root {
-  display: none;
 }
 .mobile-drawer {
   width: 310px;
@@ -195,12 +126,6 @@ svg {
   display: flex;
   align-items: center;
   margin-bottom: 20px;
-}
-.drawer-heading .brand {
-  max-width: 215px;
-}
-.drawer-heading .brand img {
-  width: 205px;
 }
 .drawer-controls {
   padding: 12px 10px;
@@ -271,7 +196,7 @@ svg {
   padding-bottom: 3px;
 }
 .hero .MuiButton-containedSecondary {
-  background: #f27534;
+  background: var(--accent);
   color: #fff;
 }
 .hero .MuiButton-containedSecondary:hover {
@@ -648,10 +573,6 @@ svg {
   grid-template-columns: 1.4fr 0.8fr 0.8fr 1.3fr;
   gap: 45px;
   padding-bottom: 45px;
-}
-.footer-brand .brand {
-  max-width: 230px;
-  margin-bottom: 15px;
 }
 .footer-brand p {
   font-size: 0.875rem;
@@ -1105,12 +1026,6 @@ svg {
   align-items: center;
   margin-bottom: 38px;
   padding: 0 8px;
-}
-.admin-sidebar-brand .brand {
-  max-width: 206px;
-}
-.admin-sidebar-brand .brand img {
-  width: 200px;
 }
 .drawer-close.MuiIconButton-root {
   display: none;
@@ -1830,16 +1745,6 @@ svg {
   }
 }
 @media (max-width: 1199px) {
-  .desktop-nav {
-    margin: 0 10px;
-  }
-  .desktop-nav a {
-    margin: 0 9px;
-    font-size: 0.8125rem;
-  }
-  .header-inner .brand {
-    max-width: 220px;
-  }
   .hero h1 {
     font-size: 3.5rem;
   }
@@ -1916,23 +1821,6 @@ svg {
   }
 }
 @media (max-width: 959px) {
-  .desktop-nav {
-    display: none;
-  }
-  .mobile-menu.MuiIconButton-root {
-    display: inline-flex;
-    margin-right: 10px;
-  }
-  .header-inner {
-    justify-content: flex-start;
-    height: 85px;
-  }
-  .header-inner > .preference-controls {
-    margin-left: auto;
-  }
-  .header-inner .brand {
-    max-width: 240px;
-  }
   .hero-grid {
     min-height: 570px;
     gap: 24px;
@@ -2055,12 +1943,6 @@ svg {
     padding: 0;
     margin-bottom: 35px;
   }
-  .admin-mobile-sidebar .brand {
-    max-width: 194px;
-  }
-  .admin-header-left .mobile-menu {
-    margin-left: -10px;
-  }
   .admin-content {
     padding: 30px;
   }
@@ -2092,33 +1974,6 @@ svg {
   }
   .section {
     padding: 52px 0;
-  }
-  .utility-bar > .MuiContainer-root {
-    height: 29px;
-    font-size: 0.625rem;
-  }
-  .utility-location {
-    display: none;
-  }
-  .header-inner {
-    height: 76px;
-  }
-  .header-inner .brand {
-    max-width: 182px;
-  }
-  .header-inner .brand img {
-    width: 178px;
-  }
-  .header-inner .mobile-menu {
-    margin-left: -10px;
-    margin-right: 4px;
-  }
-  .preference-controls .MuiNativeSelect-select {
-    font-size: 0.75rem;
-  }
-  .header-inner .preference-controls > .MuiIconButton-root {
-    min-width: 36px;
-    padding: 7px;
   }
   .hero:before {
     width: 100%;
@@ -2434,9 +2289,6 @@ svg {
   .login-page > header {
     padding: 20px 16px;
   }
-  .login-page > header .brand {
-    max-width: 190px;
-  }
   .login-form {
     padding: 30px 23px;
   }
@@ -2653,17 +2505,6 @@ svg {
   }
 }
 @media (max-width: 374px) {
-  .header-inner .brand {
-    max-width: 151px;
-  }
-  .header-inner .brand img {
-    width: 148px;
-  }
-  .header-inner > .preference-controls .MuiIconButton-root {
-    min-width: 32px;
-    min-height: 44px;
-    padding: 4px;
-  }
   .preference-controls > * + * {
     margin-left: 0 !important;
   }
@@ -2685,12 +2526,6 @@ svg {
   }
   .admin-header-left > span {
     font-size: 0.6875rem;
-  }
-  .admin-header-left .mobile-menu {
-    margin-right: 2px;
-  }
-  .login-page > header .brand {
-    max-width: 165px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2735,8 +2570,6 @@ svg {
   font-size: 0.875rem;
 }
 @media print {
-  .site-header,
-  .utility-bar,
   .site-footer,
   .share-block,
   .related-section,

@@ -1,3 +1,5 @@
+import { LoadingState } from '../components/ui/LoadingState';
+import { FormFeedback } from '../components/ui/FormFeedback';
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -5,7 +7,6 @@ import {
   Avatar,
   Badge,
   Button,
-  CircularProgress,
   Container,
   Drawer,
   IconButton,
@@ -22,9 +23,9 @@ import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
 import LogoutOutlined from '@mui/icons-material/LogoutOutlined';
 import CloseOutlined from '@mui/icons-material/CloseOutlined';
 import { Brand } from '../components/Brand';
-import { PreferenceControls } from '../components/Controls';
+import { LanguageSwitcher } from '../components/Controls';
 import { usePreferences } from '../theme/Preferences';
-import { api, ApiError } from '../lib/api';
+import { api, ApiError, apiPaths, errorMessage } from '../lib/api';
 import type { Post, Message, Notification } from '../types';
 interface User {
   id: string;
@@ -53,9 +54,9 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
     setError('');
     const data = Object.fromEntries(new FormData(event.currentTarget));
     try {
-      onLogin(await api<User>('/auth/login', { method: 'POST', body: JSON.stringify(data) }));
+      onLogin(await api<User>(apiPaths.login, { method: 'POST', body: JSON.stringify(data) }));
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('unavailable'));
+      setError(errorMessage(e, t('unavailable')));
     } finally {
       setBusy(false);
     }
@@ -64,7 +65,7 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
     <div className="login-page">
       <header>
         <Brand />
-        <PreferenceControls />
+        <LanguageSwitcher />
       </header>
       <Container maxWidth="sm">
         <form className="login-form panel" onSubmit={(e) => void submit(e)}>
@@ -74,7 +75,7 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
           <span className="overline">THUTA NYANA · {t('admin')}</span>
           <h1>{t('welcome')}</h1>
           <p>{t('loginIntro')}</p>
-          {error && <Alert severity="error">{error}</Alert>}
+          <FormFeedback error={error} />
           <TextField
             type="email"
             name="email"
@@ -116,7 +117,7 @@ export function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   useEffect(() => {
-    api<User>('/auth/me')
+    api<User>(apiPaths.me)
       .then(setUser)
       .catch((e) => {
         if (!(e instanceof ApiError && e.status === 401)) setError(e.message);
@@ -127,9 +128,9 @@ export function AdminLayout() {
     if (!user) return;
     try {
       const [p, m, n] = await Promise.all([
-        api<Post[]>('/admin/posts'),
-        api<{ messages: Message[]; emailReady: boolean }>('/admin/messages'),
-        api<Notification[]>('/admin/notifications'),
+        api<Post[]>(apiPaths.adminPosts),
+        api<{ messages: Message[]; emailReady: boolean }>(apiPaths.messages),
+        api<Notification[]>(apiPaths.notifications),
       ]);
       setPosts(p);
       setMessages(m.messages);
@@ -138,11 +139,11 @@ export function AdminLayout() {
       setError('');
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) setUser(null);
-      setError(e instanceof Error ? e.message : 'Unable to load');
+      setError(errorMessage(e, t('unavailable')));
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [user, t]);
   useEffect(() => {
     if (!user) return;
     void refresh();
@@ -157,19 +158,14 @@ export function AdminLayout() {
   }, [location.pathname]);
   async function logout() {
     try {
-      await api('/auth/logout', { method: 'POST' });
+      await api(apiPaths.logout, { method: 'POST' });
       setUser(null);
       navigate('/admin');
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('unavailable'));
+      setError(errorMessage(e, t('unavailable')));
     }
   }
-  if (checking)
-    return (
-      <div className="empty-state">
-        <CircularProgress />
-      </div>
-    );
+  if (checking) return <LoadingState />;
   if (!user) return <Login onLogin={setUser} />;
   const nav = [
     { path: '/admin', label: t('dashboard'), icon: <DashboardOutlined />, end: true },
@@ -249,7 +245,7 @@ export function AdminLayout() {
               </span>
             </div>
             <div className="admin-header-actions">
-              <PreferenceControls />
+              <LanguageSwitcher />
               <IconButton
                 aria-label={t('notifications')}
                 onClick={(e) => setAnchor(e.currentTarget)}

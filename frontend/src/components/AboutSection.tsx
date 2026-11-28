@@ -39,8 +39,8 @@ export function AboutSection() {
                   <img
                     src={director.photo}
                     alt={director.name}
-                    width="300"
-                    height="300"
+                    width="600"
+                    height="760"
                     loading="lazy"
                   />
                 </div>

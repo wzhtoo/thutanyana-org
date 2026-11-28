@@ -2,12 +2,12 @@
 
 ## Development
 
-1. Read `PROJECT_HISTORY.md`, `ARCHITECTURE.md` and the relevant feature module.
+1. Read `PROJECT_HISTORY.md`, `ARCHITECTURE.md`, `ENGINEERING_GUIDELINES.md` and the relevant feature module.
 2. Run `git status --short` before editing. Preserve the user's unrelated work.
 3. Install from the lockfile with `npm ci`. Copy environment examples locally; never commit credentials.
 4. Use a development database or Neon branch. Apply `npm run db:migrate`, then seed.
 5. Run `npm run dev`. Vite proxies `/api` to port 4000 in development.
-6. Change feature code in the appropriate frontend page/admin component and backend module. Shared source data lives under `shared/content`.
+6. Before each batch, search existing code with `rg` and record reuse/duplication findings in `DUPLICATE_CODE_AUDIT.md`. Change code in the owning component/module. Source content lives under `shared/content`, public identity under `shared/config`, and schemas/API paths under `shared/contracts`. Extend existing shared UI before adding another implementation.
 7. Run typecheck, affected workflow tests and a production build. Database changes also require a new SQL migration and the real database test.
 8. Review `git diff --check` and the diff. Commit messages for this initial delivery use exactly `initial commit`, as requested.
 
@@ -34,7 +34,7 @@
 - API tests exercise authentication, origin protection, draft/publish/archive, contact persistence boundaries, notification read state, SMTP success/failure and retry idempotency.
 - The PostgreSQL integration test verifies migrations/seeding, session records, publishing visibility and message/notification relations.
 - CI repeats the seed to detect accidental duplication.
-- Browser QA must cover desktop and 375 × 667, both themes, three languages, keyboard focus, long Myanmar titles and left-side drawers. A successful build is not proof of old Safari compatibility.
+- Browser QA must cover desktop and 375 × 667, the single brand theme, three languages, keyboard-operated submenus, long Myanmar titles and left-side drawers. A successful build is not proof of old Safari compatibility.
 
 ## Production changes
 

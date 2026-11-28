@@ -11,6 +11,8 @@ The frontend preview is running. The execution approval review rejected automati
 
 The latest public preview is a single continuous page. Its primary sections are `/#home`, `/#about`, `/#services`, `/#resources` and `/#contact`. Old core page URLs route to these sections. The frontend was restarted as a hidden background process, with its process ID and logs under ignored `.local` files.
 
+The current revision uses one orange-gradient brand theme, an enlarged separate logo/wordmark/tagline and restored original submenu groups. Light/dark switching has been removed, including old saved theme preferences. About uses versioned edited portraits; originals and edit prompts are documented in `IMAGE_EDITS.md`. Refresh with Ctrl+F5 to load the latest revision.
+
 The user can review and manually run the ignored, machine-local `.local/start-api.cmd` from the repository root:
 
 ```powershell

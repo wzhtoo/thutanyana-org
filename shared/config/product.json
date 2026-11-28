@@ -1,0 +1,26 @@
+{
+  "name": "Thuta Nyana",
+  "legalName": "Thuta Nyana Co., Ltd.",
+  "tagline": "Research & Consultancy Services",
+  "logo": "/media/brand/logo-mark.png",
+  "colors": {
+    "accent": "#F27534",
+    "accent-ink": "#08779f",
+    "ink": "#1d4358",
+    "muted": "#466576",
+    "page": "#fff7ef",
+    "card": "#fffdf9",
+    "surface": "#fff0e0",
+    "soft": "#ffeadb",
+    "soft-blue": "#e3f5fa",
+    "line": "#d5e8ee",
+    "halo": "#ffe0ca",
+    "blue": "#087fae",
+    "cyan": "#00bfd6"
+  },
+  "gradients": {
+    "brand-gradient": "linear-gradient(152deg, #F27534 0%, #ffab73 25%, #ffe9cd 62%, #fff7ef 100%)",
+    "hero-gradient": "linear-gradient(116deg, #F27534 0%, #ffab72 57%, #ffd6a0 100%)",
+    "header-gradient": "linear-gradient(110deg, #fffdf9 0%, #fff4e8 65%, #ffe2cc 100%)"
+  }
+}

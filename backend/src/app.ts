@@ -1,3 +1,4 @@
+import { apiPrefix, apiPaths, apiUrl } from '../../shared/contracts/routes.js';
 import express from 'express';
 import { timingSafeEqual } from 'node:crypto';
 import cors from 'cors';
@@ -33,8 +34,11 @@ export function createApp(
   app.use(cors({ origin: origins, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
-  app.use('/api', (req, res, next) => {
-    if (env.NODE_ENV !== 'production' || ['/health', '/ready'].includes(req.path)) {
+  app.use(apiPrefix, (req, res, next) => {
+    if (
+      env.NODE_ENV !== 'production' ||
+      [apiPaths.health, apiPaths.ready].some((path) => path === req.path)
+    ) {
       next();
       return;
     }
@@ -55,7 +59,7 @@ export function createApp(
     next();
   });
   app.use(
-    '/api',
+    apiPrefix,
     rateLimit({
       windowMs: 60 * 1000,
       limit: 180,
@@ -64,7 +68,7 @@ export function createApp(
       message: { error: 'Too many requests. Please wait a moment.' },
     }),
   );
-  app.use('/api', (req, res, next) => {
+  app.use(apiPrefix, (req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
       if (
@@ -77,20 +81,20 @@ export function createApp(
     }
     next();
   });
-  app.get('/api/health', (_req, res) => {
+  app.get(apiUrl(apiPaths.health), (_req, res) => {
     res.json({ status: 'ok' });
   });
   app.get(
-    '/api/ready',
+    apiUrl(apiPaths.ready),
     asyncRoute(async (_req, res) => {
       await db.$queryRaw`SELECT 1`;
       res.json({ status: 'ready' });
     }),
   );
-  app.use('/api/auth', authRouter(db));
-  app.use('/api/posts', publicPosts(db));
+  app.use(apiUrl(apiPaths.auth), authRouter(db));
+  app.use(apiUrl(apiPaths.posts), publicPosts(db));
   app.get(
-    '/api/pages/:slug',
+    `${apiUrl(apiPaths.pages)}/:slug`,
     asyncRoute(async (req, res) => {
       const page = await db.page.findUnique({ where: { slug: req.params.slug } });
       if (!page) {
@@ -100,17 +104,17 @@ export function createApp(
       res.json(page);
     }),
   );
-  app.get('/api/media', (_req, res) => {
+  app.get(apiUrl(apiPaths.media), (_req, res) => {
     res.json(content.media);
   });
-  app.use('/api/contact', contactRouter(db));
-  app.use('/api/admin', requireAdmin(db));
-  app.use('/api/admin/posts', adminPosts(db));
+  app.use(apiUrl(apiPaths.contact), contactRouter(db));
+  app.use(apiUrl(apiPaths.admin), requireAdmin(db));
+  app.use(apiUrl(apiPaths.adminPosts), adminPosts(db));
   app.use(
-    '/api/admin/messages',
+    apiUrl(apiPaths.messages),
     messageRouter(db, options.mailer, options.emailReady ?? smtpReady),
   );
-  app.use('/api/admin/notifications', notificationsRouter(db));
+  app.use(apiUrl(apiPaths.notifications), notificationsRouter(db));
   app.use((_req, res) => {
     res.status(404).json({ error: 'Route not found.' });
   });

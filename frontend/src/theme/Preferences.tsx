@@ -5,6 +5,7 @@ import type { Locale } from '../types';
 import { translations } from '../i18n/translations';
 import type { TranslationKey } from '../i18n/translations';
 import { createSiteTheme } from './theme';
+import { isLocale } from '../../../shared/contracts/content';
 
 function read(key: string, fallback: string) {
   try {
@@ -16,19 +17,13 @@ function read(key: string, fallback: string) {
 const PreferencesContext = createContext({
   locale: 'en' as Locale,
   setLocale: (_v: Locale) => {},
-  dark: false,
-  toggleTheme: () => {},
   t: (key: TranslationKey) => translations.en[key],
 });
 export function Preferences({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>(() => {
     const value = read('tn-locale', 'en');
-    return value === 'my' || value === 'zh' ? value : 'en';
+    return isLocale(value) ? value : 'en';
   });
-  // Preserve the previous dark-mode preference during the palette change.
-  const [dark, setDark] = useState(() =>
-    ['ocean', 'warm-dark'].includes(read('tn-theme', 'light')),
-  );
   useEffect(() => {
     document.documentElement.lang = locale;
     try {
@@ -38,17 +33,16 @@ export function Preferences({ children }: { children: ReactNode }) {
     }
   }, [locale]);
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'warm-dark' : 'light';
+    // Retire the previous preference so returning visitors get the single brand theme.
+    delete document.documentElement.dataset.theme;
     try {
-      localStorage.setItem('tn-theme', dark ? 'warm-dark' : 'light');
+      localStorage.removeItem('tn-theme');
     } catch {}
-  }, [dark]);
-  const theme = useMemo(() => createSiteTheme(dark, locale), [dark, locale]);
+  }, []);
+  const theme = useMemo(() => createSiteTheme(locale), [locale]);
   const value = {
     locale,
     setLocale,
-    dark,
-    toggleTheme: () => setDark((v) => !v),
     t: (key: TranslationKey) => translations[locale][key],
   };
   return (

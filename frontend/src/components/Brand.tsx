@@ -1,15 +1,16 @@
 import { SectionLink } from './SectionLink';
+import product from '../../../shared/config/product.json';
 export function Brand() {
   return (
     <SectionLink
       section="home"
       className="brand"
-      aria-label="Thuta Nyana — Research & Consultancy Services"
+      aria-label={`${product.name} — ${product.tagline}`}
     >
-      <img className="brand-mark" src="/media/brand/logo-mark.png" alt="" width="60" height="60" />
+      <img className="brand-mark" src={product.logo} alt="" width="80" height="80" />
       <span className="brand-type">
-        <span className="brand-name">Thuta Nyana</span>
-        <span className="brand-tagline">Research &amp; Consultancy Services</span>
+        <span className="brand-name">{product.name}</span>
+        <span className="brand-tagline">{product.tagline}</span>
       </span>
     </SectionLink>
   );

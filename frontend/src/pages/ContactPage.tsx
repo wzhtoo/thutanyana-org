@@ -1,10 +1,12 @@
+import { contactInput, contactLimits } from '../../../shared/contracts/content';
+import { FormFeedback } from '../components/ui/FormFeedback';
 import { useState } from 'react';
-import { Container, TextField, Button, Alert } from '@mui/material';
+import { Container, TextField, Button } from '@mui/material';
 import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import CallOutlined from '@mui/icons-material/CallOutlined';
 import MailOutline from '@mui/icons-material/MailOutline';
 import { usePreferences } from '../theme/Preferences';
-import { api } from '../lib/api';
+import { api, apiPaths, errorMessage } from '../lib/api';
 export function ContactPage({ embedded = false }: { embedded?: boolean }) {
   const { t } = usePreferences();
   const [busy, setBusy] = useState(false);
@@ -17,11 +19,14 @@ export function ContactPage({ embedded = false }: { embedded?: boolean }) {
     setBusy(true);
     setError('');
     try {
-      await api('/contact', { method: 'POST', body: JSON.stringify(Object.fromEntries(data)) });
+      await api(apiPaths.contact, {
+        method: 'POST',
+        body: JSON.stringify(contactInput.parse(Object.fromEntries(data))),
+      });
       setSent(true);
       form.reset();
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('unavailable'));
+      setError(errorMessage(e, t('unavailable')));
     } finally {
       setBusy(false);
     }
@@ -84,23 +89,17 @@ export function ContactPage({ embedded = false }: { embedded?: boolean }) {
             </div>
             <form className="contact-form panel" onSubmit={(e) => void submit(e)}>
               <h2>{t('message')}</h2>
-              {sent && (
-                <Alert severity="success" role="status">
-                  {t('sent')}
-                </Alert>
-              )}
-              {error && (
-                <Alert severity="error" role="alert">
-                  {error}
-                </Alert>
-              )}
+              <FormFeedback error={error} success={sent ? t('sent') : undefined} />
               <div className="form-row">
                 <TextField
                   label={t('name')}
                   name="name"
                   required
                   autoComplete="name"
-                  inputProps={{ minLength: 2, maxLength: 100 }}
+                  inputProps={{
+                    minLength: contactLimits.name.min,
+                    maxLength: contactLimits.name.max,
+                  }}
                 />
                 <TextField
                   label={t('email')}
@@ -108,14 +107,17 @@ export function ContactPage({ embedded = false }: { embedded?: boolean }) {
                   type="email"
                   required
                   autoComplete="email"
-                  inputProps={{ maxLength: 254 }}
+                  inputProps={{ maxLength: contactLimits.email.max }}
                 />
               </div>
               <TextField
                 label={t('subject')}
                 name="subject"
                 required
-                inputProps={{ minLength: 2, maxLength: 200 }}
+                inputProps={{
+                  minLength: contactLimits.subject.min,
+                  maxLength: contactLimits.subject.max,
+                }}
               />
               <TextField
                 label={t('message')}
@@ -123,7 +125,10 @@ export function ContactPage({ embedded = false }: { embedded?: boolean }) {
                 required
                 multiline
                 minRows={6}
-                inputProps={{ minLength: 10, maxLength: 10000 }}
+                inputProps={{
+                  minLength: contactLimits.body.min,
+                  maxLength: contactLimits.body.max,
+                }}
               />
               <div className="honeypot" aria-hidden="true">
                 <label>

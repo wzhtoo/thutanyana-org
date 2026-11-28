@@ -1,10 +1,11 @@
+import { PageHeader } from '../components/ui/PageHeader';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Alert, Button, Paper } from '@mui/material';
 import NotificationsNoneOutlined from '@mui/icons-material/NotificationsNoneOutlined';
 import { useAdmin } from './AdminLayout';
 import { usePreferences } from '../theme/Preferences';
-import { api } from '../lib/api';
+import { api, notificationsReadPath, errorMessage } from '../lib/api';
 import { dateLabel } from '../lib/content';
 export function NotificationsPage() {
   const { t, locale } = usePreferences();
@@ -14,26 +15,28 @@ export function NotificationsPage() {
   async function read() {
     setBusy(true);
     try {
-      await api('/admin/notifications/read', { method: 'PATCH' });
+      await api(notificationsReadPath, { method: 'PATCH' });
       await refresh();
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('unavailable'));
+      setError(errorMessage(e, t('unavailable')));
     } finally {
       setBusy(false);
     }
   }
   return (
     <>
-      <div className="admin-page-heading">
-        <div>
-          <span className="overline">THUTA NYANA</span>
-          <h1>{t('notifications')}</h1>
-          <p>{t('activityIntro')}</p>
-        </div>
-        <Button variant="outlined" disabled={busy} onClick={() => void read()}>
-          {t('markRead')}
-        </Button>
-      </div>
+      <PageHeader
+        eyebrow={<>THUTA NYANA</>}
+        title={<>{t('notifications')}</>}
+        description={<>{t('activityIntro')}</>}
+        actions={
+          <>
+            <Button variant="outlined" disabled={busy} onClick={() => void read()}>
+              {t('markRead')}
+            </Button>
+          </>
+        }
+      />
       {error && <Alert severity="error">{error}</Alert>}
       <Paper variant="outlined" className="notification-list">
         {alerts.map((n) => (

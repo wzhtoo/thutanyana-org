@@ -12,6 +12,7 @@ import '@fontsource-variable/noto-sans-sc';
 import './styles/global.css';
 import './styles/brand.css';
 import './styles/single-page.css';
+import './styles/navigation.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>

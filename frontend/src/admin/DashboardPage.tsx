@@ -1,14 +1,15 @@
+import { PageHeader } from '../components/ui/PageHeader';
 import { Link } from 'react-router-dom';
-import { Button, Chip, Paper } from '@mui/material';
+import { Button, Paper } from '@mui/material';
 import AddOutlined from '@mui/icons-material/AddOutlined';
 import ArticleOutlined from '@mui/icons-material/ArticleOutlined';
 import EditNoteOutlined from '@mui/icons-material/EditNoteOutlined';
 import MarkEmailUnreadOutlined from '@mui/icons-material/MarkEmailUnreadOutlined';
 import { useAdmin } from './AdminLayout';
 import { usePreferences } from '../theme/Preferences';
-import { dateLabel } from '../lib/content';
+import { ResourceTable } from './components/ResourceTable';
 export function DashboardPage() {
-  const { t, locale } = usePreferences();
+  const { t } = usePreferences();
   const { user, posts, messages } = useAdmin();
   const metrics = [
     {
@@ -32,23 +33,27 @@ export function DashboardPage() {
   ];
   return (
     <>
-      <div className="admin-page-heading">
-        <div>
-          <span className="overline">{t('dashboard')}</span>
-          <h1>
+      <PageHeader
+        eyebrow={<>{t('dashboard')}</>}
+        title={
+          <>
             {t('welcome')}, {user?.name}.
-          </h1>
-          <p>{t('overviewIntro')}</p>
-        </div>
-        <Button
-          component={Link}
-          to="/admin/resources/new"
-          variant="contained"
-          startIcon={<AddOutlined />}
-        >
-          {t('newPost')}
-        </Button>
-      </div>
+          </>
+        }
+        description={<>{t('overviewIntro')}</>}
+        actions={
+          <>
+            <Button
+              component={Link}
+              to="/admin/resources/new"
+              variant="contained"
+              startIcon={<AddOutlined />}
+            >
+              {t('newPost')}
+            </Button>
+          </>
+        }
+      />
       <div className="metrics-grid">
         {metrics.map((m, i) => (
           <Paper
@@ -83,26 +88,7 @@ export function DashboardPage() {
             <h2>{t('recent')}</h2>
             <Link to="/admin/resources">{t('viewAll')}</Link>
           </div>
-          {posts.slice(0, 4).map((p) => (
-            <Link className="recent-post" to={`/admin/resources/${p.id}`} key={p.id}>
-              <div>
-                <strong>{p.title}</strong>
-                <small>{dateLabel(p.updatedAt || p.publishedAt, locale)}</small>
-              </div>
-              <Chip
-                size="small"
-                label={t(
-                  p.status === 'PUBLISHED'
-                    ? 'published'
-                    : p.status === 'ARCHIVED'
-                      ? 'archived'
-                      : 'draft',
-                )}
-                color={p.status === 'PUBLISHED' ? 'primary' : 'default'}
-              />
-            </Link>
-          ))}
-          {!posts.length && <p className="empty-message">{t('noPosts')}</p>}
+          <ResourceTable posts={posts.slice(0, 4)} compact />
         </Paper>
         <Paper variant="outlined" className="dashboard-panel" data-reveal data-reveal-delay="1">
           <div className="panel-heading">

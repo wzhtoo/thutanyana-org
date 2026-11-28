@@ -1,29 +1,30 @@
 import { createTheme } from '@mui/material/styles';
 import type { Shadows } from '@mui/material/styles/shadows';
 import type { Locale } from '../types';
+import product from '../../../shared/config/product.json';
 
-export const brandOrange = '#f27534';
+export const brandOrange = product.colors.accent;
 export const fontFamilies = {
   en: '"Manrope Variable", "Noto Sans Myanmar", "Noto Sans SC Variable", Arial, sans-serif',
   my: '"Noto Sans Myanmar", "Manrope Variable", "Myanmar Text", sans-serif',
   zh: '"Noto Sans SC Variable", "Manrope Variable", "PingFang SC", "Microsoft YaHei", sans-serif',
 };
-export function createSiteTheme(dark: boolean, locale: Locale) {
+export function createSiteTheme(locale: Locale) {
   return createTheme({
     shadows: ['none', ...Array(24).fill('0 12px 40px rgba(25,114,153,.12)')] as Shadows,
     palette: {
-      mode: dark ? 'dark' : 'light',
+      mode: 'light',
       primary: { main: brandOrange, light: '#ffb58c', dark: '#b54413', contrastText: '#153347' },
-      secondary: { main: '#087fae', contrastText: '#ffffff' },
-      background: { default: dark ? '#254f65' : '#fff7ef', paper: dark ? '#25566e' : '#fffdf9' },
-      text: { primary: dark ? '#edf9ff' : '#1d4358', secondary: dark ? '#bfdbe5' : '#466576' },
-      divider: dark ? '#4b7b91' : '#d5e8ee',
-      common: { black: '#1d4358', white: '#ffffff' },
+      secondary: { main: product.colors['blue'], contrastText: '#ffffff' },
+      background: { default: product.colors['page'], paper: product.colors['card'] },
+      text: { primary: product.colors['ink'], secondary: product.colors['muted'] },
+      divider: product.colors['line'],
+      common: { black: product.colors['ink'], white: '#ffffff' },
       action: {
-        active: dark ? '#c2e5ee' : '#466576',
+        active: product.colors['muted'],
         hover: 'rgba(8,127,174,.08)',
         selected: 'rgba(8,127,174,.15)',
-        disabled: dark ? '#b99e96' : '#aa9284',
+        disabled: '#aa9284',
         disabledBackground: 'rgba(192,132,99,.12)',
         focus: 'rgba(0,191,214,.18)',
       },
@@ -50,6 +51,16 @@ export function createSiteTheme(dark: boolean, locale: Locale) {
     components: {
       MuiCssBaseline: {
         styleOverrides: {
+          ':root': {
+            ...Object.fromEntries(
+              Object.entries(product.colors).map(([key, value]) => [`--${key}`, value]),
+            ),
+            ...Object.fromEntries(
+              Object.entries(product.gradients).map(([key, value]) => [`--${key}`, value]),
+            ),
+            '--shadow': '0 18px 50px rgba(25,114,153,.1)',
+            '--font-body': fontFamilies[locale],
+          },
           body: { overflowX: 'hidden' },
           '*': { boxSizing: 'border-box' },
           '::selection': { backgroundColor: '#b9edf4', color: '#17475b' },
@@ -75,17 +86,17 @@ export function createSiteTheme(dark: boolean, locale: Locale) {
             },
           },
           containedSecondary: {
-            backgroundColor: '#087fae',
+            backgroundColor: product.colors['blue'],
             color: '#ffffff',
             boxShadow: '0 8px 22px rgba(8,127,174,.2)',
             '&:hover': { backgroundColor: '#066d97', boxShadow: '0 11px 26px rgba(8,127,174,.26)' },
           },
           outlined: {
-            borderColor: dark ? '#68b8cf' : '#b1d8e4',
-            color: dark ? '#80dceb' : '#08779f',
+            borderColor: '#b1d8e4',
+            color: '#08779f',
             '&:hover': { borderColor: brandOrange, backgroundColor: 'rgba(242,117,52,.07)' },
           },
-          text: { color: dark ? '#80dceb' : '#08779f' },
+          text: { color: '#08779f' },
         },
       },
       MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
@@ -95,20 +106,20 @@ export function createSiteTheme(dark: boolean, locale: Locale) {
         styleOverrides: {
           root: { borderRadius: 12, lineHeight: 1.8 },
           standardInfo: {
-            backgroundColor: dark ? '#2b627a' : '#edf8fb',
-            color: dark ? '#ddf5fc' : '#286780',
+            backgroundColor: '#edf8fb',
+            color: '#286780',
           },
           standardSuccess: {
-            backgroundColor: dark ? '#4b6353' : '#edf5e9',
-            color: dark ? '#e2f6d9' : '#45633d',
+            backgroundColor: '#edf5e9',
+            color: '#45633d',
           },
           standardError: {
-            backgroundColor: dark ? '#74504f' : '#fff0eb',
-            color: dark ? '#ffe2da' : '#a6442d',
+            backgroundColor: '#fff0eb',
+            color: '#a6442d',
           },
           standardWarning: {
-            backgroundColor: dark ? '#706044' : '#fff4e5',
-            color: dark ? '#fff0cb' : '#8e611b',
+            backgroundColor: '#fff4e5',
+            color: '#8e611b',
           },
         },
       },
@@ -122,7 +133,7 @@ export function createSiteTheme(dark: boolean, locale: Locale) {
         styleOverrides: {
           root: { fontSize: '1rem', borderRadius: 12 },
           input: { padding: '15px' },
-          notchedOutline: { borderColor: dark ? '#6491a5' : '#bdd8e3' },
+          notchedOutline: { borderColor: '#bdd8e3' },
         },
       },
       MuiIconButton: {
@@ -138,14 +149,14 @@ export function createSiteTheme(dark: boolean, locale: Locale) {
         styleOverrides: {
           root: { fontWeight: 650, borderRadius: 7 },
           colorPrimary: {
-            backgroundColor: dark ? '#77503e' : '#ffeadb',
-            color: dark ? '#ffbf94' : '#a44921',
+            backgroundColor: '#ffeadb',
+            color: '#a44921',
           },
         },
       },
       MuiTab: {
         styleOverrides: {
-          root: { fontWeight: 650, '&.Mui-selected': { color: dark ? '#80dceb' : '#08779f' } },
+          root: { fontWeight: 650, '&.Mui-selected': { color: '#08779f' } },
         },
       },
       MuiTooltip: { styleOverrides: { tooltip: { backgroundColor: '#187da0', fontSize: 13 } } },

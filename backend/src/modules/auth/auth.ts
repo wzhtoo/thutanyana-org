@@ -7,6 +7,7 @@ import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import { env } from '../../config/env.js';
 import { asyncRoute, HttpError } from '../../lib/errors.js';
+import { apiPrefix } from '../../../../shared/contracts/routes.js';
 
 declare global {
   namespace Express {
@@ -20,7 +21,7 @@ const cookie = {
   httpOnly: true,
   secure: env.NODE_ENV === 'production',
   sameSite: 'lax' as const,
-  path: '/api',
+  path: apiPrefix,
 };
 const cookieName = 'tn_session';
 const lifetime = 1000 * 60 * 60 * 8;

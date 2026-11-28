@@ -1,3 +1,6 @@
+import { PageHeader } from '../components/ui/PageHeader';
+import { postInput, locales } from '../../../shared/contracts/content';
+import { FormFeedback } from '../components/ui/FormFeedback';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -23,7 +26,7 @@ import { usePreferences } from '../theme/Preferences';
 import { ContentBody } from '../components/ContentBody';
 import { content } from '../lib/content';
 import { localeNames } from '../i18n/translations';
-import { api } from '../lib/api';
+import { api, apiPaths, postPath, errorMessage } from '../lib/api';
 import type { Locale, Post, Translation } from '../types';
 const blank = {
   title: '',
@@ -140,9 +143,9 @@ export function EditorPage() {
           .map((tag) => tag.trim())
           .filter(Boolean),
       };
-      const result = await api<Post>(isNew ? '/admin/posts' : `/admin/posts/${id}`, {
+      const result = await api<Post>(isNew ? apiPaths.adminPosts : postPath(id!), {
         method: isNew ? 'POST' : 'PUT',
-        body: JSON.stringify(payload),
+        body: JSON.stringify(postInput.parse(payload)),
       });
       setDirty(false);
       dirtyRef.current = false;
@@ -151,7 +154,7 @@ export function EditorPage() {
       if (isNew) navigate(`/admin/resources/${result.id}`, { replace: true });
       else setForm((old) => ({ ...old, status: result.status || status }));
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('unavailable'));
+      setError(errorMessage(e, t('unavailable')));
     } finally {
       setBusy(false);
     }
@@ -164,39 +167,33 @@ export function EditorPage() {
     return <div className="empty-state">{loading ? t('loading') : t('notFound')}</div>;
   return (
     <>
-      <div className="admin-page-heading editor-heading">
-        <div>
-          <span className="overline">{t('posts')}</span>
-          <h1>{isNew ? t('newPost') : t('editor')}</h1>
-          <p>{dirty ? t('draft') : saved ? t('saved') : t('resourcesBody')}</p>
-        </div>
-        <div className="editor-top-actions">
-          <Button onClick={() => setPreview((v) => !v)} startIcon={<VisibilityOutlined />}>
-            {t(preview ? 'write' : 'preview')}
-          </Button>
-          <Button disabled={busy} variant="outlined" onClick={() => void save('DRAFT')}>
-            {t('saveDraft')}
-          </Button>
-          <Button
-            disabled={busy || !form.title.trim() || !form.slug.trim()}
-            variant="contained"
-            startIcon={<CheckCircleOutline />}
-            onClick={() => void save('PUBLISHED')}
-          >
-            {t('publish')}
-          </Button>
-        </div>
-      </div>
-      {error && (
-        <Alert severity="error" sx={{ mb: 3 }}>
-          {error}
-        </Alert>
-      )}
-      {saved && (
-        <Alert severity="success" sx={{ mb: 3 }}>
-          {t('saved')}
-        </Alert>
-      )}
+      <PageHeader
+        eyebrow={<>{t('posts')}</>}
+        title={<>{isNew ? t('newPost') : t('editor')}</>}
+        description={<>{dirty ? t('draft') : saved ? t('saved') : t('resourcesBody')}</>}
+        actions={
+          <>
+            <div className="editor-top-actions">
+              <Button onClick={() => setPreview((v) => !v)} startIcon={<VisibilityOutlined />}>
+                {t(preview ? 'write' : 'preview')}
+              </Button>
+              <Button disabled={busy} variant="outlined" onClick={() => void save('DRAFT')}>
+                {t('saveDraft')}
+              </Button>
+              <Button
+                disabled={busy || !form.title.trim() || !form.slug.trim()}
+                variant="contained"
+                startIcon={<CheckCircleOutline />}
+                onClick={() => void save('PUBLISHED')}
+              >
+                {t('publish')}
+              </Button>
+            </div>
+          </>
+        }
+        className="editor-heading"
+      />
+      <FormFeedback error={error} success={saved ? t('saved') : undefined} />
       <div className="editor-grid">
         <div>
           <Paper variant="outlined" className="editor-paper">
@@ -208,7 +205,7 @@ export function EditorPage() {
               aria-label={t('translations')}
             >
               <Tab value="original" label={t('original')} />
-              {(['en', 'my', 'zh'] as Locale[])
+              {locales
                 .filter((l) => l !== form.locale)
                 .map((l) => (
                   <Tab key={l} value={l} label={localeNames[l]} />
@@ -321,7 +318,7 @@ export function EditorPage() {
                 setTab('original');
               }}
             >
-              {(['en', 'my', 'zh'] as Locale[]).map((l) => (
+              {locales.map((l) => (
                 <MenuItem value={l} key={l}>
                   {localeNames[l]}
                 </MenuItem>

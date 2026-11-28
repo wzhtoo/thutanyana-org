@@ -1,13 +1,6 @@
+import { LoadingState } from '../components/ui/LoadingState';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import {
-  Container,
-  TextField,
-  InputAdornment,
-  Chip,
-  Button,
-  Alert,
-  CircularProgress,
-} from '@mui/material';
+import { Container, TextField, InputAdornment, Chip, Button, Alert } from '@mui/material';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import { useEffect, useState } from 'react';
 import { usePreferences } from '../theme/Preferences';
@@ -140,7 +133,7 @@ export function ArticlePage() {
     return (
       <Container className="empty-state">
         {loading ? (
-          <CircularProgress />
+          <LoadingState />
         ) : (
           <>
             <h1>{t('notFound')}</h1>

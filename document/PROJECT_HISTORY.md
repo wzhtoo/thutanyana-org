@@ -86,3 +86,23 @@ The requested subject for this delivery is exactly `initial commit`. No AGENTS.m
 - Checked all five section IDs, the Home scroll target, sticky-header offset, reduced-motion scroll mode and the three original director records with a local Node check.
 - Main preview and updated source assets returned HTTP 200. The hidden preview process remained listening on port 5188 throughout the final checks.
 - Core-page redirects and article/library route ordering are included in the Vercel configuration. The single-page source is documented for future Codex work.
+
+## 28 November 2026 — Original submenus, one brand theme and restored portraits
+
+- Adopted the owner's DRY, single-source-of-truth, reusable UI, separation-of-concerns and per-batch duplicate audit rules. Recorded ownership and future-session instructions in `ENGINEERING_GUIDELINES.md`, `DUPLICATE_CODE_AUDIT.md` and the continuation guide. No AGENTS.md file was created.
+- Reused the existing single-page sections and restored the original Home, Activity, Services and Resources submenu children without duplicate navigation entries. Desktop dropdowns, mobile collapsible groups and footer links use one typed navigation configuration. News and Careers remain available.
+- Removed the light/dark controls, dark palette/state/selectors and obsolete saved preference. One shared product configuration now supplies the #F27534 gradient, ivory header/cards and logo blue/cyan accents to public and admin screens. Existing black-free surfaces and reduced-motion/older-iOS fallbacks remain.
+- Enlarged the original mark, aligned it with the separate company name and tagline, and consolidated responsive logo/header/menu styling in one owning stylesheet. Removed obsolete logo/palette overrides and native language-select rules.
+- Edited each of the three original director portraits separately with built-in ImageGen, preserving the person's identity, expression and clothing while removing the circular blue/orange frame and balancing the lighting. Selected versioned assets are under `frontend/public/media/team`; originals and full biographies are preserved. Prompts, sources and rollback steps are in `IMAGE_EDITS.md`.
+- Extracted the five admin page headings, resource/status table, loading and form-result states into shared components. Reused the existing sidebar. Moved post/contact schemas, validation limits, locale/status types and API path definitions into shared contracts used by frontend and backend. Existing server authorization remains centralized and mandatory.
+
+### Verification for this revision
+
+- Full TypeScript checks passed for frontend, backend and Vercel functions.
+- All six API/contract/navigation tests passed. Tests check the shared validation rules, unique navigation destinations and original submenu page availability in addition to the existing authentication/publishing/contact/reply/sharing workflows.
+- The real PostgreSQL integration test passed against the isolated localhost database.
+- Modern and legacy frontend bundles and the compiled backend built successfully. Dependency audit reported zero vulnerabilities.
+- All 292 recoverable original media files still match their manifest hashes; the full supplied logo also matches its source. The single pre-existing unavailable source PDF remains documented.
+- Website, `/admin`, updated navigation/theme modules, stylesheet and all three new portrait assets returned HTTP 200 on port 5188. The existing preview process was kept running.
+- Browser inspection was attempted but the browser access host was unavailable. No visual browser or physical iPhone verification is claimed. The API's previously rejected automatic startup remains a separate local limitation; use the existing manual launcher for admin/contact writes as documented in `LOCAL_PREVIEW.md`.
+- Commit subject remains exactly `initial commit`. Refer to Git history and the delivery reply for the revision and remote CI status.

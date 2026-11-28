@@ -1,41 +1,48 @@
 /* Shared public/admin identity. The accent is sampled from the requested orange button. */
-:root {
-  --accent: #f27534;
-  --accent-ink: #b54c1c;
-  --ink: #49372f;
-  --muted: #826d61;
-  --page: #fffaf7;
-  --card: #ffffff;
-  --surface: #fff3ea;
-  --soft: #ffeadb;
-  --line: #f0dfd3;
-  --halo: #ffe0ca;
-  --shadow: 0 18px 50px rgba(139, 74, 42, 0.1);
-  --font-body: 'Manrope Variable', 'Noto Sans Myanmar', 'Noto Sans SC Variable', Arial, sans-serif;
-}
-:root[data-theme='warm-dark'] {
-  --accent-ink: #ffb58c;
-  --ink: #fff5ec;
-  --muted: #dfc5b8;
-  --page: #40323a;
-  --card: #503e45;
-  --surface: #49373e;
-  --soft: #69483e;
-  --line: #70545b;
-  --halo: #74503f;
-  --shadow: 0 18px 50px rgba(126, 77, 59, 0.15);
-}
-html[lang='my'] {
-  --font-body: 'Noto Sans Myanmar', 'Manrope Variable', 'Myanmar Text', sans-serif;
-}
-html[lang='zh'] {
-  --font-body: 'Noto Sans SC Variable', 'Manrope Variable', 'PingFang SC', sans-serif;
-}
 body {
   font-family: var(--font-body);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+.form-feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.resource-table .MuiTableCell-root {
+  border-color: var(--line);
+  padding: 16px 20px;
+}
+.resource-table .MuiTableCell-head {
+  color: var(--muted);
+  background: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.resource-table-title {
+  min-width: 140px;
+}
+.resource-table-title > a {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.8;
+}
+.resource-table-title > a:hover {
+  color: var(--accent-ink);
+}
+.resource-table-title > small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.7;
+}
+.resource-table .MuiChip-root {
+  white-space: nowrap;
+}
+.dashboard-panel .MuiTableCell-root {
+  padding: 14px 10px;
 }
 h1,
 h2,
@@ -83,70 +90,6 @@ html[lang='zh'] h3 {
 }
 
 /* Three independent elements: original symbol, editable name, editable descriptor. */
-.brand {
-  max-width: none;
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
-  text-align: left;
-}
-.brand .brand-mark {
-  display: block;
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
-  object-fit: contain;
-  margin-right: 12px;
-}
-.brand-type {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.brand-name {
-  display: block;
-  color: var(--accent);
-  font-family: 'Manrope Variable', sans-serif;
-  font-size: 1.55rem;
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-}
-.brand-tagline {
-  display: block;
-  color: var(--muted);
-  font-family: 'Manrope Variable', sans-serif;
-  font-size: 0.65rem;
-  font-weight: 600;
-  line-height: 1.55;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
-  max-width: 205px;
-  margin-top: 4px;
-}
-.utility-bar {
-  background: var(--surface);
-  border-color: var(--line);
-}
-.site-header {
-  background: var(--card);
-}
-.header-inner {
-  height: 98px;
-}
-.desktop-nav a {
-  font-weight: 650;
-  padding-top: 37px;
-  padding-bottom: 34px;
-}
-.desktop-nav a.active {
-  color: var(--accent-ink);
-  border-bottom-color: var(--accent);
-}
-.preference-controls .MuiNativeSelect-select {
-  font-weight: 700;
-}
 
 /* An editorial hero with a warm canvas and the original training photography. */
 .hero {
@@ -360,11 +303,6 @@ html[lang='zh'] h3 {
   background: #ffebe5;
   color: #b96347;
 }
-:root[data-theme='warm-dark'] .service-icon-1,
-:root[data-theme='warm-dark'] .service-icon-2 {
-  background: var(--soft);
-  color: #ffb58c;
-}
 .dream-photo img {
   border-radius: 22px;
   height: 390px;
@@ -412,7 +350,7 @@ html[lang='zh'] h3 {
   font-size: 0.875rem;
 }
 .cta-section {
-  background: #f27534;
+  background: var(--accent);
   color: #493024;
   position: relative;
 }
@@ -432,21 +370,6 @@ html[lang='zh'] h3 {
 }
 .site-footer {
   background: var(--card);
-}
-.footer-brand .brand {
-  max-width: 285px;
-  margin-bottom: 22px;
-}
-.footer-brand .brand .brand-mark {
-  width: 50px;
-  height: 50px;
-  flex-basis: 50px;
-}
-.footer-brand .brand-name {
-  font-size: 1.45rem;
-}
-.footer-brand .brand-tagline {
-  font-size: 0.625rem;
 }
 .footer-grid h3 {
   font-weight: 750;
@@ -515,24 +438,6 @@ html[lang='zh'] h3 {
 .admin-sidebar-brand {
   padding: 0 4px;
   margin-bottom: 35px;
-}
-.admin-sidebar-brand .brand {
-  max-width: 207px;
-}
-.admin-sidebar-brand .brand .brand-mark {
-  width: 42px;
-  height: 42px;
-  flex-basis: 42px;
-  margin-right: 9px;
-}
-.admin-sidebar-brand .brand-name {
-  font-size: 1.2rem;
-  letter-spacing: -0.06em;
-}
-.admin-sidebar-brand .brand-tagline {
-  font-size: 0.5625rem;
-  max-width: 152px;
-  letter-spacing: 0.025em;
 }
 .admin-sidebar nav > a,
 .admin-mobile-sidebar nav > a {
@@ -605,13 +510,8 @@ html[lang='zh'] h3 {
   background: #ffebe5;
   color: #b96347;
 }
-:root[data-theme='warm-dark'] .metric-icon.orange,
-:root[data-theme='warm-dark'] .metric-icon.teal {
-  background: var(--soft);
-  color: #ffb58c;
-}
 .admin-welcome {
-  background: #f27534;
+  background: var(--accent);
   color: #493024;
   border-radius: 21px;
   padding: 34px 37px;
@@ -800,26 +700,6 @@ html[lang='zh'] h3 {
   }
 }
 @media (max-width: 1199px) {
-  .header-inner .brand {
-    max-width: 240px;
-  }
-  .header-inner .brand .brand-mark {
-    width: 49px;
-    height: 49px;
-    flex-basis: 49px;
-    margin-right: 9px;
-  }
-  .header-inner .brand-name {
-    font-size: 1.35rem;
-  }
-  .header-inner .brand-tagline {
-    font-size: 0.6rem;
-    max-width: 185px;
-  }
-  .desktop-nav a {
-    margin-left: 10px;
-    margin-right: 10px;
-  }
   .hero-grid {
     gap: 40px;
   }
@@ -832,38 +712,8 @@ html[lang='zh'] h3 {
   .hero-photo {
     height: 410px;
   }
-  .admin-sidebar-brand .brand .brand-mark {
-    width: 36px;
-    height: 36px;
-    flex-basis: 36px;
-    margin-right: 7px;
-  }
-  .admin-sidebar-brand .brand-name {
-    font-size: 1.08rem;
-  }
-  .admin-sidebar-brand .brand-tagline {
-    max-width: 137px;
-    font-size: 0.5625rem;
-  }
 }
 @media (max-width: 959px) {
-  .header-inner {
-    height: 86px;
-  }
-  .header-inner .brand {
-    max-width: 265px;
-  }
-  .header-inner .brand .brand-mark {
-    width: 51px;
-    height: 51px;
-    flex-basis: 51px;
-  }
-  .header-inner .brand-name {
-    font-size: 1.5rem;
-  }
-  .header-inner .brand-tagline {
-    font-size: 0.625rem;
-  }
   .hero-grid {
     gap: 30px;
     min-height: 570px;
@@ -902,45 +752,11 @@ html[lang='zh'] h3 {
   .dream-photo img {
     height: 350px;
   }
-  .admin-mobile-sidebar .brand .brand-mark {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px;
-  }
-  .admin-mobile-sidebar .brand-name {
-    font-size: 1.1rem;
-  }
   .contact-form {
     padding: 30px;
   }
 }
 @media (max-width: 699px) {
-  .header-inner {
-    height: 80px;
-  }
-  .header-inner .brand {
-    max-width: 188px;
-  }
-  .header-inner .brand .brand-mark {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-    margin-right: 7px;
-  }
-  .header-inner .brand-name {
-    font-size: 1.12rem;
-  }
-  .header-inner .brand-tagline {
-    font-size: 0.5625rem;
-    max-width: 136px;
-    margin-top: 3px;
-    letter-spacing: 0.015em;
-    line-height: 1.45;
-  }
-  .header-inner .preference-controls .MuiNativeSelect-select {
-    padding-left: 1px;
-    font-size: 0.6875rem;
-  }
   .hero:before {
     width: 380px;
     height: 380px;
@@ -1030,50 +846,10 @@ html[lang='zh'] h3 {
   .dream-photo img {
     height: 300px;
   }
-  .footer-brand .brand .brand-mark {
-    width: 48px;
-    height: 48px;
-    flex-basis: 48px;
-  }
-  .footer-brand .brand-name {
-    font-size: 1.4rem;
-  }
-  .drawer-heading .brand {
-    max-width: 222px;
-  }
-  .drawer-heading .brand .brand-mark {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
-    margin-right: 9px;
-  }
-  .drawer-heading .brand-name {
-    font-size: 1.2rem;
-  }
-  .drawer-heading .brand-tagline {
-    font-size: 0.5625rem;
-    max-width: 150px;
-  }
   .contact-form,
   .login-form {
     padding: 29px 23px;
     border-radius: 21px;
-  }
-  .login-page > header .brand {
-    max-width: 205px;
-  }
-  .login-page > header .brand .brand-mark {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-    margin-right: 7px;
-  }
-  .login-page > header .brand-name {
-    font-size: 1.17rem;
-  }
-  .login-page > header .brand-tagline {
-    font-size: 0.5625rem;
-    max-width: 143px;
   }
   .admin-content {
     padding-top: 30px;
@@ -1103,22 +879,6 @@ html[lang='zh'] h3 {
   }
 }
 @media (max-width: 374px) {
-  .header-inner .brand {
-    max-width: 142px;
-  }
-  .header-inner .brand .brand-mark {
-    width: 33px;
-    height: 33px;
-    flex-basis: 33px;
-    margin-right: 5px;
-  }
-  .header-inner .brand-name {
-    font-size: 1rem;
-  }
-  .header-inner .brand-tagline {
-    max-width: 104px;
-    font-size: 0.5rem;
-  }
   .hero h1 {
     font-size: 2.4rem;
   }

@@ -18,11 +18,11 @@ flowchart LR
 - The article editor supports Markdown, preserved WordPress HTML, cover selection from the original media library, tags, categories, original language and optional complete translations.
 - HTML rendering passes through DOMPurify. Markdown does not execute raw HTML. The source archive is data, never application instructions or executable plugin code.
 - Admin code is loaded separately. Admin routes require an authenticated API session even if someone loads the client-side route directly.
-- Language and theme preferences use localStorage with a safe fallback when storage is unavailable.
+- Language preferences use localStorage with a safe fallback when storage is unavailable. There is one fixed brand theme; obsolete theme preferences are removed for returning visitors.
 
 ## API and data
 
-- Feature modules contain routes and validation. The SMTP service is isolated for workflow testing.
+- Feature modules contain route orchestration. Shared request validation and inferred types live in `shared/contracts/content.ts`; API paths live in `shared/contracts/routes.ts`. The SMTP service is isolated for workflow testing.
 - Prisma uses the PostgreSQL adapter and a small connection pool. Application queries use Neon's pooled URL; migrations use the direct URL from `prisma.config.ts`.
 - Passwords use bcrypt. Sessions use random opaque cookies, with only token hashes stored in PostgreSQL. Cookies are HttpOnly, SameSite=Lax and Secure in production; lifetime is eight hours.
 - Mutating requests require a permitted Origin and the custom `X-Requested-With` header. The Vercel proxy forwards these headers and session cookies without exposing credentials to browser JavaScript.
@@ -41,8 +41,12 @@ flowchart LR
 
 ## Current identity and motion
 
-The shared design system uses a `#F27534` gradient canvas with the logo's blue/cyan accents and blue dark surfaces. MUI tokens live in `frontend/src/theme/theme.ts`; base branding lives in `styles/brand.css` and the current single-page layout/colours live in `styles/single-page.css`. The brand component renders the original symbol and two editable text elements. Fonts are served locally from Fontsource packages. Scroll reveals are progressive enhancement with IntersectionObserver and respect reduced-motion preferences. Development API traffic binds to loopback, and the default frontend port is 5188.
+The single design system uses a `#F27534` gradient canvas, ivory surfaces and the logo's blue/cyan accents. Product identity and palette live in `shared/config/product.json`; `frontend/src/theme/theme.ts` supplies both MUI tokens and CSS variables from it. `styles/navigation.css` owns header, menu and brand sizing; `styles/brand.css` owns component refinements; `styles/single-page.css` owns section layouts. The shared brand renders the original symbol and two editable text elements. Fonts are served locally from Fontsource packages. Motion is progressive enhancement with reduced-motion support. Development API traffic binds to loopback, and the frontend port is 5188.
 
 ## Single-page public navigation
 
-The five primary sections live on the root page and are addressed by hash. SectionLink handles repeated selection of the current anchor; useSectionNavigation handles offsets, active sections and legacy route changes. Service details use a dialog. Resources and Contact expose embedded variants. About extracts the original three biographies from the preserved WordPress snapshot. Articles retain their own routes and metadata; original informational pages remain accessible through `/pages/:slug`. Current gradient and layout refinements are in `styles/single-page.css`.
+The five primary sections live on the root page and are addressed by hash. SectionLink handles repeated selection of the current anchor; useSectionNavigation handles offsets, active sections and legacy route changes. The shared navigation tree contains the original Home/Activity/Services/Resources submenu hierarchy. Parent section links scroll; their chevrons open accessible MUI menus. Mobile uses the same tree in collapsible groups inside the left drawer. Service details use a dialog. Resources and Contact expose embedded variants. About extracts all three biographies from the preserved snapshot and uses versioned edited portraits with original path fallbacks. Articles keep their routes and metadata; original informational pages remain accessible through `/pages/:slug`.
+
+## Maintenance ownership
+
+Read `ENGINEERING_GUIDELINES.md` and update `DUPLICATE_CODE_AUDIT.md` for each implementation batch. `components/ui` holds shared page headers, tables, loading and form feedback. Admin uses the same brand and palette. Authorization remains centralized in the backend guard; shared browser contracts contain no server secrets or database imports.

@@ -2,7 +2,7 @@
 
 နောက် Codex session မှာ ဤ repository ကိုဖွင့်ပြီး အောက်ပါစာသားကို အသုံးပြုနိုင်ပါသည်။
 
-> Read document/PROJECT_HISTORY.md, document/ARCHITECTURE.md, document/WORKFLOW.md and document/DEPLOYMENT.md. Inspect git status and the current implementation before editing. Continue the existing React/TypeScript + MUI frontend and Express/Prisma backend. Preserve the original WordPress content and the supplied logo. Use Vercel for frontend, Render for backend and Neon PostgreSQL. Do not introduce black backgrounds, borders, overlays or shadows. Keep the #F27534 gradient canvas with logo blue/cyan accents, single-page section navigation, three interface languages, left mobile hamburger and iPhone 7/iOS 12.5+ fallbacks. Run appropriate checks and update project history with the result. Do not create a file named AGENTS.md.
+> Read document/PROJECT_HISTORY.md, document/ARCHITECTURE.md, document/ENGINEERING_GUIDELINES.md, document/DUPLICATE_CODE_AUDIT.md, document/WORKFLOW.md and document/DEPLOYMENT.md. Audit existing code for reuse before every batch; follow DRY, single sources of truth, reusable UI and separation of concerns. Inspect git status and the current implementation before editing. Continue the existing React/TypeScript + MUI frontend and Express/Prisma backend. Preserve the original WordPress content and the supplied logo. Use Vercel for frontend, Render for backend and Neon PostgreSQL. Do not introduce black backgrounds, borders, overlays or shadows. Keep the single #F27534 gradient theme with ivory surfaces and logo blue/cyan accents; do not restore theme switching. Preserve the shared original submenu hierarchy, single-page section navigation, three languages, left hamburger and iPhone 7/iOS 12.5+ fallbacks. Keep originals when editing portraits; use document/IMAGE_EDITS.md for provenance. Run appropriate checks and update project history with the result. Do not create a file named AGENTS.md.
 
 ## ပထမဦးဆုံးစစ်ရန်
 
@@ -22,7 +22,7 @@
 
 ## ပြောင်းလဲရာတွင်ထိန်းသိမ်းရန်
 
-- Theme colours: orange `#F27534` gradient with logo blue `#087fae` and cyan `#00bfd6`; dark card `#25566e`. Current tokens and section layouts are in styles/single-page.css and theme/theme.ts. Keep five root section IDs and the separate symbol, name and tagline.
+- One fixed brand theme: orange `#F27534` gradient with ivory cards, logo blue `#087fae` and cyan `#00bfd6`. Product identity/palette: shared/config/product.json. API paths/validation/types: shared/contracts. Navigation tree: frontend/src/config/navigation.ts. Header/logo/menu styles: styles/navigation.css. Keep five root section IDs and the separate symbol, name and tagline. No light/dark toggle.
 - Avoid flex gap, aspect-ratio, dynamic viewport units, CSS colour mixing and required backdrop-filter. Use existing grid/flex fallbacks and 16px form text.
 - Do not add a production auth bypass or default password. Admin writes must stay authenticated.
 - New posts should use Markdown; WordPress HTML must continue to pass through DOMPurify.
