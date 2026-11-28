@@ -12,6 +12,7 @@ export function typographyMetrics(locale: Locale) {
   const myanmar = locale === 'my';
   return {
     headingWeight: myanmar ? 600 : 700,
+    bodyWeight: myanmar ? 500 : 450,
     h1Leading: myanmar ? 1.65 : locale === 'zh' ? 1.5 : 1.16,
     h2Leading: myanmar ? 1.7 : locale === 'zh' ? 1.5 : 1.25,
     h3Leading: myanmar ? 1.75 : 1.5,
@@ -26,6 +27,7 @@ const myanmarMetrics = typographyMetrics('my');
 export const myanmarTypeVariables = {
   '--my-font': fontFamilies.my,
   '--my-heading-weight': String(myanmarMetrics.headingWeight),
+  '--my-body-weight': String(myanmarMetrics.bodyWeight),
   '--my-h1-leading': String(myanmarMetrics.h1Leading),
   '--my-h2-leading': String(myanmarMetrics.h2Leading),
   '--my-h3-leading': String(myanmarMetrics.h3Leading),

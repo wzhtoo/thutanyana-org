@@ -38,6 +38,7 @@ h3:lang(my) {
 }
 p:lang(my),
 .prose:lang(my) {
+  font-weight: var(--my-body-weight);
   line-height: var(--my-body-leading);
 }
 .hero h1:lang(my) {

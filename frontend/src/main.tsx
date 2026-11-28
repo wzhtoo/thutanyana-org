@@ -6,6 +6,7 @@ import App from './App';
 import { MotionEffects } from './components/MotionEffects';
 import '@fontsource-variable/manrope';
 import '@fontsource/noto-sans-myanmar/myanmar-400.css';
+import '@fontsource/noto-sans-myanmar/myanmar-500.css';
 import '@fontsource/noto-sans-myanmar/myanmar-600.css';
 import '@fontsource/noto-sans-myanmar/myanmar-700.css';
 import '@fontsource-variable/noto-sans-sc';

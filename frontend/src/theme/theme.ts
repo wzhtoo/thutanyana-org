@@ -11,7 +11,12 @@ export function createSiteTheme(locale: Locale) {
     shadows: ['none', ...Array(24).fill('0 12px 40px rgba(25,114,153,.12)')] as Shadows,
     palette: {
       mode: 'light',
-      primary: { main: brandOrange, light: '#ffb58c', dark: '#b54413', contrastText: '#153347' },
+      primary: {
+        main: brandOrange,
+        light: '#ffb58c',
+        dark: '#b54413',
+        contrastText: product.colors.ink,
+      },
       secondary: { main: product.colors['blue'], contrastText: '#ffffff' },
       background: { default: product.colors['page'], paper: product.colors['card'] },
       text: { primary: product.colors['ink'], secondary: product.colors['muted'] },
@@ -44,8 +49,11 @@ export function createSiteTheme(locale: Locale) {
         lineHeight: metrics.h3Leading,
       },
       button: { fontWeight: metrics.buttonWeight, textTransform: 'none', letterSpacing: 0 },
-      body1: { fontWeight: 400, lineHeight: metrics.bodyLeading },
-      body2: { lineHeight: locale === 'my' ? metrics.bodyLeading : 1.75 },
+      body1: { fontWeight: metrics.bodyWeight, lineHeight: metrics.bodyLeading },
+      body2: {
+        fontWeight: metrics.bodyWeight,
+        lineHeight: locale === 'my' ? metrics.bodyLeading : 1.75,
+      },
     },
     shape: { borderRadius: 16 },
     components: {
@@ -61,6 +69,7 @@ export function createSiteTheme(locale: Locale) {
             ),
             '--shadow': '0 18px 50px rgba(25,114,153,.1)',
             '--font-body': fontFamilies[locale],
+            '--body-weight': metrics.bodyWeight,
           },
           body: { overflowX: 'hidden' },
           '*': { boxSizing: 'border-box' },

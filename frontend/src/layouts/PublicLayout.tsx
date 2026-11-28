@@ -41,7 +41,7 @@ export function PublicLayout() {
         </Container>
       </div>
       <header className="site-header">
-        <Container maxWidth="lg" className="header-inner">
+        <Container maxWidth="xl" className="header-inner">
           <IconButton className="mobile-menu" aria-label={t('menu')} onClick={() => setOpen(true)}>
             <MenuIcon />
           </IconButton>

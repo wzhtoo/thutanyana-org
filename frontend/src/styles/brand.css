@@ -1,7 +1,7 @@
 /* Shared public/admin identity. The accent is sampled from the requested orange button. */
 body {
   font-family: var(--font-body);
-  font-weight: 400;
+  font-weight: var(--body-weight);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -121,7 +121,7 @@ h3 {
 .hero-copy > p {
   color: var(--muted);
   font-size: 1rem;
-  font-weight: 450;
+  font-weight: var(--body-weight);
   line-height: 1.95;
   max-width: 440px;
 }

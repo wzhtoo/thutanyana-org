@@ -7,8 +7,10 @@
   "colors": {
     "accent": "#F27534",
     "accent-ink": "#08779f",
-    "ink": "#1d4358",
-    "muted": "#466576",
+    "ink": "#102f42",
+    "muted": "#173447",
+    "wordmark": "#c84811",
+    "brand-tagline": "#a53c13",
     "page": "#fff7ef",
     "card": "#fffdf9",
     "surface": "#fff0e0",
@@ -20,9 +22,9 @@
     "cyan": "#00bfd6"
   },
   "gradients": {
-    "brand-gradient": "linear-gradient(152deg, #F27534 0%, #ff9c5f 30%, #ffd0a3 72%, #ffe9d1 100%)",
-    "hero-gradient": "linear-gradient(116deg, #F27534 0%, #ff9859 58%, #ffbd83 100%)",
-    "header-gradient": "linear-gradient(110deg, #fff4e7 0%, #ffdfc3 64%, #ffc28e 100%)",
+    "brand-gradient": "linear-gradient(152deg, #F27534 0%, #ff9145 30%, #ffb879 72%, #ffd8b4 100%)",
+    "hero-gradient": "linear-gradient(116deg, #F27534 0%, #ff8f46 58%, #ffb171 100%)",
+    "header-gradient": "linear-gradient(110deg, #fff6eb 0%, #ffd4b0 64%, #ffb47b 100%)",
     "dropdown-gradient": "linear-gradient(150deg, #fffdf9 0%, #fff4e8 100%)"
   }
 }

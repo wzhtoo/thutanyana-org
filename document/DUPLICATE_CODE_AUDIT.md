@@ -1,5 +1,15 @@
 # Duplicate code audit
 
+## 28 November 2026 — Original-style brand proportions and production walkthrough
+
+Inspected the shared Brand, all header/sidebar/footer/drawer profiles, product palette, script typography, deployment configuration, API proxy and current deployment instructions. The mark has transparent padding, and the small tagline plus many independent size overrides make the complete brand look much smaller than the original reference. Deployment instructions also retained an old fixed Node patch and a superseded two-theme check.
+
+Reuse plan: keep the existing high-resolution mark and independent editable company/descriptor elements. Consolidate brand dimensions into CSS variable profiles with one mark/name/tagline rule set; enlarge the original-style horizontal brand while fitting each narrow context. Change the palette and font metrics at their existing owners. Verify current Vercel/Render/Neon documentation, prepare an ordered production guide for this repository, and preserve local data, runtime secrets and the user's unrelated `.env.example` edits.
+
+Result: Brand remains one component. Replaced competing element-size overrides with context variables: desktop public mark 104px (previously 76px), 32px name and 15.2px one-line orange descriptor; mobile public mark 70px (previously 56px), desktop admin mark 76px (previously 57px) and mobile admin mark 60px (previously 42px). Narrow profiles fit 320px screens. The public header uses the wider existing MUI container, and longer Myanmar navigation moves to the existing left drawer earlier. Admin sidebar width/main offset share one variable. Palette saturation and darker ink/muted/wordmark colours remain in product.json; body weights remain in the locale metrics with locally served Myanmar 500. No raster originals, post data, credentials or authentication logic were changed.
+
+Added a repository-specific Myanmar production walkthrough and updated existing deployment/continuation documentation rather than creating another hosting workflow. Official provider documentation was reviewed; Render now explicitly selects supported Node 24.x instead of an old fixed patch. The guide covers root-directory builds, server-only secret parity, pooled/direct URLs, seed/admin setup, local-data boundaries, redeployment, canonical origins and domain cutover. Validation and browser limitations are recorded in PROJECT_HISTORY.md.
+
 ## 28 November 2026 — Sample editorial post and cover
 
 Inspected the existing editor fields, Markdown renderer, media selection and shared post schema before preparing sample data. Reused the current title/slug/excerpt/locale/category/tags/cover/format/status fields without introducing a new UI or import flow. The generated cover lives under the already-supported `/media/` path; it can be pasted into the existing Cover image field. Sample Markdown and JSON use the same content, keep translations optional and default to DRAFT. No database post was created or published, and original WordPress content/media remain unchanged. The cover's built-in ImageGen prompt and path are recorded beside the sample.

@@ -14,7 +14,7 @@
 
 ## နောက်ဆက်လုပ်ရန်
 
-- Cloud deployment အတွက် Vercel/Render/Neon ဆက်သွယ်မှုများ အတည်ပြုပြီး `DEPLOYMENT.md` အတိုင်း deploy လုပ်ပါ။ Domain မပြောင်းမီ preview ကို စစ်ပါ။
+- Cloud deployment အတွက် `VERCEL_PRODUCTION_MY.md` နှင့် `DEPLOYMENT.md` အတိုင်း Vercel/Render/Neon ကို ချိတ်ပါ။ Repository root မှ deploy လုပ်ပြီး Node 24.x ကို ရွေးပါ။ Local account/posts များသည် Neon သို့ seed ဖြင့် မပြောင်းကြောင်း သတိပြုပါ။ Domain မပြောင်းမီ preview ကို စစ်ပါ။
 - SMTP settings ဖြည့်ပြီး မိမိပိုင် test email သို့ အမှန်တကယ်ပို့စမ်းပါ။
 - Browser service ပြန်ရလျှင် desktop/mobile screenshots စစ်ပါ။ Physical iPhone 7 နှင့် Safari စစ်ဆေးမှုကို သီးခြားမှတ်တမ်းတင်ပါ။
 - မူရင်းစာသားကိုမပျောက်စေဘဲ လူဖြင့်စစ်ဆေးပြီးသော မြန်မာ/တရုတ် article translations ထည့်ပါ။
@@ -23,7 +23,7 @@
 ## ပြောင်းလဲရာတွင်ထိန်းသိမ်းရန်
 
 - One fixed brand theme: orange `#F27534` gradient with ivory cards, logo blue `#087fae` and cyan `#00bfd6`. Product identity/palette: shared/config/product.json. API paths/validation/types: shared/contracts. Navigation tree: frontend/src/config/navigation.ts. Header/logo/menu styles: styles/navigation.css. Keep five root section IDs and the separate symbol, name and tagline. No light/dark toggle.
-- Typography metrics/fonts: frontend/src/theme/typography.ts; script-aware sizing/spacing: styles/typography.css. Keep Myanmar's smaller heading scale and zero Latin tracking; retain at least 16px form text. Read IMAGE_EDITS.md before changing the original-logo cutout or portraits. The owner's supplied JPEG and earlier assets must remain unchanged.
+- Typography metrics/fonts: frontend/src/theme/typography.ts; script-aware sizing/spacing: styles/typography.css. Body weights are 450 for Latin/Chinese and 500 for Myanmar, with darker shared ink/muted tokens. Keep Myanmar's smaller heading scale and zero Latin tracking; retain at least 16px form text. Header/sidebar/footer/drawer brand dimensions use CSS variable profiles in navigation.css with one mark/name/tagline implementation. Keep the larger original-style desktop emblem and one-line orange descriptor; adjust narrow profiles instead of adding competing logo selectors. Read IMAGE_EDITS.md before changing the original-logo cutout or portraits. The owner's supplied JPEG and earlier assets must remain unchanged.
 - Clean section URLs and legacy aliases: shared/config/sections.json. Keep the complete single-page layout while navigating to `/`, `/about-us`, `/services`, `/resources` and `/contact-us`. Old hash links must migrate without leaving a fragment in the address bar. Do not reintroduce hash redirects in the Vercel generator or hardcode separate section paths in UI components.
 - Avoid flex gap, aspect-ratio, dynamic viewport units, CSS colour mixing and required backdrop-filter. Use existing grid/flex fallbacks and 16px form text.
 - Do not add a production auth bypass or default password. Admin writes must stay authenticated.

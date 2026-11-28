@@ -118,8 +118,8 @@ svg {
   margin-left: 5px !important;
 }
 .mobile-drawer {
-  width: 310px;
-  max-width: 90vw;
+  width: 320px;
+  max-width: 92vw;
   padding: 20px 16px;
 }
 .drawer-heading {
@@ -1004,6 +1004,7 @@ svg {
   font-size: 0.75rem;
 }
 .admin-shell {
+  --admin-sidebar-width: 280px;
   display: flex;
   min-height: 100vh;
   background: var(--surface);
@@ -1012,7 +1013,7 @@ svg {
   position: fixed;
   left: 0;
   top: 0;
-  width: 250px;
+  width: var(--admin-sidebar-width);
   height: 100vh;
   z-index: 10;
   background: var(--page);
@@ -1119,8 +1120,8 @@ svg {
   white-space: nowrap;
 }
 .admin-main {
-  margin-left: 250px;
-  width: calc(100% - 250px);
+  margin-left: var(--admin-sidebar-width);
+  width: calc(100% - var(--admin-sidebar-width));
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -1366,8 +1367,8 @@ svg {
   color: var(--accent-ink);
 }
 .admin-mobile-sidebar {
-  width: 280px;
-  max-width: 90vw;
+  width: 320px;
+  max-width: 92vw;
   padding: 24px 17px;
   height: 100vh;
   display: flex;
@@ -1769,14 +1770,12 @@ svg {
   .admin-header {
     padding: 0 30px;
   }
+  .admin-shell {
+    --admin-sidebar-width: 250px;
+  }
   .admin-sidebar {
-    width: 225px;
     padding-left: 12px;
     padding-right: 12px;
-  }
-  .admin-main {
-    margin-left: 225px;
-    width: calc(100% - 225px);
   }
   .admin-page-heading h1 {
     font-size: 1.6rem;

@@ -1,5 +1,7 @@
 # Deployment: Neon → Render → Vercel
 
+For an ordered dashboard walkthrough in Myanmar, use [VERCEL_PRODUCTION_MY.md](VERCEL_PRODUCTION_MY.md). It includes the initial Vercel domain, Render setup, production administrator, local-content boundary, verification and custom-domain cutover. No cloud deployment or DNS change has been performed for this revision.
+
 ## 1. Neon PostgreSQL
 
 1. Create a project and a separate development branch for testing.
@@ -16,7 +18,7 @@ Connect this repository to a Render Web Service or use `render.yaml`. Root direc
 
 | Setting        | Value                                                                                 |
 | -------------- | ------------------------------------------------------------------------------------- |
-| Runtime        | Node 22.16+                                                                           |
+| Runtime        | Node `24.x` (`NODE_VERSION`), within the repository's supported Node range            |
 | Build          | `npm ci --include=dev && npm run build -w backend`                                    |
 | Start          | `npm run db:migrate -w backend && npm run start -w backend`                           |
 | Health check   | `/api/ready`                                                                          |
@@ -28,7 +30,9 @@ Connect this repository to a Render Web Service or use `render.yaml`. Root direc
 
 Run the seed once from a secure local shell or Render shell with the deployment environment. Create an administrator with `npm run admin:create -w backend` after setting the three `ADMIN_*` variables. Remove `ADMIN_PASSWORD` afterward. No environment values should be printed or pasted into chat.
 
-The start command applies checked-in migrations before starting the service; new migrations should remain backward compatible when old and new instances overlap. Render's free service may sleep when idle. Configure SMTP with your provider's supported port; providers and hosting plans can restrict outbound SMTP. Prefer a supported authenticated TLS endpoint such as port 465 when the selected plan restricts port 587.
+The start command applies checked-in migrations before starting the service; new migrations should remain backward compatible when old and new instances overlap. The blueprint retains `plan: free` for previews. Select a paid, always-on instance for production and the dashboard Shell used for seed/admin setup; free services can sleep and do not offer Shell access. Configure SMTP with your provider's supported TLS port; providers and hosting plans can restrict outbound SMTP. [Render free limits](https://render.com/docs/free), [Shell access](https://render.com/docs/ssh).
+
+The local database is independent of Neon. Local accounts, newly authored posts, drafts and messages are not migrated by the WordPress seed. Create a separate production administrator. The sample article can be recreated from `document/examples/SAMPLE_POST.md`; its checked-in cover is deployed with the frontend.
 
 ## 3. Vercel frontend
 
@@ -42,7 +46,7 @@ Import the repository. Keep the Vercel project root at the repository root so `/
 | Install        | `npm ci`                                                                       |
 | Build          | `npm run build -w frontend`                                                    |
 | Output         | `frontend/dist`                                                                |
-| Node           | 22.x                                                                           |
+| Node           | `24.x`                                                                         |
 | `BACKEND_URL`  | Render origin, e.g. `https://thutanyana-api.onrender.com` (no trailing `/api`) |
 | `SITE_URL`     | Canonical frontend origin, e.g. `https://thutanyana.org`                       |
 | `VITE_API_URL` | Leave unset                                                                    |
@@ -50,6 +54,8 @@ Import the repository. Keep the Vercel project root at the repository root so `/
 `vercel.json` preserves React routes, redirects old WordPress article URLs, sends `/api/*` through a same-origin server function and renders article-specific Open Graph/Twitter metadata. The proxy preserves secure cookies so older Safari does not need third-party cookies.
 
 For a preview deployment, use a separate backend whose `FRONTEND_URL` matches that preview's exact origin. Production intentionally does not allow every Vercel preview origin.
+
+Redeploy after changing environment variables. When moving from the assigned `.vercel.app` production origin to `https://thutanyana.org`, update Render's `FRONTEND_URL` and Vercel's `SITE_URL`, then deploy both. Use the canonical domain for subsequent admin writes. Add both apex and www in Vercel Domains, redirect www to apex, and use the exact DNS records shown in that project's dashboard while preserving mail records. [Vercel environment changes](https://vercel.com/docs/environment-variables/managing-environment-variables), [Domain setup](https://vercel.com/docs/domains/working-with-domains/add-a-domain).
 
 ## 4. Email replies
 
@@ -65,11 +71,11 @@ Until those settings are present, the admin inbox shows a configuration notice a
 4. A test contact submission appears in Inbox and Notifications.
 5. Send a reply to your own test address and verify receipt and sender authentication.
 6. Check Facebook/LinkedIn/X previews on a deployed article URL.
-7. Check a physical iPhone 7 (iOS 12.5+), 375 × 667 layout, keyboard interaction, language selection, left hamburger and both warm themes.
+7. Check a physical iPhone 7 (iOS 12.5+), 375 × 667 layout, keyboard interaction, language selection, left hamburger and the single orange-gradient theme.
 8. Update DNS only after the preview is accepted. Keep a backup of the WordPress site and database.
 
 ## Current deployment state
 
-Cloud deployment is prepared but has not been performed. Vercel, Render and Neon integrations were found but were not connected during implementation. No production credentials or SMTP settings were supplied, and no DNS records were changed.
+Cloud deployment is prepared but has not been performed. No Vercel, Render or Neon account was configured through connected tools during this revision. No production credentials or SMTP settings were supplied, and no DNS records were changed. Official service documentation was reviewed on 28 November 2026; Node 24.x is explicitly selected instead of relying on provider defaults.
 
 References: [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite), [Express on Render](https://render.com/docs/deploy-node-express-app), [Prisma with Neon](https://neon.com/docs/guides/prisma), [Prisma 7 configuration](https://www.prisma.io/docs/orm/v7/reference/prisma-config-reference).

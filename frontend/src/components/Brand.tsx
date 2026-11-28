@@ -8,7 +8,7 @@ export function Brand() {
       lang="en"
       aria-label={`${product.name} — ${product.tagline}`}
     >
-      <img className="brand-mark" src={product.logo} alt="" width="76" height="76" />
+      <img className="brand-mark" src={product.logo} alt="" width="104" height="104" />
       <span className="brand-type">
         <span className="brand-name">{product.name}</span>
         <span className="brand-tagline">{product.tagline}</span>

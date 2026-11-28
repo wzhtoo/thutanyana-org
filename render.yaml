@@ -8,11 +8,11 @@ services:
     healthCheckPath: /api/ready
     envVars:
       - key: NODE_VERSION
-        value: 22.16.0
+        value: '24.x'
       - key: NODE_ENV
         value: production
       - key: TRUST_PROXY
-        value: "2"
+        value: '2'
       - key: FRONTEND_URL
         sync: false
       - key: API_PROXY_SECRET
@@ -24,9 +24,9 @@ services:
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT
-        value: "587"
+        value: '587'
       - key: SMTP_SECURE
-        value: "false"
+        value: 'false'
       - key: SMTP_USER
         sync: false
       - key: SMTP_PASSWORD
