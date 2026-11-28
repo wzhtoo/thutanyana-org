@@ -1,5 +1,11 @@
 # Duplicate code audit
 
+## 28 November 2026 — Separate transparent brand parts; remove combined backing
+
+The owner rejected the large ivory rectangle around the public/admin logo lockup, especially on mobile. Inspected Brand and its responsive profiles: the image, company name and descriptor are already independent elements; the shared .brand::before backing visually joined them and extended outside the layout box. Remove that pseudo-element at its owner rather than replacing the assets, recolouring by theme or adding per-page overrides. Keep the original transparent symbol, separate editable words, fixed identity colours and existing narrow-header size profiles. All Brand consumers inherit the same correction. The article byline's image-only circle is separate from the header lockup.
+
+Result: removed the shared backing pseudo-element and its unused positioning/isolation. Brand is transparent again; the symbol and two editable text elements keep their own responsive dimensions without the extra visual bleed into nearby mobile controls. Fixed identity colours and Light/Warm/Dark selection remain. Updated current guidance to prohibit a combined backing and removed the obsolete test assumption that logo text sits on the article image-circle surface. Existing identity-invariance checks remain. Frontend TypeScript/modern/legacy builds and root tests passed; browser inspection was attempted but the access host was unavailable.
+
 ## 28 November 2026 — Light/Warm/black Dark, stable logo identity and slimmer scrollbar
 
 The owner explicitly prefers a black/charcoal Dark mode now, adds Warm, and asks that logo colours remain constant. This supersedes the earlier non-black dark requirement. Audited the appearance resolver, palette overrides, brand variables, preference state, shared dropdown and scrollbar fallback. Extend the existing profile resolver and SiteControls instead of creating separate theme logic. Keep the approved menu/layout and reading sizes. Move logo colours to fixed identity tokens with one consistent ivory backing so they remain legible without recolouring on black. Offer all three named choices through the existing DropdownMenu, validate/persist one mode, and reduce the WebKit scrollbar to 6px while retaining native/forced-colour support. Existing auth/API/database ownership remains unchanged.

@@ -72,8 +72,6 @@ test('logo identity never changes with appearance and Warm is a distinct profile
   for (const mode of themeModes) {
     const profile = appearanceFor(mode);
     assert.deepEqual(profile.identity, identity);
-    assert(contrast(identity.wordmark, identity.surface) >= 4.5);
-    assert(contrast(identity.tagline, identity.surface) >= 4.5);
     assert(!('wordmark' in profile.colors), 'logo colours must be outside appearance colours');
   }
   assert.notDeepEqual(appearanceFor('warm').gradients, appearanceFor('light').gradients);
