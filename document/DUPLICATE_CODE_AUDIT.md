@@ -1,5 +1,13 @@
 # Duplicate code audit
 
+## 28 November 2026 — Local admin connection failure
+
+Before editing, inspected the login HTTP client, Vite proxy, API startup/env loading, origin guard and local launch instructions. The user's browser is on port 5189 while the configured origin/default examples refer to 5188. Neither API port 4000 nor the isolated database port 55432 was listening. The user also edited `.env.example`, which is a template rather than the runtime `.env`.
+
+Reuse plan: keep the existing account/session/authentication code and isolated database. Restore the actual local runtime configuration/services, match the browser origin, and verify login through the same frontend proxy rather than changing the password or weakening security. Preserve the user's `.env.example` edits and exclude that modified file from commits. Any machine-local configuration remains ignored; never copy credentials into documentation or tracked code.
+
+Result: created ignored `backend/.env` for the existing local cluster, moved its listening port from the newly Windows-reserved 55432 to free loopback port 15432, and restored the API plus the user's 5189 frontend. Added 5189 to the existing development-only exact origin list; foreign/lookalike/LAN origins remain rejected, and production configuration is unchanged. Added one `npm run local:start` Node launcher for database/API/frontend readiness and reuse of running services; the ignored legacy launcher delegates to it. Actual login/account/resources/logout succeeded through the frontend proxy using the existing credentials. No account reset, database migration/seed or security-policy change was made.
+
 ## 28 November 2026 — Clean section URLs
 
 Before editing, inspected SectionLink, the section navigation hook, App routes, article back links and Vercel redirect/sitemap generation. All five sections share one scroll helper, but hash destinations are repeated in the link component, route redirects, article links and build script. The old build script would recreate hash redirects even after a frontend-only change.

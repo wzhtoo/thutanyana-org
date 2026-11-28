@@ -110,6 +110,37 @@ async function login(app: ReturnType<typeof createApp>) {
   return agent;
 }
 
+test('local preview accepts both default and fallback ports without accepting foreign origins', async () => {
+  const app = createApp(fixture().db);
+  for (const previewOrigin of [
+    'http://127.0.0.1:5188',
+    'http://localhost:5188',
+    'http://127.0.0.1:5189',
+    'http://localhost:5189',
+  ]) {
+    await request(app)
+      .post('/api/auth/login')
+      .set('Origin', previewOrigin)
+      .set('X-Requested-With', 'ThutaNyana')
+      .send({ email: 'editor@example.test', password: 'correct-password-2026' })
+      .expect(200)
+      .expect('Access-Control-Allow-Origin', previewOrigin);
+  }
+  for (const blockedOrigin of [
+    'https://example.org',
+    'http://127.0.0.1.example.org:5189',
+    'http://192.168.1.20:5189',
+    'http://localhost:5190',
+  ]) {
+    await request(app)
+      .post('/api/auth/login')
+      .set('Origin', blockedOrigin)
+      .set('X-Requested-With', 'ThutaNyana')
+      .send({ email: 'editor@example.test', password: 'correct-password-2026' })
+      .expect(403);
+  }
+});
+
 test('session auth, cross-origin protection, draft/publish/archive lifecycle and logout', async () => {
   const f = fixture();
   const app = createApp(f.db);

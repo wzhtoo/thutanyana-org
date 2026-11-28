@@ -1,25 +1,27 @@
 # Current local preview
 
-- Website: `http://127.0.0.1:5188/`
-- Admin: `http://127.0.0.1:5188/admin`
+- Current website: `http://127.0.0.1:5189/`
+- Current admin: `http://127.0.0.1:5189/admin`
 - API: `http://127.0.0.1:4000`
-- Isolated local PostgreSQL cluster: `.local/postgres`, port 55432. This is separate from the existing system PostgreSQL service.
+- Isolated local PostgreSQL cluster: `.local/postgres`, port 15432. This is separate from the existing system PostgreSQL service on port 5432. The previous 55432 port is now inside a Windows reserved range; the same database files were restarted on 15432 without resetting data.
 
 A local administrator was created on the user's request. Its password is stored as a bcrypt hash in the local database; login credentials are delivered privately in the task reply and are never committed. No production administrator was created.
 
-The frontend preview is running. The execution approval review rejected automatic backend startup with the generic reason `blocked by policy`, including after restricting development API binding to `127.0.0.1`. No authentication bypass was added.
+The database, API and frontend are running on loopback. Actual login, authenticated account lookup, admin resource retrieval and logout were verified through the frontend proxy on port 5189 using the existing local account. The password was not changed.
 
-The latest public preview is a single continuous page with clean section URLs: `/`, `/about-us`, `/services`, `/resources` and `/contact-us`. Old hash URLs automatically change to their matching clean path. Direct loads and browser history keep section scrolling. The frontend was restarted as a hidden background process on port 5188, with its process ID and logs under ignored `.local` files.
+The latest public preview is a single continuous page with clean section URLs: `/`, `/about-us`, `/services`, `/resources` and `/contact-us`. Old hash URLs automatically change to their matching clean path. Direct loads and browser history keep section scrolling. Services run as hidden background processes, with process IDs and logs under ignored `.local` files.
 
 The current revision uses one orange-gradient brand theme, an enlarged separate logo/wordmark/tagline and restored original submenu groups. Light/dark switching has been removed, including old saved theme preferences. About uses versioned edited portraits; originals and edit prompts are documented in `IMAGE_EDITS.md`. Refresh with Ctrl+F5 to load the latest revision.
 
-The user can review and manually run the ignored, machine-local `.local/start-api.cmd` from the repository root:
+To start or check the complete local application from the repository root:
 
 ```powershell
-.\.local\start-api.cmd
+npm.cmd run local:start
 ```
 
-Keep that terminal open, then refresh `/admin` and use the supplied local credentials. This launcher contains the local database address and preview origin only; it does not contain an admin password. It is local to this checkout, so it is not present in a fresh clone. For another machine, follow the standard environment/admin setup in `README.md`.
+This Node launcher reads the ignored `backend/.env`, verifies the existing local development database configuration, starts missing PostgreSQL/API/frontend services, reuses running services, and checks API/database readiness through the frontend proxy. It does not create/reset accounts, migrate/seed data or change Windows execution policy. It builds the backend before starting a missing API. The existing machine-local `.local/start-api.cmd` delegates to this command as well.
+
+`backend/.env.example` is a template; editing it does not configure the running API. Actual local settings are in `backend/.env` and are not committed. No admin password is needed in that runtime file for login to the already-created account. For another machine or a fresh clone, follow the standard environment/database/admin setup in `README.md` before using the launcher; it expects the existing `.local/postgres` cluster and matching PostgreSQL binaries.
 
 To start the frontend again:
 
@@ -27,6 +29,6 @@ To start the frontend again:
 npm.cmd run dev -w frontend
 ```
 
-Vite now defaults to port 5188. If that port is occupied it will report the next available port. Update `FRONTEND_URL` to that exact local origin when using a different port.
+Vite defaults to port 5188 and can fall back to 5189 when it is occupied. The development API accepts those two ports on `127.0.0.1` and `localhost`, in addition to the earlier 5173 origin and the configured `FRONTEND_URL`. Production still uses only its configured origin. The local launcher uses the port in `FRONTEND_URL`, or accepts an explicit supported port with `npm.cmd run local:start -- 5188`. Its strict-port option avoids silently opening a third preview.
 
-You can also run `.\scripts\start-preview.cmd`. Keep that terminal open. The frontend can display the imported public content while the API is offline; admin access and contact submission require the API launcher above.
+`.\scripts\start-preview.cmd` and `npm.cmd run dev -w frontend` launch only the frontend. For admin login/contact, use the complete local launcher above. The Node-based launcher also works on this machine where PowerShell `.ps1` execution is disabled; no policy change is required.

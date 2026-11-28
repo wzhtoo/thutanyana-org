@@ -2,7 +2,7 @@
 
 React + TypeScript + MUI website and an Express + Prisma API for Thuta Nyana Research & Consultancy Services.
 
-Frontend ကို Vercel၊ backend ကို Render၊ PostgreSQL database ကို Neon အတွက် ပြင်ဆင်ထားပါသည်။ Logo အခြေခံ light/warm dark theme၊ EN/မြန်မာ/中文 interface၊ resources publishing၊ contact inbox၊ email replies နှင့် notifications ပါဝင်ပါသည်။
+Frontend ကို Vercel၊ backend ကို Render၊ PostgreSQL database ကို Neon အတွက် ပြင်ဆင်ထားပါသည်။ Logo အခြေခံ #F27534 gradient theme၊ EN/မြန်မာ/中文 interface၊ resources publishing၊ contact inbox၊ email replies နှင့် notifications ပါဝင်ပါသည်။
 
 ## Run locally
 
@@ -32,6 +32,14 @@ Open `http://127.0.0.1:5188` and `/admin`. No default or public admin account ex
 
 To preview just the public frontend, use `npm.cmd run dev -w frontend`. It can show the archived WordPress content without an API; contact forms and admin require the configured backend.
 
+For this checkout's existing isolated local PostgreSQL setup, start or check all services with:
+
+```powershell
+npm.cmd run local:start
+```
+
+The launcher reads `backend/.env`, starts missing database/API/frontend services and reuses healthy running services. It prints the actual admin URL. See [local preview setup](document/LOCAL_PREVIEW.md) for prerequisites and the current ports. Editing `.env.example` does not configure the runtime.
+
 ## Project map
 
 ```text
@@ -44,7 +52,7 @@ frontend/src/
   lib/                   API client, content helpers
   pages/                 Home, resources, articles, contact, original pages
   styles/                Responsive CSS with legacy Safari fallbacks
-  theme/                 MUI themes and persistent preferences
+  theme/                 MUI brand theme, script typography and language preferences
 frontend/public/media/   User logo and copied WordPress files
 backend/src/
   config/                Validated environment configuration

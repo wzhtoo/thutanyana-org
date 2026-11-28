@@ -30,6 +30,8 @@ export function createApp(
       'http://localhost:5173',
       'http://127.0.0.1:5188',
       'http://localhost:5188',
+      'http://127.0.0.1:5189',
+      'http://localhost:5189',
     );
   app.use(cors({ origin: origins, credentials: true }));
   app.use(express.json({ limit: '1mb' }));
