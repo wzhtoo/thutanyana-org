@@ -1,5 +1,11 @@
 # Duplicate code audit
 
+## 28 November 2026 — Delivery closeout and owner-written PR workflow
+
+Inspected deployment, workflow, continuation, migration and history documents plus the CI trigger and GitHub directory. Existing deployment guides own configuration/commands; reuse them by link. No PR template exists. Add one remaining-work/status checklist, one copy-ready description for the documentation-only handoff PR, and one reusable future PR template. Correct the stale production-admin status instead of duplicating setup instructions. Preserve unrelated local environment-example edits outside the commit.
+
+Result: linked the checklist from README/deployment/workflow/continuation, recorded owner-confirmed production sign-in, distinguished the live deployment from custom-domain cutover, and documented branch → owner-written PR → review → merge. This handoff changes documentation/template only. Validation is local Markdown links and whitespace/diff review; application checks are explicitly attributed to the preceding baseline.
+
 ## 28 November 2026 — Separate transparent brand parts; remove combined backing
 
 The owner rejected the large ivory rectangle around the public/admin logo lockup, especially on mobile. Inspected Brand and its responsive profiles: the image, company name and descriptor are already independent elements; the shared .brand::before backing visually joined them and extended outside the layout box. Remove that pseudo-element at its owner rather than replacing the assets, recolouring by theme or adding per-page overrides. Keep the original transparent symbol, separate editable words, fixed identity colours and existing narrow-header size profiles. All Brand consumers inherit the same correction. The article byline's image-only circle is separate from the header lockup.

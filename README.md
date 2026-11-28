@@ -81,6 +81,8 @@ The database integration test needs an isolated, migrated and seeded test databa
 
 See [deployment](document/DEPLOYMENT.md), [project history](document/PROJECT_HISTORY.md), [workflow](document/WORKFLOW.md), [content migration](document/CONTENT_MIGRATION.md) and [future Codex sessions](document/CODEX_CONTINUATION.md).
 
+For current delivery status and launch tasks, read [remaining work](document/REMAINING_WORK.md). Use the [prepared Pull Request title and description](document/PULL_REQUEST_DRAFT.md) before merging the handoff branch; future changes follow the documented branch/PR workflow.
+
 For the current machine-local admin preview, see [local preview](document/LOCAL_PREVIEW.md).
 
 The public website uses one-page section navigation: Home, About, Services, Resources and Contact. Start it with `scripts/start-preview.cmd` or the frontend dev command. Individual resource article URLs remain available for sharing.

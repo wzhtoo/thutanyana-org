@@ -1,5 +1,13 @@
 # Project history
 
+## 28 November 2026 — Delivery handoff and next-release PR preparation
+
+- The owner accepted the current result and requested a wrap-up, Markdown record of remaining work, and prepared GitHub PR text to edit before the next production release.
+- Added REMAINING_WORK.md as the current status/acceptance checklist: the Vercel site, Render API, Neon and owner-confirmed admin sign-in already work; custom-domain cutover, full production editorial/contact/SMTP/social checks and physical iPhone/Safari QA remain. Recorded known source/media and local-to-production content limitations through existing guide links.
+- Added PULL_REQUEST_DRAFT.md for the documentation-only handoff branch and a reusable .github/pull_request_template.md. Updated workflow, continuation, deployment status and README. Kept application code, assets, credentials and database schema unchanged.
+- Prepared these changes on docs/production-handoff rather than pushing to main. The owner can edit the PR description before submitting, review CI, and merge when ready. No PR submission, production merge, DNS change or cloud-setting mutation is part of this handoff. Historical application changes already on main are not new changes in this PR.
+- Validation for this documentation batch: local Markdown links and git diff --check. Application baseline 7390801 previously passed eighteen root tests, frontend typecheck/modern/legacy build and GitHub CI; those are historical results, not a substitute for the handoff branch's own CI.
+
 ## 28 November 2026 — Initial implementation
 
 Requested migration from the owner's WordPress website to React/TypeScript + MUI, with a professional frontend/backend structure, Prisma, Vercel/Render/Neon deployment configuration and original content preservation.
