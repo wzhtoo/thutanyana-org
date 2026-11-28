@@ -10,6 +10,7 @@ import {
   Container,
   Drawer,
   IconButton,
+  InputAdornment,
   Menu,
   MenuItem,
   TextField,
@@ -22,6 +23,8 @@ import MailOutline from '@mui/icons-material/MailOutline';
 import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
 import LogoutOutlined from '@mui/icons-material/LogoutOutlined';
 import CloseOutlined from '@mui/icons-material/CloseOutlined';
+import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
+import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined';
 import { Brand } from '../components/Brand';
 import { LanguageSwitcher } from '../components/Controls';
 import { usePreferences } from '../theme/Preferences';
@@ -49,6 +52,7 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
   const { t } = usePreferences();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -85,10 +89,26 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
             required
           />
           <TextField
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             name="password"
             label={t('password')}
             autoComplete="current-password"
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton
+                    type="button"
+                    edge="end"
+                    aria-label={t(showPassword ? 'hidePassword' : 'showPassword')}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    onMouseDown={(event) => event.preventDefault()}
+                  >
+                    {showPassword ? <VisibilityOffOutlined /> : <VisibilityOutlined />}
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
             required
           />
           <Button variant="contained" type="submit" disabled={busy}>

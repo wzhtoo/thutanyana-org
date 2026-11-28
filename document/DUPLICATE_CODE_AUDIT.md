@@ -1,5 +1,11 @@
 # Duplicate code audit
 
+## 28 November 2026 — Admin password visibility toggle
+
+Inspected login fields, shared MUI controls, icon usage and the typed three-language dictionary. There is one password input and no existing reveal control. Extend the current login TextField with MUI InputAdornment/IconButton and local visibility state; reuse the shared icon sizing/theme and translation dictionary. Keep password hidden by default, preserve current-password autofill and keyboard access, and make the toggle a non-submit button with translated action/state. No authentication, credentials, API or database changes are needed.
+
+Result: the existing field now has the themed 44px MUI eye/eye-off control, translated action labels in EN/MY/Chinese, aria-pressed state, and mouse focus preservation. No second form or CSS override was added. Frontend typecheck and modern/legacy build passed; changed admin module returned 200 locally. Browser host was unavailable, so no direct click/device verification is claimed.
+
 ## 28 November 2026 — Terminal prompt visibility and required admin email
 
 The owner's screenshot reached the password prompt without visible email/name entries. Audited the shared masked readline wrapper and input sequence. It wrote labels outside readline, allowing terminal redraws to erase labels; email/password validation was deferred until all inputs were collected. Reused the existing schema by extracting it to backend/scripts/admin-input.ts, shared by both setup CLIs. Readline now owns its labels, email is the first numbered step and is validated immediately, invalid inputs retry in place, and URL receipt/connection progress are explicit. Hidden input and cancellation protections remain. Added regression coverage for persistent labels and blank/invalid input retries before any database access.
