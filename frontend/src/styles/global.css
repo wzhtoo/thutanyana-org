@@ -77,7 +77,7 @@ svg {
 }
 .overline {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   line-height: 1.8;
   font-weight: 750;
   letter-spacing: 0.16em;
@@ -87,7 +87,7 @@ svg {
 .text-link {
   display: inline-block;
   color: var(--accent-ink);
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
   font-weight: 700;
   line-height: 1.7;
   border-bottom: 1px solid rgba(8, 126, 174, 0.3);
@@ -159,7 +159,7 @@ svg {
 }
 .hero-eyebrow {
   color: #a5edf7;
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.16em;
   display: flex;
   align-items: center;
@@ -192,7 +192,7 @@ svg {
   margin-left: 25px;
   color: #fff;
   border-bottom: 1px solid #76c5dd;
-  font-size: 0.875rem;
+  font-size: var(--text-label);
   padding-bottom: 3px;
 }
 .hero .MuiButton-containedSecondary {
@@ -206,7 +206,7 @@ svg {
   display: flex;
   align-items: center;
   margin-top: 47px;
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.015em;
   color: #c5e5f0;
 }
@@ -282,7 +282,7 @@ svg {
 }
 .photo-note small {
   display: block;
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   color: #60818e;
   margin-top: 3px;
 }
@@ -290,12 +290,12 @@ svg {
   display: flex;
   justify-content: space-between;
   padding: 15px 0 0 6px;
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   color: #b7e1ef;
   letter-spacing: 0.015em;
 }
 .photo-caption span {
-  font-size: 0.5625rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.13em;
   padding-top: 2px;
 }
@@ -378,12 +378,12 @@ svg {
   font-size: 1.3rem;
 }
 .service-card p {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   margin-bottom: 24px;
   min-height: 110px;
 }
 .service-card .text-link {
-  font-size: 0.875rem;
+  font-size: var(--text-label);
 }
 .dream-grid {
   display: grid;
@@ -491,7 +491,7 @@ svg {
   align-items: center;
   flex-wrap: wrap;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   margin-bottom: 18px;
 }
 .post-meta > * + * {
@@ -500,13 +500,13 @@ svg {
 .post-meta .MuiChip-root {
   background: var(--soft);
   color: var(--accent-ink);
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   font-weight: 650;
   border-radius: 4px;
   height: 25px;
 }
 .post-meta time {
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
 }
 .post-card h3 {
   font-size: 1.1875rem;
@@ -521,7 +521,7 @@ svg {
   color: var(--accent-ink);
 }
 .post-card p {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   line-height: 1.8;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -532,7 +532,7 @@ svg {
 .post-card .text-link {
   margin-top: auto;
   align-self: flex-start;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .cta-section {
   background: #087a9f;
@@ -555,7 +555,7 @@ svg {
 }
 .cta-section p {
   color: #d6edf5;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   margin-bottom: 0;
 }
 .cta-section .MuiButton-root {
@@ -575,7 +575,7 @@ svg {
   padding-bottom: 45px;
 }
 .footer-brand p {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   max-width: 270px;
   margin-bottom: 14px;
 }
@@ -584,13 +584,13 @@ svg {
   margin-left: -10px;
 }
 .footer-grid h3 {
-  font-size: 0.9375rem;
+  font-size: var(--text-caption);
   letter-spacing: 0;
   margin: 5px 0 24px;
 }
 .footer-grid > div > a:not(.brand):not(.MuiIconButton-root) {
   display: block;
-  font-size: 0.8125rem;
+  font-size: var(--text-caption);
   line-height: 1.8;
   color: var(--muted);
   margin-bottom: 12px;
@@ -599,7 +599,7 @@ svg {
   color: var(--accent-ink);
 }
 .footer-grid > div > p {
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   margin-bottom: 15px;
 }
 .footer-bottom {
@@ -608,7 +608,7 @@ svg {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 .footer-bottom a {
   color: var(--accent-ink);
@@ -646,7 +646,7 @@ svg {
   margin-right: 9px;
   margin-bottom: 8px;
   min-height: 36px;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .resource-toolbar > .MuiTextField-root {
   max-width: 280px;
@@ -658,7 +658,7 @@ svg {
 }
 .breadcrumb {
   margin-bottom: 33px;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .article-heading h1 {
   font-size: 2.8rem;
@@ -684,11 +684,11 @@ svg {
 }
 .article-byline strong {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--text-label);
 }
 .article-byline span {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--muted);
   margin-top: 3px;
 }
@@ -720,7 +720,7 @@ svg {
   padding-top: 28px;
 }
 .share-block .overline {
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   margin-bottom: 14px;
 }
 .share-icons {
@@ -790,7 +790,7 @@ svg {
 }
 .prose figcaption {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   text-align: center;
 }
 .prose blockquote {
@@ -804,7 +804,7 @@ svg {
   border-collapse: collapse;
   max-width: 100%;
   width: 100%;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   margin: 25px 0;
 }
 .prose th,
@@ -825,7 +825,7 @@ svg {
   border-radius: 8px;
 }
 .prose code {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 .prose li {
   margin-bottom: 10px;
@@ -898,7 +898,7 @@ svg {
 }
 .contact-info p,
 .contact-info a {
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
   color: var(--muted);
   line-height: 1.8;
 }
@@ -979,10 +979,10 @@ svg {
   margin-bottom: 13px;
 }
 .login-form .overline {
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
 }
 .login-form p {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   margin-bottom: 26px;
 }
 .login-form .MuiTextField-root,
@@ -995,13 +995,13 @@ svg {
 .login-form > .text-link {
   text-align: center;
   align-self: center;
-  font-size: 0.875rem;
+  font-size: var(--text-label);
 }
 .login-page > footer {
   text-align: center;
   padding: 24px;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 .admin-shell {
   --admin-sidebar-width: 280px;
@@ -1032,7 +1032,7 @@ svg {
   display: none;
 }
 .workspace-label {
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 700;
@@ -1044,7 +1044,7 @@ svg {
   display: flex;
   align-items: center;
   padding: 13px 15px;
-  font-size: 0.875rem;
+  font-size: var(--text-label);
   font-weight: 550;
   border-radius: 8px;
   margin-bottom: 6px;
@@ -1062,7 +1062,7 @@ svg {
   font-weight: 650;
 }
 .nav-count {
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
   margin-left: auto;
   background: var(--page);
   border-radius: 4px;
@@ -1077,7 +1077,7 @@ svg {
   display: flex;
   align-items: center;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   border: 0;
   background: none;
   padding: 10px 4px;
@@ -1101,17 +1101,17 @@ svg {
   width: 36px;
   height: 36px;
   margin-right: 10px;
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
 }
 .sidebar-user > div {
   min-width: 0;
 }
 .sidebar-user strong {
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   display: block;
 }
 .sidebar-user small {
-  font-size: 0.625rem;
+  font-size: var(--text-caption);
   display: block;
   color: var(--muted);
   margin-top: 3px;
@@ -1138,7 +1138,7 @@ svg {
 .admin-header-left {
   display: flex;
   align-items: center;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   color: var(--muted);
 }
 .admin-header-left strong {
@@ -1170,7 +1170,7 @@ svg {
   margin-bottom: 32px;
 }
 .admin-page-heading .overline {
-  font-size: 0.625rem;
+  font-size: var(--text-caption);
   margin-bottom: 9px;
 }
 .admin-page-heading h1 {
@@ -1180,12 +1180,12 @@ svg {
   line-height: 1.5;
 }
 .admin-page-heading p {
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   margin-bottom: 0;
 }
 .admin-page-heading > .MuiButton-root {
   margin-left: 25px;
-  font-size: 0.8125rem;
+  font-size: var(--text-button);
   padding: 10px 18px;
   flex-shrink: 0;
 }
@@ -1221,7 +1221,7 @@ svg {
   color: #279b97;
 }
 .metric-card p {
-  font-size: 0.75rem;
+  font-size: var(--text-body);
   margin: 0 0 7px;
   line-height: 1.5;
 }
@@ -1243,7 +1243,7 @@ svg {
 }
 .admin-welcome .overline {
   color: #a8ebf4;
-  font-size: 0.625rem;
+  font-size: var(--text-caption);
   margin-bottom: 9px;
 }
 .admin-welcome h2 {
@@ -1252,7 +1252,7 @@ svg {
 }
 .admin-welcome p {
   color: #d6edf7;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   margin-bottom: 20px;
   max-width: 540px;
 }
@@ -1266,7 +1266,7 @@ svg {
 .admin-welcome .MuiButton-root {
   background: #fff;
   color: #087a9f;
-  font-size: 0.8125rem;
+  font-size: var(--text-button);
   padding: 9px 18px;
 }
 .admin-overview-grid {
@@ -1291,7 +1291,7 @@ svg {
   margin: 0;
 }
 .panel-heading a {
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
   color: var(--accent-ink);
 }
 .recent-post {
@@ -1309,7 +1309,7 @@ svg {
   flex: 1;
 }
 .recent-post strong {
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   font-weight: 550;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1318,20 +1318,20 @@ svg {
   line-height: 1.8;
 }
 .recent-post small {
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   margin-top: 4px;
   display: block;
 }
 .recent-post > .MuiChip-root {
   margin-left: 15px;
-  font-size: 0.625rem;
+  font-size: var(--text-label);
   height: 23px;
   flex-shrink: 0;
 }
 .empty-message {
   text-align: center;
-  font-size: 0.875rem;
+  font-size: var(--text-label);
   margin: 0;
   padding: 40px 20px;
   color: var(--muted);
@@ -1342,7 +1342,7 @@ svg {
   margin-bottom: 10px;
 }
 .empty-message p {
-  font-size: 0.8125rem;
+  font-size: var(--text-body);
   margin: 0;
 }
 .unread-dot {
@@ -1360,7 +1360,7 @@ svg {
   justify-content: space-between;
   padding: 21px 39px;
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   background: var(--page);
 }
 .admin-footer a {
@@ -1406,7 +1406,7 @@ svg {
   flex: 1;
 }
 .manage-post-title > a {
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
   font-weight: 650;
   line-height: 1.8;
   display: -webkit-box;
@@ -1419,26 +1419,27 @@ svg {
 }
 .manage-post-title > span {
   display: block;
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
   color: var(--muted);
   margin-top: 5px;
 }
 .manage-post > .MuiChip-root {
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
   margin-left: 20px;
 }
 .manage-post > .MuiButton-root {
-  font-size: 0.8125rem;
+  font-size: var(--text-button);
   margin-left: 10px;
   padding: 8px 12px;
 }
 .editor-top-actions {
   display: flex;
+  flex-wrap: wrap;
   flex-shrink: 0;
   margin-left: 22px;
 }
 .editor-top-actions > .MuiButton-root {
-  font-size: 0.75rem;
+  font-size: var(--text-button);
   padding: 9px 13px;
   margin-left: 9px;
 }
@@ -1457,7 +1458,7 @@ svg {
   padding: 0 15px;
 }
 .editor-paper .MuiTab-root {
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .editor-fields {
   padding: 26px;
@@ -1477,7 +1478,7 @@ svg {
 .editor-fields .MuiFormHelperText-root {
   line-height: 1.7;
   margin-top: 10px;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
 }
 .editor-option-card {
   padding: 22px;
@@ -1485,7 +1486,7 @@ svg {
   border-radius: 10px !important;
 }
 .editor-option-card h2 {
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
   letter-spacing: 0;
   line-height: 1.7;
   margin-bottom: 19px;
@@ -1498,11 +1499,11 @@ svg {
 }
 .editor-option-card .MuiFormHelperText-root {
   overflow-wrap: anywhere;
-  font-size: 0.625rem;
+  font-size: var(--text-label);
   margin: 8px 0 0;
 }
 .editor-option-card > .MuiButton-root {
-  font-size: 0.75rem;
+  font-size: var(--text-button);
   padding: 9px;
   width: 100%;
 }
@@ -1562,7 +1563,7 @@ svg {
 .media-grid span {
   display: block;
   padding: 10px;
-  font-size: 0.6875rem;
+  font-size: var(--text-label);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1596,7 +1597,7 @@ svg {
 .inbox-list .MuiAvatar-root {
   width: 35px;
   height: 35px;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   background: var(--soft);
   color: var(--accent-ink);
   margin-right: 12px;
@@ -1605,11 +1606,11 @@ svg {
   min-width: 0;
 }
 .inbox-list strong {
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   display: block;
 }
 .inbox-list b {
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   display: block;
   margin: 6px 0;
   font-weight: 450;
@@ -1618,7 +1619,7 @@ svg {
   white-space: nowrap;
 }
 .inbox-list small {
-  font-size: 0.625rem;
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 .message-detail {
@@ -1635,17 +1636,17 @@ svg {
 }
 .message-heading strong {
   display: block;
-  font-size: 0.875rem;
+  font-size: var(--text-label);
 }
 .message-heading a {
   display: block;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   color: var(--accent-ink);
   margin-top: 5px;
   overflow-wrap: anywhere;
 }
 .message-heading time {
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   display: block;
   margin-top: 10px;
@@ -1654,7 +1655,7 @@ svg {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin: 25px 0 30px;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 .reply-bubble {
   padding: 20px;
@@ -1668,20 +1669,20 @@ svg {
   align-items: center;
 }
 .reply-bubble strong {
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .reply-bubble .MuiChip-root {
-  font-size: 0.625rem;
+  font-size: var(--text-label);
   height: 22px;
 }
 .reply-bubble p {
   white-space: pre-wrap;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   margin: 16px 0;
   overflow-wrap: anywhere;
 }
 .reply-bubble small {
-  font-size: 0.625rem;
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 .reply-composer {
@@ -1697,7 +1698,7 @@ svg {
 }
 .reply-composer > .MuiButton-root {
   margin-top: 20px;
-  font-size: 0.8125rem;
+  font-size: var(--text-button);
 }
 .notification-list {
   border-radius: 12px !important;
@@ -1727,12 +1728,12 @@ svg {
   flex: 1;
 }
 .notification-list strong {
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
   font-weight: 550;
   line-height: 1.7;
 }
 .notification-list small {
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   display: block;
   color: var(--muted);
   margin-top: 5px;
@@ -1788,7 +1789,7 @@ svg {
     gap: 18px;
   }
   .editor-top-actions > .MuiButton-root {
-    font-size: 0.6875rem;
+    font-size: var(--text-button);
     padding: 8px 10px;
   }
   .editor-top-actions .MuiButton-startIcon {
@@ -1832,7 +1833,7 @@ svg {
     height: 370px;
   }
   .hero-copy > p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .hero-actions {
     align-items: flex-start;
@@ -1847,7 +1848,7 @@ svg {
     bottom: 64px;
   }
   .photo-note strong {
-    font-size: 0.8125rem;
+    font-size: var(--text-label);
   }
   .photo-caption span {
     display: none;
@@ -1877,7 +1878,7 @@ svg {
     font-size: 1.125rem;
   }
   .service-card p {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
     min-height: 135px;
   }
   .posts-grid {
@@ -1896,7 +1897,7 @@ svg {
     font-size: 1.0625rem;
   }
   .post-meta time {
-    font-size: 0.625rem;
+    font-size: var(--text-caption);
     margin-top: 6px;
   }
   .footer-grid {
@@ -1907,10 +1908,10 @@ svg {
     font-size: 1.8rem;
   }
   .cta-section p {
-    font-size: 0.875rem;
+    font-size: var(--text-body);
   }
   .cta-section .MuiButton-root {
-    font-size: 0.8125rem;
+    font-size: var(--text-button);
     padding: 10px 18px;
   }
   .heading-row {
@@ -1989,7 +1990,7 @@ svg {
     padding: 0;
   }
   .hero-eyebrow {
-    font-size: 0.625rem;
+    font-size: var(--text-caption);
     margin-bottom: 17px;
     letter-spacing: 0.12em;
   }
@@ -1999,7 +2000,7 @@ svg {
     margin-bottom: 22px;
   }
   .hero-copy > p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
     max-width: 450px;
     line-height: 1.9;
     margin-bottom: 25px;
@@ -2010,14 +2011,14 @@ svg {
   }
   .hero-actions .MuiButton-root {
     padding: 11px 17px;
-    font-size: 0.8125rem;
+    font-size: var(--text-button);
   }
   .hero-actions > a + a {
     margin: 0 0 0 19px;
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
   .hero-footnote {
-    font-size: 0.6875rem;
+    font-size: var(--text-caption);
     margin-top: 29px;
   }
   .hero-visual {
@@ -2049,11 +2050,11 @@ svg {
     font-size: 28px;
   }
   .photo-note strong {
-    font-size: 0.875rem;
+    font-size: var(--text-label);
   }
   .photo-caption {
     padding-top: 12px;
-    font-size: 0.625rem;
+    font-size: var(--text-caption);
   }
   .intro-grid {
     grid-template-columns: 1fr;
@@ -2063,10 +2064,10 @@ svg {
     max-width: 340px;
   }
   .intro-body p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .overline {
-    font-size: 0.6875rem;
+    font-size: var(--text-caption);
     margin-bottom: 13px;
   }
   .services-grid {
@@ -2081,7 +2082,7 @@ svg {
     font-size: 2rem;
   }
   .section-heading p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .service-card {
     padding: 27px;
@@ -2097,7 +2098,7 @@ svg {
   }
   .service-card p {
     min-height: 0;
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
     margin-bottom: 20px;
   }
   .dream-grid {
@@ -2115,13 +2116,13 @@ svg {
     margin-bottom: 18px;
   }
   .dream-copy p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .dream-copy blockquote {
     font-size: 1rem;
   }
   .dream-copy .MuiButton-root {
-    font-size: 0.875rem;
+    font-size: var(--text-button);
   }
   .heading-row {
     flex-direction: column;
@@ -2131,11 +2132,11 @@ svg {
     margin-bottom: 13px;
   }
   .heading-row p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .heading-row .MuiButton-root {
     margin: 22px 0 0;
-    font-size: 0.8125rem;
+    font-size: var(--text-button);
   }
   .posts-grid {
     grid-template-columns: 1fr;
@@ -2151,12 +2152,12 @@ svg {
     font-size: 1.2rem;
   }
   .post-meta time {
-    font-size: 0.6875rem;
+    font-size: var(--text-caption);
     margin-top: 0;
     margin-left: 14px;
   }
   .post-card p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .cta-section {
     padding: 42px 0;
@@ -2169,7 +2170,7 @@ svg {
     font-size: 1.8rem;
   }
   .cta-section p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .cta-section .MuiButton-root {
     margin: 25px 0 0;
@@ -2195,7 +2196,7 @@ svg {
     margin-bottom: 18px;
   }
   .footer-bottom {
-    font-size: 0.6875rem;
+    font-size: var(--text-caption);
     align-items: flex-start;
   }
   .footer-bottom > span {
@@ -2211,7 +2212,7 @@ svg {
     margin-bottom: 17px;
   }
   .page-banner p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .resource-toolbar {
     flex-direction: column;
@@ -2223,7 +2224,7 @@ svg {
     margin: 16px 0 0;
   }
   .category-filters .MuiChip-root {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
     margin-right: 7px;
   }
   .article-heading {
@@ -2303,7 +2304,7 @@ svg {
     height: 68px;
   }
   .admin-header-left > span {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
   .admin-header-left > span > strong {
     display: none;
@@ -2334,7 +2335,7 @@ svg {
     margin: 20px 0 0;
   }
   .admin-page-heading p {
-    font-size: 0.8125rem;
+    font-size: var(--text-body);
   }
   .metrics-grid {
     grid-template-columns: 1fr;
@@ -2352,7 +2353,7 @@ svg {
     flex: 1;
   }
   .metric-card p {
-    font-size: 0.8125rem;
+    font-size: var(--text-body);
     margin-bottom: 0;
   }
   .metric-card strong {
@@ -2386,7 +2387,7 @@ svg {
   }
   .admin-footer {
     padding: 20px 17px;
-    font-size: 0.625rem;
+    font-size: var(--text-caption);
   }
   .post-management {
     padding: 17px;
@@ -2409,19 +2410,19 @@ svg {
     flex: auto;
   }
   .manage-post-title > a {
-    font-size: 0.875rem;
+    font-size: var(--text-label);
     line-height: 1.7;
   }
   .manage-post-title > span {
-    font-size: 0.625rem;
+    font-size: var(--text-label);
   }
   .manage-post > .MuiChip-root {
     margin: 14px 0 0 78px;
-    font-size: 0.625rem;
+    font-size: var(--text-label);
   }
   .manage-post > .MuiButton-root {
     margin: 7px 0 0 auto;
-    font-size: 0.75rem;
+    font-size: var(--text-button);
   }
   .editor-heading {
     display: block;
@@ -2433,7 +2434,7 @@ svg {
   .editor-top-actions > .MuiButton-root {
     margin: 0 8px 9px 0;
     padding: 9px 11px;
-    font-size: 0.6875rem;
+    font-size: var(--text-button);
   }
   .editor-grid {
     grid-template-columns: 1fr;
@@ -2461,7 +2462,7 @@ svg {
     margin: 0;
   }
   .editor-option-card > .MuiButton-root {
-    font-size: 0.8125rem;
+    font-size: var(--text-button);
   }
   .media-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2486,7 +2487,7 @@ svg {
     font-size: 1.2rem;
   }
   .message-body {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .notification-list > a {
     padding: 20px 17px;
@@ -2497,7 +2498,7 @@ svg {
     margin-right: 14px;
   }
   .notification-list strong {
-    font-size: 0.8125rem;
+    font-size: var(--text-label);
   }
   .admin-content .empty-state {
     padding: 50px 20px;
@@ -2524,7 +2525,7 @@ svg {
     gap: 25px 15px;
   }
   .admin-header-left > span {
-    font-size: 0.6875rem;
+    font-size: var(--text-label);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2537,36 +2538,6 @@ svg {
     animation: none !important;
     transition: none !important;
   }
-}
-.admin-content .editor-top-actions > .MuiButton-root,
-.admin-content .editor-option-card > .MuiButton-root,
-.admin-content .manage-post > .MuiButton-root,
-.admin-content .panel-heading a,
-.admin-content .admin-welcome .MuiButton-root,
-.admin-content .reply-composer > .MuiButton-root {
-  font-size: 0.875rem;
-}
-.admin-content .recent-post strong,
-.admin-content .inbox-list strong,
-.admin-content .inbox-list b {
-  font-size: 0.875rem;
-}
-.admin-content .recent-post small,
-.post-meta time,
-.post-card .text-link {
-  font-size: 0.75rem;
-}
-.admin-content .MuiChip-root {
-  font-size: 0.75rem;
-}
-.admin-content .resource-toolbar .MuiChip-root {
-  font-size: 0.875rem;
-}
-.admin-content .metric-card p {
-  font-size: 0.875rem;
-}
-.admin-content .empty-message p {
-  font-size: 0.875rem;
 }
 @media print {
   .site-footer,

@@ -178,7 +178,7 @@
 .utility-bar {
   background: var(--hero-gradient);
   color: var(--ink);
-  font-size: 0.72rem;
+  font-size: var(--text-caption);
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 }
 .utility-bar > .MuiContainer-root {
@@ -201,7 +201,10 @@
   box-shadow: 0 5px 22px rgba(127, 82, 48, 0.06);
 }
 .header-inner {
-  height: 120px;
+  min-height: 120px;
+  height: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
   display: flex !important;
   align-items: center;
   justify-content: space-between;
@@ -222,7 +225,7 @@
 .navigation-row > a,
 .navigation-row > .navigation-label {
   display: block;
-  font-size: 0.79rem;
+  font-size: var(--text-label);
   font-weight: 700;
   color: var(--ink);
   text-decoration: none;
@@ -271,7 +274,7 @@
 .mobile-nav .navigation-label {
   flex: 1;
   text-align: left;
-  font-size: 0.95rem;
+  font-size: var(--text-label);
   padding: 15px 12px;
 }
 .mobile-nav .submenu-trigger {
@@ -289,7 +292,7 @@
   border-radius: 10px;
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: var(--text-label);
   line-height: 1.8;
 }
 .mobile-submenu a:hover {
@@ -311,16 +314,16 @@
 .site-footer {
   background: var(--header-gradient);
 }
-/* Myanmar navigation labels need more room beside the original-style wordmark. */
+/* Larger reading labels need room beside the original-style wordmark. */
 @media (min-width: 1280px) and (max-width: 1399px) {
-  .header-inner:lang(my) .desktop-nav {
+  .header-inner .desktop-nav {
     display: none;
   }
-  .header-inner:lang(my) > .mobile-menu.MuiIconButton-root {
+  .header-inner > .mobile-menu.MuiIconButton-root {
     display: inline-flex;
     margin-right: 8px;
   }
-  .header-inner:lang(my) > .brand {
+  .header-inner > .brand {
     margin-right: auto;
   }
 }
@@ -333,7 +336,7 @@
     margin-right: 8px;
   }
   .header-inner {
-    height: 114px;
+    min-height: 114px;
   }
   .header-inner > .preference-controls {
     margin-left: 15px;
@@ -357,13 +360,13 @@
     display: none;
   }
   .utility-bar {
-    font-size: 0.65rem;
+    font-size: var(--text-caption);
   }
   .utility-bar > .MuiContainer-root {
     min-height: 28px;
   }
   .header-inner {
-    height: 100px;
+    min-height: 100px;
     padding-left: 9px !important;
     padding-right: 12px !important;
   }
@@ -378,7 +381,7 @@
   .header-inner .language-trigger {
     min-width: 60px;
     padding: 7px 6px;
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
   .header-inner .language-trigger .MuiButton-startIcon {
     display: none;

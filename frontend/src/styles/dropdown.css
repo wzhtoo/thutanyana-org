@@ -23,7 +23,7 @@
   padding: 8px 12px;
   border-radius: 7px;
   white-space: normal;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   font-weight: 600;
   line-height: 1.8;
   color: var(--ink);

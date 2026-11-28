@@ -18,7 +18,7 @@ body {
 .resource-table .MuiTableCell-head {
   color: var(--muted);
   background: var(--surface);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 700;
 }
 .resource-table-title {
@@ -71,7 +71,7 @@ h3 {
   font-weight: 700;
 }
 .text-link:hover {
-  color: var(--accent);
+  color: var(--action);
 }
 
 /* Three independent elements: original symbol, editable name, editable descriptor. */
@@ -103,7 +103,7 @@ h3 {
 .hero-eyebrow {
   display: inline-flex;
   color: var(--accent-ink);
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   letter-spacing: 0.12em;
   margin-bottom: 23px;
 }
@@ -140,7 +140,7 @@ h3 {
 }
 .hero-footnote {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   margin-top: 35px;
 }
 .mini-line {
@@ -198,14 +198,14 @@ h3 {
   color: var(--muted);
 }
 .photo-note small {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
 }
 .photo-caption {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   padding-top: 18px;
 }
 .photo-caption span {
-  font-size: 0.625rem;
+  font-size: var(--text-caption);
 }
 .intro-section {
   background: var(--card);
@@ -261,7 +261,7 @@ h3 {
   margin-bottom: 14px;
 }
 .service-card p {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   line-height: 1.9;
   min-height: 0;
   margin-bottom: 27px;
@@ -269,7 +269,7 @@ h3 {
 .service-card .text-link {
   margin-top: auto;
   align-self: flex-start;
-  font-size: 0.875rem;
+  font-size: var(--text-label);
 }
 .service-icon {
   width: 58px;
@@ -321,18 +321,18 @@ h3 {
   line-height: 1.7;
 }
 .post-card p {
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   line-height: 1.9;
 }
 .post-meta .MuiChip-root {
   border-radius: 6px;
   background: var(--soft);
   color: var(--accent-ink);
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   height: 27px;
 }
 .post-card .text-link {
-  font-size: 0.875rem;
+  font-size: var(--text-label);
 }
 .cta-section {
   background: var(--accent);
@@ -510,7 +510,7 @@ h3 {
 }
 .admin-welcome p {
   color: #603722;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
 }
 .admin-welcome > svg {
   color: #ffe2c8;
@@ -538,7 +538,7 @@ h3 {
   font-weight: 700;
 }
 .panel-heading a {
-  font-size: 0.875rem;
+  font-size: var(--text-label);
   font-weight: 650;
 }
 .recent-post {
@@ -710,7 +710,7 @@ h3 {
     height: 365px;
   }
   .hero-copy > p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .photo-note {
     padding: 16px 18px;
@@ -755,7 +755,7 @@ h3 {
     padding: 42px 0 35px;
   }
   .hero-eyebrow {
-    font-size: 0.625rem;
+    font-size: var(--text-caption);
     margin-bottom: 20px;
   }
   .hero h1 {
@@ -764,20 +764,20 @@ h3 {
     max-width: 450px;
   }
   .hero-copy > p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
     line-height: 1.95;
   }
   .hero-actions .MuiButton-root {
     padding: 12px 17px;
-    font-size: 0.8125rem;
+    font-size: var(--text-button);
   }
   .hero-actions > a + a {
     margin-left: 19px;
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
   .hero-footnote {
     margin-top: 27px;
-    font-size: 0.6875rem;
+    font-size: var(--text-caption);
   }
   .hero-visual {
     padding: 8px 5px 14px 8px;
@@ -800,10 +800,10 @@ h3 {
     border-radius: 12px;
   }
   .photo-note small {
-    font-size: 0.6875rem;
+    font-size: var(--text-caption);
   }
   .photo-caption {
-    font-size: 0.6875rem;
+    font-size: var(--text-caption);
     padding-top: 16px;
   }
   h2 {
@@ -817,7 +817,7 @@ h3 {
     font-size: 1.25rem;
   }
   .service-card p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .post-image-link {
     height: 235px;

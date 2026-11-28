@@ -6,7 +6,9 @@
   "originalLogo": "/media/brand/thutanyana-logo-original.jpg",
   "colors": {
     "accent": "#F27534",
-    "accent-ink": "#08779f",
+    "accent-ink": "#173447",
+    "action": "#075b7c",
+    "action-hover": "#06465f",
     "ink": "#102f42",
     "muted": "#173447",
     "wordmark": "#c84811",
@@ -25,6 +27,7 @@
     "brand-gradient": "linear-gradient(152deg, #F27534 0%, #ff9145 30%, #ffb879 72%, #ffd8b4 100%)",
     "hero-gradient": "linear-gradient(116deg, #F27534 0%, #ff8f46 58%, #ffb171 100%)",
     "header-gradient": "linear-gradient(110deg, #fff6eb 0%, #ffd4b0 64%, #ffb47b 100%)",
+    "admin-gradient": "linear-gradient(135deg, #fff8ef 0%, #ffe6d0 70%, #ffd3ad 100%)",
     "dropdown-gradient": "linear-gradient(150deg, #fffdf9 0%, #fff4e8 100%)"
   }
 }

@@ -2,7 +2,7 @@ import { createTheme } from '@mui/material/styles';
 import type { Shadows } from '@mui/material/styles/shadows';
 import type { Locale } from '../types';
 import product from '../../../shared/config/product.json';
-import { fontFamilies, typographyMetrics, myanmarTypeVariables } from './typography';
+import { fontFamilies, readingSizes, typographyMetrics, myanmarTypeVariables } from './typography';
 
 export const brandOrange = product.colors.accent;
 export function createSiteTheme(locale: Locale) {
@@ -12,10 +12,10 @@ export function createSiteTheme(locale: Locale) {
     palette: {
       mode: 'light',
       primary: {
-        main: brandOrange,
-        light: '#ffb58c',
-        dark: '#b54413',
-        contrastText: product.colors.ink,
+        main: product.colors.action,
+        light: product.colors['soft-blue'],
+        dark: product.colors['action-hover'],
+        contrastText: '#ffffff',
       },
       secondary: { main: product.colors['blue'], contrastText: '#ffffff' },
       background: { default: product.colors['page'], paper: product.colors['card'] },
@@ -49,8 +49,13 @@ export function createSiteTheme(locale: Locale) {
         lineHeight: metrics.h3Leading,
       },
       button: { fontWeight: metrics.buttonWeight, textTransform: 'none', letterSpacing: 0 },
-      body1: { fontWeight: metrics.bodyWeight, lineHeight: metrics.bodyLeading },
+      body1: {
+        fontSize: readingSizes.body,
+        fontWeight: metrics.bodyWeight,
+        lineHeight: metrics.bodyLeading,
+      },
       body2: {
+        fontSize: readingSizes.body,
         fontWeight: metrics.bodyWeight,
         lineHeight: locale === 'my' ? metrics.bodyLeading : 1.75,
       },
@@ -70,6 +75,9 @@ export function createSiteTheme(locale: Locale) {
             '--shadow': '0 18px 50px rgba(25,114,153,.1)',
             '--font-body': fontFamilies[locale],
             '--body-weight': metrics.bodyWeight,
+            ...Object.fromEntries(
+              Object.entries(readingSizes).map(([key, value]) => [`--text-${key}`, value]),
+            ),
           },
           body: { overflowX: 'hidden' },
           '*': { boxSizing: 'border-box' },
@@ -82,19 +90,24 @@ export function createSiteTheme(locale: Locale) {
           root: {
             borderRadius: 12,
             padding: '12px 24px',
-            fontSize: '.9375rem',
+            fontSize: readingSizes.button,
             minHeight: 46,
             ...(locale === 'my' && { lineHeight: 1.9, fontWeight: metrics.buttonWeight }),
             transition: 'transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease',
             '&:hover': { transform: 'translateY(-2px)' },
             '&:active': { transform: 'translateY(0)' },
+            '&.Mui-focusVisible': { outline: `3px solid ${product.colors.ink}`, outlineOffset: 3 },
           },
           contained: {
-            boxShadow: '0 7px 18px rgba(242,117,52,.16)',
+            boxShadow: '0 7px 18px rgba(7,91,124,.2)',
             '&:hover': {
-              backgroundColor: '#ff985f',
-              boxShadow: '0 10px 24px rgba(242,117,52,.24)',
+              boxShadow: '0 10px 24px rgba(7,91,124,.24)',
             },
+          },
+          containedPrimary: {
+            backgroundColor: product.colors.action,
+            color: '#ffffff',
+            '&:hover': { backgroundColor: product.colors['action-hover'] },
           },
           containedSecondary: {
             backgroundColor: product.colors['blue'],
@@ -103,11 +116,15 @@ export function createSiteTheme(locale: Locale) {
             '&:hover': { backgroundColor: '#066d97', boxShadow: '0 11px 26px rgba(8,127,174,.26)' },
           },
           outlined: {
-            borderColor: '#b1d8e4',
-            color: '#08779f',
-            '&:hover': { borderColor: brandOrange, backgroundColor: 'rgba(242,117,52,.07)' },
+            backgroundColor: product.colors.card,
+            borderColor: product.colors.action,
+            color: product.colors.action,
+            '&:hover': {
+              borderColor: product.colors['action-hover'],
+              backgroundColor: product.colors['soft-blue'],
+            },
           },
-          text: { color: '#08779f' },
+          text: { color: product.colors.ink, fontWeight: 750 },
         },
       },
       MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
@@ -141,13 +158,35 @@ export function createSiteTheme(locale: Locale) {
       },
       MuiTextField: { defaultProps: { variant: 'outlined', fullWidth: true } },
       MuiInputLabel: {
-        styleOverrides: { root: locale === 'my' ? { lineHeight: 1.8, letterSpacing: 0 } : {} },
+        styleOverrides: {
+          root: {
+            color: product.colors.muted,
+            fontWeight: 600,
+            ...(locale === 'my' ? { lineHeight: 1.8, letterSpacing: 0 } : {}),
+          },
+          outlined: {
+            '&.MuiInputLabel-shrink': { transform: 'translate(14px, -10px) scale(0.875)' },
+          },
+        },
+      },
+      MuiFormHelperText: {
+        styleOverrides: {
+          root: { fontSize: readingSizes.caption, fontWeight: 500, lineHeight: 1.8 },
+        },
       },
       MuiOutlinedInput: {
         styleOverrides: {
-          root: { fontSize: '1rem', borderRadius: 12 },
-          input: { padding: '15px' },
-          notchedOutline: { borderColor: '#bdd8e3' },
+          root: {
+            fontSize: readingSizes.body,
+            fontWeight: 500,
+            borderRadius: 12,
+            backgroundColor: product.colors.card,
+          },
+          input: { padding: '15px', '&::placeholder': { color: product.colors.muted, opacity: 1 } },
+          notchedOutline: {
+            borderColor: '#7b9aa7',
+            '& legend': { fontSize: '0.875em', fontWeight: 600 },
+          },
         },
       },
       MuiIconButton: {
@@ -161,7 +200,11 @@ export function createSiteTheme(locale: Locale) {
       },
       MuiChip: {
         styleOverrides: {
-          root: { fontWeight: locale === 'my' ? 600 : 650, borderRadius: 7 },
+          root: {
+            fontSize: readingSizes.caption,
+            fontWeight: locale === 'my' ? 600 : 650,
+            borderRadius: 7,
+          },
           colorPrimary: {
             backgroundColor: '#ffeadb',
             color: '#a44921',
@@ -170,11 +213,21 @@ export function createSiteTheme(locale: Locale) {
       },
       MuiTab: {
         styleOverrides: {
-          root: { fontWeight: locale === 'my' ? 600 : 650, '&.Mui-selected': { color: '#08779f' } },
+          root: {
+            fontSize: readingSizes.label,
+            fontWeight: locale === 'my' ? 600 : 650,
+            '&.Mui-selected': { color: product.colors.action },
+          },
         },
       },
-      MuiTooltip: { styleOverrides: { tooltip: { backgroundColor: '#187da0', fontSize: 13 } } },
-      MuiTableCell: { styleOverrides: { root: { fontSize: '.9375rem' } } },
+      MuiTooltip: {
+        styleOverrides: {
+          tooltip: { backgroundColor: product.colors.action, fontSize: readingSizes.caption },
+        },
+      },
+      MuiTableCell: {
+        styleOverrides: { root: { fontSize: readingSizes.body }, head: { fontWeight: 700 } },
+      },
     },
   });
 }

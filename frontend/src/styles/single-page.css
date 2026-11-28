@@ -1,9 +1,11 @@
 /* Orange gradient canvas, with blue and cyan taken from the original quill mark. */
 body,
 .public-site,
-.admin-shell,
 .login-page {
   background: var(--brand-gradient);
+}
+.admin-shell {
+  background: var(--admin-gradient);
 }
 .public-site {
   min-height: 100vh;
@@ -41,7 +43,7 @@ body,
   color: var(--ink);
 }
 .public-site .hero-eyebrow {
-  color: #075e81;
+  color: var(--ink);
 }
 .public-site .hero-eyebrow > span,
 .public-site .mini-line {
@@ -118,7 +120,7 @@ body,
   background: var(--card);
 }
 .public-site .cta-section {
-  background: linear-gradient(115deg, #087fae, #0db1c9);
+  background: linear-gradient(115deg, var(--action), var(--action-hover));
   color: #ffffff;
 }
 .public-site .cta-section .overline,
@@ -174,7 +176,7 @@ body,
   align-items: center;
   justify-content: space-between;
   color: var(--accent-ink);
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
   font-weight: 700;
   padding: 21px 0;
   cursor: pointer;
@@ -274,7 +276,7 @@ body,
 .portrait-caption {
   display: block;
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--text-caption);
   font-weight: 650;
   letter-spacing: 0.16em;
   margin-top: 15px;
@@ -286,7 +288,7 @@ body,
   background: var(--soft-blue);
   padding: 5px 12px;
   border-radius: 7px;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   line-height: 1.7;
   font-weight: 700;
 }
@@ -334,7 +336,7 @@ body,
   background: var(--soft-blue);
   border-radius: 10px;
   border-left: 2px solid #00bfd6;
-  font-size: 0.875rem;
+  font-size: var(--text-body);
   line-height: 1.85;
 }
 
@@ -347,7 +349,7 @@ body,
   min-width: 88px;
   min-height: 44px;
   padding: 8px 10px;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   font-weight: 700;
   box-shadow: none;
 }
@@ -384,7 +386,7 @@ body,
   border: 1px solid var(--line);
   border-radius: 6px;
   font-family: 'Manrope Variable', sans-serif;
-  font-size: 0.625rem;
+  font-size: var(--text-caption);
   font-weight: 750;
   margin-right: 9px;
 }
@@ -393,7 +395,7 @@ body,
 }
 .language-menu .MuiTypography-root {
   font-weight: 600;
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
 }
 .language-check {
   color: #00a6be;
@@ -466,7 +468,7 @@ body,
     min-width: 64px;
     min-height: 44px;
     padding: 7px 8px;
-    font-size: 0.75rem;
+    font-size: var(--text-label);
     border-radius: 10px;
   }
   .language-trigger .MuiButton-startIcon {
@@ -492,7 +494,7 @@ body,
     font-size: 1.8rem;
   }
   .team-heading p {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .director-profile {
     grid-template-columns: 1fr;
@@ -510,7 +512,7 @@ body,
   .portrait-caption {
     text-align: left;
     padding-left: 5px;
-    font-size: 0.625rem;
+    font-size: var(--text-caption);
     margin-top: 12px;
   }
   .consultancy-team {
@@ -548,7 +550,7 @@ body,
     min-width: 55px;
     padding-left: 6px;
     padding-right: 6px;
-    font-size: 0.6875rem;
+    font-size: var(--text-label);
   }
   .language-trigger .MuiButton-endIcon {
     margin-left: 1px;

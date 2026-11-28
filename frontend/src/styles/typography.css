@@ -52,19 +52,19 @@ p:lang(my),
 }
 .overline:lang(my),
 .hero-eyebrow:lang(my) {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   font-weight: 600;
   line-height: 2;
 }
 .navigation-row > a:lang(my),
 .navigation-row > .navigation-label:lang(my) {
-  font-size: 0.8125rem;
+  font-size: var(--text-label);
   font-weight: 600;
   line-height: 1.9;
 }
 .mobile-nav .navigation-row > a:lang(my),
 .mobile-nav .navigation-label:lang(my) {
-  font-size: 0.9375rem;
+  font-size: var(--text-label);
 }
 .dropdown-paper .MuiMenuItem-root:lang(my) {
   font-weight: 600;
@@ -110,7 +110,7 @@ h3:lang(zh) {
     margin-bottom: 22px;
   }
   .hero-actions .MuiButton-root:lang(my) {
-    font-size: 0.875rem;
+    font-size: var(--text-button);
   }
   .hero-actions:lang(my) {
     align-items: flex-start;
@@ -118,11 +118,11 @@ h3:lang(zh) {
   }
   .hero-actions:lang(my) > a + a {
     margin: 16px 0 0;
-    font-size: 0.8125rem;
+    font-size: var(--text-label);
     line-height: 2;
   }
   .utility-bar:lang(my) {
-    font-size: 0.6875rem;
+    font-size: var(--text-caption);
     line-height: 2;
   }
   .admin-shell h1:lang(my),
