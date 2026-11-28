@@ -43,3 +43,7 @@ After reviewing updated source data, run `npm run db:seed` to import new WordPre
 ## Languages
 
 English, Myanmar and Simplified Chinese are available for navigation, the homepage, public forms and admin interface. Historical content remains in its original language to preserve the supplied wording. The post editor can add a complete localized title, excerpt and body for each language. A localized article is selected only when both its title and body are present; otherwise the original is shown with a notice. Historical page translations are not fabricated.
+
+## Single-page revision
+
+The core Home, About, Services, Resources and Contact URLs now redirect to matching root-page anchors. About presents the original three director biographies and the company story; services open their source content in dialogs. The complete source pages remain accessible at `/pages/:slug`. The resource archive is available at `/resources/library`, and individual article sharing URLs are unchanged.

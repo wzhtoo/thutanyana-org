@@ -41,4 +41,8 @@ flowchart LR
 
 ## Current identity and motion
 
-The shared design system uses orange `#F27534`, warm light surfaces and a plum dark theme. MUI tokens live in `frontend/src/theme/theme.ts`; layout and visual refinements live in `styles/brand.css`. The brand component renders the original symbol and two editable text elements. Fonts are served locally from Fontsource packages. Scroll reveals are progressive enhancement with IntersectionObserver and respect reduced-motion preferences. Development API traffic binds to loopback, and the default frontend port is 5188.
+The shared design system uses a `#F27534` gradient canvas with the logo's blue/cyan accents and blue dark surfaces. MUI tokens live in `frontend/src/theme/theme.ts`; base branding lives in `styles/brand.css` and the current single-page layout/colours live in `styles/single-page.css`. The brand component renders the original symbol and two editable text elements. Fonts are served locally from Fontsource packages. Scroll reveals are progressive enhancement with IntersectionObserver and respect reduced-motion preferences. Development API traffic binds to loopback, and the default frontend port is 5188.
+
+## Single-page public navigation
+
+The five primary sections live on the root page and are addressed by hash. SectionLink handles repeated selection of the current anchor; useSectionNavigation handles offsets, active sections and legacy route changes. Service details use a dialog. Resources and Contact expose embedded variants. About extracts the original three biographies from the preserved WordPress snapshot. Articles retain their own routes and metadata; original informational pages remain accessible through `/pages/:slug`. Current gradient and layout refinements are in `styles/single-page.css`.

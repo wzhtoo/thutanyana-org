@@ -2,7 +2,7 @@
 
 နောက် Codex session မှာ ဤ repository ကိုဖွင့်ပြီး အောက်ပါစာသားကို အသုံးပြုနိုင်ပါသည်။
 
-> Read document/PROJECT_HISTORY.md, document/ARCHITECTURE.md, document/WORKFLOW.md and document/DEPLOYMENT.md. Inspect git status and the current implementation before editing. Continue the existing React/TypeScript + MUI frontend and Express/Prisma backend. Preserve the original WordPress content and the supplied logo. Use Vercel for frontend, Render for backend and Neon PostgreSQL. Do not introduce black backgrounds, borders, overlays or shadows. Keep the orange #F27534 brand accent and warm plum dark theme, three interface languages, left mobile hamburger and iPhone 7/iOS 12.5+ fallbacks. Run appropriate checks and update project history with the result. Do not create a file named AGENTS.md.
+> Read document/PROJECT_HISTORY.md, document/ARCHITECTURE.md, document/WORKFLOW.md and document/DEPLOYMENT.md. Inspect git status and the current implementation before editing. Continue the existing React/TypeScript + MUI frontend and Express/Prisma backend. Preserve the original WordPress content and the supplied logo. Use Vercel for frontend, Render for backend and Neon PostgreSQL. Do not introduce black backgrounds, borders, overlays or shadows. Keep the #F27534 gradient canvas with logo blue/cyan accents, single-page section navigation, three interface languages, left mobile hamburger and iPhone 7/iOS 12.5+ fallbacks. Run appropriate checks and update project history with the result. Do not create a file named AGENTS.md.
 
 ## ပထမဦးဆုံးစစ်ရန်
 
@@ -22,7 +22,7 @@
 
 ## ပြောင်းလဲရာတွင်ထိန်းသိမ်းရန်
 
-- Theme colours: shared orange `#F27534`; light background `#fffaf7`; warm dark background `#40323a`, card `#503e45`. Use the separate symbol, name and tagline in Brand.tsx.
+- Theme colours: orange `#F27534` gradient with logo blue `#087fae` and cyan `#00bfd6`; dark card `#25566e`. Current tokens and section layouts are in styles/single-page.css and theme/theme.ts. Keep five root section IDs and the separate symbol, name and tagline.
 - Avoid flex gap, aspect-ratio, dynamic viewport units, CSS colour mixing and required backdrop-filter. Use existing grid/flex fallbacks and 16px form text.
 - Do not add a production auth bypass or default password. Admin writes must stay authenticated.
 - New posts should use Markdown; WordPress HTML must continue to pass through DOMPurify.

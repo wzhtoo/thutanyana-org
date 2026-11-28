@@ -1,0 +1,689 @@
+/* Orange gradient canvas, with blue and cyan taken from the original quill mark. */
+:root {
+  --accent-ink: #08779f;
+  --ink: #1d4358;
+  --muted: #466576;
+  --page: #fff7ef;
+  --card: #fffdf9;
+  --surface: #fff0e0;
+  --soft: #ffeadb;
+  --soft-blue: #e3f5fa;
+  --line: #d5e8ee;
+  --shadow: 0 18px 50px rgba(25, 114, 153, 0.1);
+  --brand-gradient: linear-gradient(152deg, #f27534 0%, #ffab73 25%, #ffe9cd 62%, #dff6fa 100%);
+}
+:root[data-theme='warm-dark'] {
+  --accent-ink: #80dceb;
+  --ink: #edf9ff;
+  --muted: #bfdbe5;
+  --page: #254f65;
+  --card: #25566e;
+  --surface: #2d6077;
+  --soft: #72543f;
+  --soft-blue: #326d85;
+  --line: #4b7b91;
+  --shadow: 0 18px 50px rgba(27, 105, 139, 0.15);
+  --brand-gradient: linear-gradient(145deg, #f27534 0%, #bd704b 18%, #3c7188 53%, #22536c 100%);
+}
+body,
+.public-site,
+.admin-shell,
+.login-page {
+  background: var(--brand-gradient);
+}
+.public-site {
+  min-height: 100vh;
+}
+.public-site .section {
+  background: transparent;
+}
+.public-site section[id] {
+  scroll-margin-top: 120px;
+}
+.utility-bar {
+  background: #187c9e;
+  color: #f1fcff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.site-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: var(--card);
+  box-shadow: 0 8px 26px rgba(25, 114, 153, 0.06);
+}
+.header-inner {
+  height: 92px;
+}
+.public-site .desktop-nav a {
+  padding: 11px 13px;
+  margin: 0 2px;
+  border: 0;
+  border-bottom: 0 !important;
+  border-radius: 11px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--ink);
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+.public-site .desktop-nav a.active,
+.public-site .desktop-nav a:hover {
+  color: var(--accent-ink);
+  background: var(--soft-blue);
+  border: 0;
+}
+.public-site .desktop-nav a:after {
+  display: none;
+}
+.public-site a:focus {
+  outline: none;
+}
+.public-site a:focus-visible,
+:root[data-keyboard='true'] .public-site a:focus {
+  outline: 2px solid #00bfd6;
+  outline-offset: 3px;
+}
+.public-site .desktop-nav a:focus-visible {
+  border-radius: 11px;
+}
+.drawer-heading .brand-tagline {
+  max-width: 150px;
+}
+
+/* A full orange hero, with legible navy copy and the logo's blue as the action colour. */
+.public-site .hero {
+  background: linear-gradient(116deg, #f27534 0%, #ffab72 57%, #ffd6a0 100%);
+  color: #153347;
+}
+.public-site .hero:before {
+  background: rgba(255, 255, 255, 0.24);
+  opacity: 1;
+}
+.public-site .hero h1 {
+  color: #153347;
+}
+.public-site .hero-copy > p,
+.public-site .hero-footnote,
+.public-site .photo-caption {
+  color: #153347;
+}
+.public-site .hero-eyebrow {
+  color: #075e81;
+}
+.public-site .hero-eyebrow > span,
+.public-site .mini-line {
+  background: #087fae;
+}
+.public-site .hero-actions .MuiButton-containedSecondary {
+  background: #087fae;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(8, 127, 174, 0.2);
+}
+.public-site .hero-actions .MuiButton-containedSecondary:hover {
+  background: #066d97;
+}
+.public-site .hero-actions > a + a {
+  color: #153347;
+  border-color: rgba(21, 51, 71, 0.4);
+}
+.public-site .hero-visual:before {
+  border-color: #00bfd6;
+}
+.public-site .hero-visual:after {
+  background-image: radial-gradient(#087fae 1px, transparent 1px);
+}
+.public-site .photo-note {
+  border-left-color: #00bfd6;
+}
+.public-site .photo-note > svg {
+  color: #00a8c4;
+}
+.public-site .hero-photo {
+  box-shadow: 0 24px 54px rgba(25, 114, 153, 0.16);
+}
+.public-site .hero-photo img {
+  object-position: center;
+}
+.service-icon,
+.service-icon-1,
+.service-icon-2 {
+  color: var(--accent-ink);
+  background: var(--soft-blue);
+}
+:root[data-theme='warm-dark'] .service-icon-1,
+:root[data-theme='warm-dark'] .service-icon-2 {
+  color: #80dceb;
+  background: var(--soft-blue);
+}
+.service-detail-trigger {
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid #a8cfdf;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.service-detail-trigger:hover {
+  color: var(--accent-ink);
+  border-color: #00bfd6;
+}
+.service-dialog .MuiDialogTitle-root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  padding: 18px 23px;
+}
+.service-dialog .MuiDialogTitle-root > span {
+  padding-right: 18px;
+}
+.service-dialog .MuiDialogContent-root {
+  padding: 28px;
+}
+.resource-toolbar {
+  background: var(--card);
+  padding: 21px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.resource-toolbar .MuiOutlinedInput-root {
+  background: var(--card);
+}
+.public-site .cta-section {
+  background: linear-gradient(115deg, #087fae, #0db1c9);
+  color: #ffffff;
+}
+.public-site .cta-section .overline,
+.public-site .cta-section p {
+  color: #e5faff;
+}
+.public-site .cta-section .MuiButton-root {
+  background: #f27534;
+  color: #153347;
+}
+.public-site .cta-section .MuiButton-root:hover {
+  background: #ffad7e;
+}
+.public-site .contact-grid {
+  gap: 38px;
+  align-items: start;
+}
+.public-site .contact-info {
+  background: var(--card);
+  padding: 34px 29px 9px;
+  border-radius: 23px;
+  border: 1px solid var(--line);
+}
+.public-site .site-footer {
+  border-top: 1px solid var(--line);
+}
+.article-content {
+  background: var(--card);
+  border-radius: 22px;
+  margin-top: 35px;
+  margin-bottom: 45px;
+  padding-left: 30px !important;
+  padding-right: 30px !important;
+}
+.content-page {
+  background: var(--card);
+  border-radius: 22px;
+  margin-top: 35px;
+  margin-bottom: 45px;
+}
+
+/* Each director has a portrait on the left and the complete original biography on the right. */
+.company-story {
+  margin-top: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0 30px;
+}
+.company-story summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent-ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  padding: 21px 0;
+  cursor: pointer;
+}
+.company-story summary::-webkit-details-marker {
+  display: none;
+}
+.company-story summary:after {
+  content: '+';
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: 23px;
+  font-weight: 500;
+  margin-left: 20px;
+}
+.company-story[open] summary:after {
+  content: '−';
+}
+.company-story > div {
+  padding: 12px 0 27px;
+  border-top: 1px solid var(--line);
+}
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 58px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 38px;
+}
+.about-intro h2 {
+  font-size: 2.2rem;
+  max-width: 380px;
+  margin: 0;
+}
+.about-intro p {
+  line-height: 1.95;
+  margin-bottom: 14px;
+}
+.about-intro p:last-child {
+  margin: 0;
+}
+.team-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 56px auto 30px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px 30px;
+}
+.team-heading .overline {
+  margin-bottom: 10px;
+}
+.team-heading h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+.team-heading p {
+  margin: 0;
+}
+.director-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+.director-profile {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 44px;
+  padding: 34px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  align-items: start;
+}
+.director-portrait {
+  min-width: 0;
+}
+.portrait-frame {
+  padding: 9px;
+  border: 1px solid #b8e7ef;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #e6fbfd, #b6ecf2);
+}
+.portrait-frame img {
+  width: 100%;
+  height: 270px;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 13px;
+}
+.portrait-caption {
+  display: block;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  margin-top: 15px;
+  text-align: center;
+}
+.director-role {
+  display: inline-block;
+  color: var(--accent-ink);
+  background: var(--soft-blue);
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  font-weight: 700;
+}
+.director-biography {
+  min-width: 0;
+}
+.director-biography h3 {
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+  margin: 14px 0 18px;
+}
+.director-biography .prose p {
+  font-size: 1rem;
+  line-height: 1.95;
+  margin: 0;
+}
+.consultancy-team {
+  display: grid;
+  grid-template-columns: 0.8fr 1.7fr;
+  gap: 30px;
+  padding: 32px 36px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  margin-top: 30px;
+}
+.consultancy-team h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0;
+}
+.consultancy-team .prose ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.consultancy-team .prose li {
+  margin: 0;
+  padding: 13px 15px;
+  background: var(--soft-blue);
+  border-radius: 10px;
+  border-left: 2px solid #00bfd6;
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+
+/* A real menu, replacing the unstyled native select on both public and admin screens. */
+.preference-controls .language-trigger {
+  color: var(--ink);
+  background: var(--soft-blue);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  box-shadow: none;
+}
+.preference-controls .language-trigger:hover {
+  background: var(--soft-blue);
+  border-color: #00bfd6;
+  transform: none;
+}
+.language-trigger .MuiButton-startIcon {
+  margin-left: 0;
+  margin-right: 7px;
+}
+.language-trigger .MuiButton-endIcon {
+  margin-right: 0;
+  margin-left: 6px;
+}
+.language-trigger .MuiButton-startIcon > svg {
+  font-size: 18px;
+}
+.language-chevron {
+  font-size: 18px !important;
+  transition: transform 180ms ease;
+}
+.language-chevron.is-open {
+  transform: rotate(180deg);
+}
+.language-menu.MuiPaper-root {
+  min-width: 218px;
+  margin-top: 9px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 15px 40px rgba(25, 114, 153, 0.17);
+}
+.language-menu .MuiList-root {
+  padding: 0;
+}
+.language-menu .language-option {
+  min-height: 53px;
+  border-radius: 11px;
+  padding: 10px 12px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.language-menu .language-option:last-child {
+  margin-bottom: 0;
+}
+.language-menu .language-option.Mui-selected,
+.language-menu .language-option.Mui-selected:hover {
+  color: var(--accent-ink);
+  background: var(--soft-blue);
+}
+.language-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 30px;
+  background: var(--soft-blue);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: 0.625rem;
+  font-weight: 750;
+  margin-right: 12px;
+}
+.language-menu .MuiListItemText-root {
+  margin: 0;
+}
+.language-menu .MuiTypography-root {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.language-check {
+  color: #00a6be;
+  font-size: 20px !important;
+  margin-left: 17px;
+}
+
+.admin-welcome {
+  background: linear-gradient(115deg, #f27534, #ffad75);
+  color: #153347;
+}
+.admin-welcome p,
+.admin-welcome .overline {
+  color: #153347;
+}
+.admin-welcome .MuiButton-root {
+  color: #08779f;
+}
+.admin-sidebar nav > a.active,
+.admin-mobile-sidebar nav > a.active {
+  background: var(--soft-blue);
+  color: var(--accent-ink);
+  box-shadow: inset 3px 0 0 #00bfd6;
+}
+.metric-icon,
+.metric-icon.orange,
+.metric-icon.teal {
+  color: var(--accent-ink);
+  background: var(--soft-blue);
+}
+:root[data-theme='warm-dark'] .metric-icon.orange,
+:root[data-theme='warm-dark'] .metric-icon.teal {
+  color: #80dceb;
+  background: var(--soft-blue);
+}
+.login-page {
+  background-image: var(--brand-gradient);
+}
+
+@media (max-width: 1199px) {
+  .public-site .desktop-nav a {
+    margin: 0 1px;
+    padding: 10px 9px;
+    font-size: 0.8125rem;
+  }
+  .director-profile {
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 33px;
+    padding: 30px;
+  }
+  .about-intro {
+    gap: 40px;
+  }
+}
+@media (max-width: 959px) {
+  .header-inner {
+    height: 86px;
+  }
+  .director-profile {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 27px;
+    padding: 26px;
+  }
+  .portrait-frame img {
+    height: 235px;
+  }
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 30px;
+  }
+  .about-intro h2 {
+    max-width: 600px;
+  }
+  .consultancy-team {
+    grid-template-columns: 1fr;
+    gap: 23px;
+    padding: 29px;
+  }
+  .public-site .contact-grid {
+    gap: 25px;
+  }
+}
+@media (max-width: 699px) {
+  .header-inner {
+    height: 80px;
+  }
+  .preference-controls .language-trigger {
+    min-width: 64px;
+    min-height: 44px;
+    padding: 7px 8px;
+    font-size: 0.75rem;
+    border-radius: 10px;
+  }
+  .language-trigger .MuiButton-startIcon {
+    display: none;
+  }
+  .language-trigger .MuiButton-endIcon {
+    margin-left: 3px;
+  }
+  .language-menu.MuiPaper-root {
+    min-width: 208px;
+  }
+  .about-intro {
+    padding: 27px 23px;
+    border-radius: 20px;
+  }
+  .about-intro h2 {
+    font-size: 1.85rem;
+  }
+  .team-heading {
+    padding: 24px 20px;
+    border-radius: 20px;
+    margin-top: 33px;
+    margin-bottom: 23px;
+  }
+  .team-heading h2 {
+    font-size: 1.8rem;
+  }
+  .team-heading p {
+    font-size: 0.9375rem;
+  }
+  .director-profile {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 25px 22px;
+    border-radius: 21px;
+  }
+  .director-portrait {
+    max-width: 195px;
+  }
+  .portrait-frame img {
+    height: 215px;
+  }
+  .director-biography h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+  .portrait-caption {
+    text-align: left;
+    padding-left: 5px;
+    font-size: 0.625rem;
+    margin-top: 12px;
+  }
+  .consultancy-team {
+    padding: 27px 23px;
+    border-radius: 21px;
+  }
+  .consultancy-team .prose ul {
+    grid-template-columns: 1fr;
+  }
+  .public-site .contact-info {
+    padding: 28px 23px 4px;
+  }
+  .resource-toolbar {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .service-dialog .MuiDialogTitle-root {
+    font-size: 1.1rem;
+    padding: 15px 18px;
+  }
+  .service-dialog .MuiDialogContent-root {
+    padding: 23px 19px;
+  }
+  .article-content {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    border-radius: 0;
+  }
+  .content-page {
+    border-radius: 0;
+  }
+}
+@media (max-width: 374px) {
+  .preference-controls .language-trigger {
+    min-width: 55px;
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 0.6875rem;
+  }
+  .language-trigger .MuiButton-endIcon {
+    margin-left: 1px;
+  }
+  .language-chevron {
+    font-size: 16px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .language-chevron {
+    transition: none;
+  }
+}

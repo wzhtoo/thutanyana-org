@@ -1,5 +1,10 @@
 import type { Locale } from '../types';
 const en = {
+  teamLabel: 'OUR PEOPLE',
+  teamTitle: 'People behind the research.',
+  teamIntro: 'Meet the three research directors of Thuta Nyana.',
+  researchDirector: 'Research Director',
+  consultancyTeam: 'Our consultancy team',
   home: 'Home',
   about: 'About us',
   services: 'Our services',
@@ -64,7 +69,7 @@ const en = {
   rights: 'Thuta Nyana Co., Ltd. All rights reserved.',
   admin: 'Admin panel',
   light: 'Use light theme',
-  dark: 'Use warm dark theme',
+  dark: 'Use dark theme',
   menu: 'Open navigation',
   close: 'Close',
   language: 'Language',
@@ -161,6 +166,11 @@ const en = {
     'Optional: add complete translations. Readers see the original until a translation is available.',
 };
 const my: Record<keyof typeof en, string> = {
+  teamLabel: 'ကျွန်ုပ်တို့၏အဖွဲ့',
+  teamTitle: 'သုတေသနကို ဦးဆောင်သူများ',
+  teamIntro: 'သုတဉာဏ၏ သုတေသနဒါရိုက်တာ သုံးဦးနှင့် မိတ်ဆက်ပေးပါသည်။',
+  researchDirector: 'သုတေသနဒါရိုက်တာ',
+  consultancyTeam: 'အကြံပေးအဖွဲ့',
   home: 'ပင်မစာမျက်နှာ',
   about: 'ကျွန်ုပ်တို့အကြောင်း',
   services: 'ဝန်ဆောင်မှုများ',
@@ -219,7 +229,7 @@ const my: Record<keyof typeof en, string> = {
   rights: 'သုတဉာဏ ကုမ္ပဏီလီမိတက်။ မူပိုင်ခွင့်များ ရယူထားသည်။',
   admin: 'စီမံခန့်ခွဲရေး',
   light: 'အလင်းအပြင်အဆင် သုံးရန်',
-  dark: 'ညိုနွေးရောင်အပြင်အဆင် သုံးရန်',
+  dark: 'အမှောင်အပြင်အဆင် သုံးရန်',
   menu: 'လမ်းညွှန်မီနူး ဖွင့်ရန်',
   close: 'ပိတ်ရန်',
   language: 'ဘာသာစကား',
@@ -313,6 +323,11 @@ const my: Record<keyof typeof en, string> = {
   optionalTranslations: 'ဘာသာပြန်အပြည့်အစုံကို ထည့်နိုင်ပါသည်။ မရှိသေးလျှင် မူရင်းကို ဖော်ပြပါမည်။',
 };
 const zh: Record<keyof typeof en, string> = {
+  teamLabel: '我们的团队',
+  teamTitle: '研究背后的专业团队。',
+  teamIntro: '认识 Thuta Nyana 的三位研究总监。',
+  researchDirector: '研究总监',
+  consultancyTeam: '我们的咨询团队',
   home: '首页',
   about: '关于我们',
   services: '我们的服务',
@@ -371,7 +386,7 @@ const zh: Record<keyof typeof en, string> = {
   rights: 'Thuta Nyana Co., Ltd. 版权所有。',
   admin: '管理后台',
   light: '使用浅色主题',
-  dark: '使用暖色深色主题',
+  dark: '使用深色主题',
   menu: '打开导航',
   close: '关闭',
   language: '语言',

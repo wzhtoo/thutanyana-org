@@ -67,3 +67,22 @@ The requested subject for this delivery is exactly `initial commit`. No AGENTS.m
 - TypeScript checks, the modern/legacy production build, three API workflows and the PostgreSQL integration workflow passed. `npm audit` reported zero vulnerabilities.
 - Website, `/admin`, the updated entry module, orange stylesheet and separate logo mark returned HTTP 200 from port 5188. Full browser visual inspection remains unavailable.
 - The frontend preview and local database remain running for the user. The API is not running because automatic startup was rejected; `.local/start-api.cmd` is provided for manual use.
+
+## 28 November 2026 — Single-page navigation and gradient canvas
+
+- The preview process was no longer listening. Restarted Vite as a hidden background process on loopback port 5188, with PID and logs in ignored `.local` files. Added `scripts/start-preview.cmd` for a user-controlled restart.
+- Converted the main website to one continuous Home, About, Services, Resources and Contact page. Primary desktop/mobile navigation uses section anchors with sticky-header offsets, active-section feedback and repeatable Home scrolling.
+- Existing core URLs redirect to their matching section. Individual resource articles keep their sharing URLs; the full library remains accessible at `/resources/library`. Original source pages remain in the archive.
+- About now shows each of the three original directors in a separate portrait-left/biography-right row. Mobile layouts stack those rows. Full biographies, consultancy team names and original company story are preserved.
+- Service details open in a dialog within the page. Resource search/filter and the contact form are embedded in the main page.
+- Replaced the native language select with an accessible, keyboard-operated MUI menu showing native language names and a selected-language check.
+- Removed navigation underlines. Mouse clicks no longer leave the previous large focus rectangle; keyboard users retain a visible focus indicator.
+- Applied a `#F27534` gradient background and coordinated blue/cyan from the supplied logo across the public and admin design system. No black surfaces were introduced.
+- Browser inspection was attempted, but the browser access host remained unavailable. Validation includes TypeScript/build checks, section-scroll calculations, original director data and local HTTP responses; full browser layout verification is not claimed.
+
+### Single-page verification
+
+- Full TypeScript checks and the modern/legacy frontend build passed. The existing three API workflow tests passed.
+- Checked all five section IDs, the Home scroll target, sticky-header offset, reduced-motion scroll mode and the three original director records with a local Node check.
+- Main preview and updated source assets returned HTTP 200. The hidden preview process remained listening on port 5188 throughout the final checks.
+- Core-page redirects and article/library route ordering are included in the Vercel configuration. The single-page source is documented for future Codex work.

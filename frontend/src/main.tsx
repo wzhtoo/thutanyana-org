@@ -11,6 +11,7 @@ import '@fontsource/noto-sans-myanmar/myanmar-700.css';
 import '@fontsource-variable/noto-sans-sc';
 import './styles/global.css';
 import './styles/brand.css';
+import './styles/single-page.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>

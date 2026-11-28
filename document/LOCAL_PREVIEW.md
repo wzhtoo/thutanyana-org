@@ -9,6 +9,8 @@ A local administrator was created on the user's request. Its password is stored 
 
 The frontend preview is running. The execution approval review rejected automatic backend startup with the generic reason `blocked by policy`, including after restricting development API binding to `127.0.0.1`. No authentication bypass was added.
 
+The latest public preview is a single continuous page. Its primary sections are `/#home`, `/#about`, `/#services`, `/#resources` and `/#contact`. Old core page URLs route to these sections. The frontend was restarted as a hidden background process, with its process ID and logs under ignored `.local` files.
+
 The user can review and manually run the ignored, machine-local `.local/start-api.cmd` from the repository root:
 
 ```powershell
@@ -24,3 +26,5 @@ npm.cmd run dev -w frontend
 ```
 
 Vite now defaults to port 5188. If that port is occupied it will report the next available port. Update `FRONTEND_URL` to that exact local origin when using a different port.
+
+You can also run `.\scripts\start-preview.cmd`. Keep that terminal open. The frontend can display the imported public content while the API is offline; admin access and contact submission require the API launcher above.

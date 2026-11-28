@@ -1,16 +1,23 @@
-import { Link } from 'react-router-dom';
-import { Button, Container } from '@mui/material';
+import { useState } from 'react';
+import { Button, Container, Dialog, DialogTitle, DialogContent, IconButton } from '@mui/material';
+import CloseRounded from '@mui/icons-material/CloseRounded';
 import SchoolOutlined from '@mui/icons-material/SchoolOutlined';
 import QueryStatsOutlined from '@mui/icons-material/QueryStatsOutlined';
 import ForumOutlined from '@mui/icons-material/ForumOutlined';
 import AutoStoriesOutlined from '@mui/icons-material/AutoStoriesOutlined';
 import { usePreferences } from '../theme/Preferences';
-import { heroImage, workshopImage } from '../lib/content';
-import { usePosts } from '../hooks/usePosts';
-import { PostCard } from '../components/PostCard';
+import { content, heroImage, workshopImage } from '../lib/content';
+import { AboutSection } from '../components/AboutSection';
+import { SectionLink } from '../components/SectionLink';
+import { ContentBody } from '../components/ContentBody';
+import { ResourcesPage } from './ResourcesPage';
+import { ContactPage } from './ContactPage';
 export function HomePage() {
   const { t } = usePreferences();
-  const { posts } = usePosts();
+  const [service, setService] = useState<{ title: string; path: string } | null>(null);
+  const servicePage = service
+    ? content.pages.find((page) => page.slug === service.path.slice(1))
+    : undefined;
   const services = [
     {
       title: t('training'),
@@ -33,7 +40,7 @@ export function HomePage() {
   ];
   return (
     <>
-      <section className="hero">
+      <section id="home" className="hero" aria-labelledby="hero-heading">
         <Container maxWidth="lg">
           <div className="hero-grid">
             <div className="hero-copy">
@@ -41,13 +48,18 @@ export function HomePage() {
                 <span />
                 {t('heroLabel')}
               </span>
-              <h1>{t('heroTitle')}</h1>
+              <h1 id="hero-heading">{t('heroTitle')}</h1>
               <p>{t('heroBody')}</p>
               <div className="hero-actions">
-                <Button component={Link} to="/services" variant="contained" color="secondary">
+                <Button
+                  component={SectionLink}
+                  section="services"
+                  variant="contained"
+                  color="secondary"
+                >
                   {t('exploreServices')}
                 </Button>
-                <Link to="/about-us">{t('discoverStory')}</Link>
+                <SectionLink section="about">{t('discoverStory')}</SectionLink>
               </div>
               <div className="hero-footnote">
                 <span className="mini-line" />
@@ -81,24 +93,8 @@ export function HomePage() {
           </div>
         </Container>
       </section>
-      <section className="intro-section section">
-        <Container maxWidth="lg">
-          <div className="intro-grid" data-reveal>
-            <div>
-              <span className="overline">{t('introLabel')}</span>
-              <h2>{t('introTitle')}</h2>
-            </div>
-            <div className="intro-body">
-              <p>{t('introText')}</p>
-              <p>{t('introMore')}</p>
-              <Link to="/about-us" className="text-link">
-                {t('aboutLink')}
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
-      <section className="services-section section">
+      <AboutSection />
+      <section id="services" className="services-section section">
         <Container maxWidth="lg">
           <div className="section-heading">
             <span className="overline">{t('servicesLabel')}</span>
@@ -116,9 +112,13 @@ export function HomePage() {
                 <div className={`service-icon service-icon-${i}`}>{service.icon}</div>
                 <h3>{service.title}</h3>
                 <p>{service.body}</p>
-                <Link className="text-link" to={service.path}>
+                <button
+                  type="button"
+                  className="service-detail-trigger text-link"
+                  onClick={() => setService(service)}
+                >
                   {t('learnMore')}
-                </Link>
+                </button>
               </article>
             ))}
           </div>
@@ -142,32 +142,14 @@ export function HomePage() {
               <h2>{t('dreamTitle')}</h2>
               <p>{t('dreamBody')}</p>
               <blockquote>“{t('heroBody')}”</blockquote>
-              <Button component={Link} to="/activity" variant="outlined">
+              <Button component={SectionLink} section="services" variant="outlined">
                 {t('pathLink')}
               </Button>
             </div>
           </div>
         </Container>
       </section>
-      <section className="resources-section section">
-        <Container maxWidth="lg">
-          <div className="heading-row" data-reveal>
-            <div>
-              <span className="overline">{t('resourcesLabel')}</span>
-              <h2>{t('resourcesTitle')}</h2>
-              <p>{t('resourcesBody')}</p>
-            </div>
-            <Button component={Link} to="/resources" variant="outlined">
-              {t('viewAll')}
-            </Button>
-          </div>
-          <div className="posts-grid">
-            {posts.slice(0, 3).map((post) => (
-              <PostCard post={post} key={post.id} />
-            ))}
-          </div>
-        </Container>
-      </section>
+      <ResourcesPage embedded />
       <section className="cta-section">
         <Container maxWidth="lg">
           <div>
@@ -175,11 +157,30 @@ export function HomePage() {
             <h2>{t('ctaTitle')}</h2>
             <p>{t('ctaBody')}</p>
           </div>
-          <Button component={Link} to="/contact-us" variant="contained" color="secondary">
+          <Button component={SectionLink} section="contact" variant="contained" color="secondary">
             {t('contactAction')}
           </Button>
         </Container>
       </section>
+      <ContactPage embedded />
+      <Dialog
+        open={Boolean(service)}
+        onClose={() => setService(null)}
+        fullWidth
+        maxWidth="md"
+        aria-labelledby="service-dialog-title"
+        className="service-dialog"
+      >
+        <DialogTitle id="service-dialog-title">
+          <span>{service?.title}</span>
+          <IconButton aria-label={t('close')} onClick={() => setService(null)}>
+            <CloseRounded />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent dividers>
+          {servicePage && <ContentBody content={servicePage.content} />}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

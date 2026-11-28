@@ -16,7 +16,37 @@
   "redirects": [
     {
       "source": "/publications/",
-      "destination": "/resources",
+      "destination": "/#resources",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/#home",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/#resources",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/#resources",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/#contact",
       "permanent": true
     },
     {
@@ -69,6 +99,10 @@
     {
       "source": "/api/:path*",
       "destination": "/api/proxy?path=:path*"
+    },
+    {
+      "source": "/resources/library",
+      "destination": "/index.html"
     },
     {
       "source": "/resources/:slug",

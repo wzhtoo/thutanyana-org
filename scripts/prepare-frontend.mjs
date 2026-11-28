@@ -2,7 +2,21 @@ import { readFile, writeFile } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
 const content = JSON.parse(await readFile(new URL('shared/content/wordpress.json', root), 'utf8'));
 const config = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
-config.redirects = config.redirects.filter((x) => !x.destination.startsWith('/resources/'));
+const sections = {
+  '/home': 'home',
+  '/about-us': 'about',
+  '/services': 'services',
+  '/resources': 'resources',
+  '/news': 'resources',
+  '/contact-us': 'contact',
+};
+config.redirects = config.redirects.filter(
+  (x) => !x.destination.startsWith('/resources/') && !(x.source in sections),
+);
+for (const [source, section] of Object.entries(sections))
+  config.redirects.push({ source, destination: `/#${section}`, permanent: true });
+for (const redirect of config.redirects)
+  if (redirect.source === '/publications/') redirect.destination = '/#resources';
 for (const p of content.posts)
   config.redirects.push({
     source: `/${decodeURIComponent(p.slug)}`,
@@ -14,10 +28,7 @@ const origin = (process.env.SITE_URL || 'https://thutanyana.org').replace(/\/$/,
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const slugs = [
   '',
-  'about-us',
-  'services',
-  'resources',
-  'contact-us',
+  'resources/library',
   'credentials',
   'activity',
   'training',

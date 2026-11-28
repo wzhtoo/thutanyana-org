@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import {
   Button,
   Container,
@@ -16,25 +16,28 @@ import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import Facebook from '@mui/icons-material/Facebook';
 import { Brand } from '../components/Brand';
 import { PreferenceControls } from '../components/Controls';
+import { SectionLink } from '../components/SectionLink';
+import { useSectionNavigation } from '../hooks/useSectionNavigation';
+import type { SectionId } from '../lib/sections';
 import { usePreferences } from '../theme/Preferences';
 import type { TranslationKey } from '../i18n/translations';
-const navigation: { key: TranslationKey; path: string }[] = [
-  { key: 'home', path: '/' },
-  { key: 'about', path: '/about-us' },
-  { key: 'services', path: '/services' },
-  { key: 'resources', path: '/resources' },
-  { key: 'contact', path: '/contact-us' },
+const navigation: { key: TranslationKey; section: SectionId }[] = [
+  { key: 'home', section: 'home' },
+  { key: 'about', section: 'about' },
+  { key: 'services', section: 'services' },
+  { key: 'resources', section: 'resources' },
+  { key: 'contact', section: 'contact' },
 ];
 export function PublicLayout() {
   const { t } = usePreferences();
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const active = useSectionNavigation();
   useEffect(() => {
     setOpen(false);
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
   return (
-    <>
+    <div className="public-site">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -55,9 +58,16 @@ export function PublicLayout() {
           <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map((item) => (
-              <NavLink to={item.path} end={item.path === '/'} key={item.key}>
+              <SectionLink
+                section={item.section}
+                key={item.key}
+                className={location.pathname === '/' && active === item.section ? 'active' : ''}
+                aria-current={
+                  location.pathname === '/' && active === item.section ? 'location' : undefined
+                }
+              >
                 {t(item.key)}
-              </NavLink>
+              </SectionLink>
             ))}
           </nav>
           <PreferenceControls />
@@ -73,8 +83,19 @@ export function PublicLayout() {
           </div>
           <Divider />
           <List>
+            {navigation.map((item) => (
+              <ListItemButton
+                component={SectionLink}
+                section={item.section}
+                key={item.key}
+                selected={location.pathname === '/' && active === item.section}
+                onClick={() => setOpen(false)}
+              >
+                <ListItemText primary={t(item.key)} />
+              </ListItemButton>
+            ))}
+            <Divider sx={{ my: 1 }} />
             {[
-              ...navigation,
               { key: 'news' as TranslationKey, path: '/news' },
               { key: 'activity' as TranslationKey, path: '/activity' },
               { key: 'careers' as TranslationKey, path: '/carrier-opportunities' },
@@ -115,8 +136,8 @@ export function PublicLayout() {
             </div>
             <div>
               <h3>{t('quickLinks')}</h3>
+              <SectionLink section="about">{t('about')}</SectionLink>
               {[
-                { key: 'about', path: '/about-us' },
                 { key: 'training', path: '/research-training' },
                 { key: 'credentials', path: '/credentials' },
                 { key: 'careers', path: '/carrier-opportunities' },
@@ -128,7 +149,7 @@ export function PublicLayout() {
             </div>
             <div>
               <h3>{t('resources')}</h3>
-              <Link to="/resources">{t('resources')}</Link>
+              <SectionLink section="resources">{t('resources')}</SectionLink>
               <Link to="/publications-of-thuta-nyana-team">{t('publications')}</Link>
               <Link to="/sharing-knowledge">{t('knowledge')}</Link>
               <Link to="/news">{t('news')}</Link>
@@ -152,6 +173,6 @@ export function PublicLayout() {
           </div>
         </Container>
       </footer>
-    </>
+    </div>
   );
 }

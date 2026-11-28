@@ -9,19 +9,21 @@ import {
   CircularProgress,
 } from '@mui/material';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePreferences } from '../theme/Preferences';
 import { usePosts } from '../hooks/usePosts';
 import { PostCard } from '../components/PostCard';
 import { ContentBody } from '../components/ContentBody';
 import { ShareBar } from '../components/ShareBar';
 import { localizedPost, dateLabel } from '../lib/content';
-export function ResourcesPage() {
+export function ResourcesPage({ embedded = false }: { embedded?: boolean }) {
   const { t, locale } = usePreferences();
   const { posts } = usePosts();
   const [params, setParams] = useSearchParams();
-  const search = params.get('q') || '',
-    category = params.get('category') || '';
+  const [localSearch, setLocalSearch] = useState('');
+  const [localCategory, setLocalCategory] = useState('');
+  const search = embedded ? localSearch : params.get('q') || '';
+  const category = embedded ? localCategory : params.get('category') || '';
   const categories = Array.from(new Set(posts.map((p) => p.category)));
   const filtered = posts
     .map((p) => localizedPost(p, locale))
@@ -33,6 +35,11 @@ export function ResourcesPage() {
           .includes(search.toLowerCase()),
     );
   function filter(key: string, value: string) {
+    if (embedded) {
+      if (key === 'q') setLocalSearch(value);
+      else setLocalCategory(value);
+      return;
+    }
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
     else next.delete(key);
@@ -40,15 +47,24 @@ export function ResourcesPage() {
   }
   return (
     <>
-      <div className="page-banner">
+      {!embedded && (
+        <div className="page-banner">
+          <Container maxWidth="lg">
+            <span className="overline">{t('resourcesLabel')}</span>
+            <h1>{t('resourcesTitle')}</h1>
+            <p>{t('resourcesBody')}</p>
+          </Container>
+        </div>
+      )}
+      <section id={embedded ? 'resources' : undefined} className="section resources-section">
         <Container maxWidth="lg">
-          <span className="overline">{t('resourcesLabel')}</span>
-          <h1>{t('resourcesTitle')}</h1>
-          <p>{t('resourcesBody')}</p>
-        </Container>
-      </div>
-      <section className="section">
-        <Container maxWidth="lg">
+          {embedded && (
+            <div className="section-heading" data-reveal>
+              <span className="overline">{t('resourcesLabel')}</span>
+              <h2>{t('resourcesTitle')}</h2>
+              <p>{t('resourcesBody')}</p>
+            </div>
+          )}
           <div className="resource-toolbar">
             <div className="category-filters">
               <Chip
@@ -91,7 +107,16 @@ export function ResourcesPage() {
           ) : (
             <div className="empty-state">
               <h2>{t('noResults')}</h2>
-              <Button onClick={() => setParams({})}>{t('reset')}</Button>
+              <Button
+                onClick={() => {
+                  if (embedded) {
+                    setLocalSearch('');
+                    setLocalCategory('');
+                  } else setParams({});
+                }}
+              >
+                {t('reset')}
+              </Button>
             </div>
           )}
         </Container>
@@ -119,7 +144,7 @@ export function ArticlePage() {
         ) : (
           <>
             <h1>{t('notFound')}</h1>
-            <Button component={Link} to="/resources">
+            <Button component={Link} to="/#resources">
               {t('backResources')}
             </Button>
           </>
@@ -132,7 +157,7 @@ export function ArticlePage() {
       <article>
         <div className="article-heading">
           <Container maxWidth="md">
-            <Link to="/resources" className="text-link breadcrumb">
+            <Link to="/#resources" className="text-link breadcrumb">
               {t('backResources')}
             </Link>
             <div className="post-meta">

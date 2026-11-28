@@ -5,7 +5,7 @@ import CallOutlined from '@mui/icons-material/CallOutlined';
 import MailOutline from '@mui/icons-material/MailOutline';
 import { usePreferences } from '../theme/Preferences';
 import { api } from '../lib/api';
-export function ContactPage() {
+export function ContactPage({ embedded = false }: { embedded?: boolean }) {
   const { t } = usePreferences();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -28,15 +28,24 @@ export function ContactPage() {
   }
   return (
     <>
-      <div className="page-banner">
+      {!embedded && (
+        <div className="page-banner">
+          <Container maxWidth="lg">
+            <span className="overline">{t('contact')}</span>
+            <h1>{t('contactIntro')}</h1>
+            <p>{t('contactBody')}</p>
+          </Container>
+        </div>
+      )}
+      <section id={embedded ? 'contact' : undefined} className="section contact-section">
         <Container maxWidth="lg">
-          <span className="overline">{t('contact')}</span>
-          <h1>{t('contactIntro')}</h1>
-          <p>{t('contactBody')}</p>
-        </Container>
-      </div>
-      <section className="section">
-        <Container maxWidth="lg">
+          {embedded && (
+            <div className="section-heading" data-reveal>
+              <span className="overline">{t('contact')}</span>
+              <h2>{t('contactIntro')}</h2>
+              <p>{t('contactBody')}</p>
+            </div>
+          )}
           <div className="contact-grid">
             <div className="contact-info">
               <div>
