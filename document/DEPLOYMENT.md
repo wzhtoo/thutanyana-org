@@ -1,6 +1,6 @@
 # Deployment: Neon → Render → Vercel
 
-For an ordered dashboard walkthrough in Myanmar, use [VERCEL_PRODUCTION_MY.md](VERCEL_PRODUCTION_MY.md). It includes the initial Vercel domain, Render setup, production administrator, local-content boundary, verification and custom-domain cutover. No cloud deployment or DNS change has been performed for this revision.
+For an ordered dashboard walkthrough in Myanmar, use [VERCEL_PRODUCTION_MY.md](VERCEL_PRODUCTION_MY.md). It includes the initial Vercel domain, Render setup, production administrator, local-content boundary, verification and custom-domain cutover. The latest application release is recorded under Current deployment state below.
 
 ## 1. Neon PostgreSQL
 
@@ -85,6 +85,10 @@ Review and merge the feature PR before production release. Deploy the backend/mi
 8. Update DNS only after the preview is accepted. Keep a backup of the WordPress site and database.
 
 ## Current deployment state
+
+The account menu/password recovery/sign-in-scroll application release `d9149b9` is live through [PR #2](https://github.com/wzhtoo/thutanyana-org/pull/2). Vercel, production CI, public frontend assets, backend readiness, anonymous admin denial and the new reset-token database lookup were verified on 29 November 2026. See [the release result](PROJECT_HISTORY.md#29-november-2026--account-recovery-application-deployed-to-production) for evidence and limits. Production SMTP is absent (`passwordReset: false`), so configure and verify delivery before relying on email recovery. The custom-domain cutover and future security controls remain separate work.
+
+### Initial deployment context
 
 The owner has deployed the frontend at https://thutanyana-org.vercel.app, created a Vercel-managed Neon database and deployed the Render API on a Free instance. Vercel's /api/ready returned HTTP 200 with status ready after the owner configured the server-only proxy variables and redeployed. The owner successfully created the production administrator with the local helper and confirmed that sign-in works; the supplied dashboard shows nine published resources. Full editorial, contact and SMTP smoke tests remain outstanding. For Free instances without Shell, run `npm.cmd run production:admin` from the local repository when a new administrator is needed: it prompts for a production Neon URL and new credentials without echo, reuses the existing create-admin/seed CLIs, and does not edit local environment files. Do not rerun account creation just to look up an existing password. No production password is embedded or automatically assigned. See VERCEL_PRODUCTION_MY.md for both Free/local and paid/Shell paths. No production secrets were supplied in chat and no domain cutover was performed. Node 24.x is explicitly selected instead of relying on provider defaults.
 

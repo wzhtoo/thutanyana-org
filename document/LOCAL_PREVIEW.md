@@ -1,6 +1,6 @@
 # Current local preview
 
-29 November 2026: the local `feat/account-recovery` revision adds the avatar account dropdown, shared session state, Forgot password and Reset password pages. The additive migration is applied to the existing loopback-only development database, and the API was restarted through the launcher. `/api/auth/options` currently returns `passwordReset: false` because local SMTP is not configured; the recovery page displays an availability notice. No actual email delivery or browser/device visual QA is claimed. The full reset workflow was verified with captured mail in a separate disposable PostgreSQL test database. Production has not been updated.
+29 November 2026: the local `feat/account-recovery` revision adds the avatar account dropdown, shared session state, Forgot password and Reset password pages. The additive migration is applied to the existing loopback-only development database, and the API was restarted through the launcher. `/api/auth/options` currently returns `passwordReset: false` because local SMTP is not configured; the recovery page displays an availability notice. No actual email delivery or browser/device visual QA is claimed. The full reset workflow was verified with captured mail in a separate disposable PostgreSQL test database. Production application release d9149b9 is deployed; see the release result in PROJECT_HISTORY.md. Production SMTP is also absent.
 
 - Current website: `http://127.0.0.1:5189/`
 - Current admin: `http://127.0.0.1:5189/admin`

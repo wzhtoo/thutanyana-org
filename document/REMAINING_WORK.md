@@ -6,9 +6,9 @@
 
 - Website: https://thutanyana-org.vercel.app/
 - Admin: https://thutanyana-org.vercel.app/admin
-- Pending local feature, 29 November 2026: `feat/account-recovery` implements the account dropdown and SMTP-based Forgot password / Reset password. Automated checks pass; production release, actual inbox delivery and browser/device QA remain pending. See [release and recovery instructions](DEPLOYMENT.md#administrator-password-recovery) and [local preview](LOCAL_PREVIEW.md). This feature is not on the live URL above yet.
+- Production application release, 29 November 2026: account dropdown၊ password recovery နှင့် sign-in scroll ပြင်ဆင်မှုကို `d9149b9` / [PR #2](https://github.com/wzhtoo/thutanyana-org/pull/2) ဖြင့် တင်ပြီး live frontend/API ကို စစ်ပြီးဖြစ်သည်။ [အတည်ပြုရလဒ်](PROJECT_HISTORY.md#29-november-2026--account-recovery-application-deployed-to-production) ကို ကြည့်ပါ။ Production SMTP မချိတ်ရသေးသဖြင့် password recovery မဖွင့်ထားသေးပါ။ Actual email receipt၊ authenticated production sign-in/out နှင့် browser/device QA ကျန်သည်။
 - Vercel frontend၊ Render API နှင့် Neon database ချိတ်ဆက်ပြီးဖြစ်သည်။ `/api/ready` မှ HTTP 200 ရရှိခဲ့ပြီး ပိုင်ရှင်က production admin ဖန်တီးခြင်းနှင့် ဝင်ရောက်နိုင်ခြင်းကို အတည်ပြုပြီးဖြစ်သည်။ Password ကို ပိုင်ရှင်ကိုယ်တိုင် သတ်မှတ်ထားသည်။ Repository တွင် production password မသိမ်းထားပါ။
-- လက်ရှိ application baseline သည် `7390801` ဖြစ်သည်။ ထို batch အတွက် root tests 18 ခု၊ frontend typecheck နှင့် modern/legacy build အောင်မြင်ခဲ့ပြီး GitHub CI နှင့် Vercel deployment အောင်မြင်ခဲ့သည်။ ဤစာရင်းသည် ပြီးခဲ့သည့် batch ၏ စစ်ဆေးချက်ဖြစ်သည်။
+- ယခင် application baseline သည် `7390801` ဖြစ်သည်။ ထို batch အတွက် root tests 18 ခု၊ frontend typecheck နှင့် modern/legacy build အောင်မြင်ခဲ့ပြီး GitHub CI နှင့် Vercel deployment အောင်မြင်ခဲ့သည်။ ဤစာရင်းသည် ပြီးခဲ့သည့် batch ၏ စစ်ဆေးချက်ဖြစ်သည်။ လက်ရှိ release ရလဒ်ကို အပေါ်က link တွင် ကြည့်ပါ။
 - Light / Warm / black Dark၊ မပြောင်းလဲသော logo အရောင်၊ transparent logo symbol နှင့် သီးခြား company name/descriptor ကို main/Admin တွင် တူညီစွာ အသုံးပြုထားသည်။
 - `thutanyana.org` custom domain သို့ DNS ပြောင်းခြင်း မလုပ်ရသေးပါ။ Production deployment ရှိပြီးဖြစ်ခြင်းနှင့် မူရင်း domain လွှဲပြောင်းခြင်းသည် သီးခြားအဆင့်များဖြစ်သည်။
 
