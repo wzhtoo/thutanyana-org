@@ -47,7 +47,7 @@ export function PublicLayout() {
           </IconButton>
           <Brand />
           <SiteNavigation active={active} />
-          <SiteControls />
+          <SiteControls account />
         </Container>
       </header>
       <Drawer anchor="left" open={open} onClose={() => setOpen(false)}>
@@ -61,7 +61,7 @@ export function PublicLayout() {
           <Divider />
           <SiteNavigation active={active} mobile onNavigate={() => setOpen(false)} />
           <div className="drawer-controls">
-            <SiteControls />
+            <SiteControls account />
           </div>
         </div>
       </Drawer>

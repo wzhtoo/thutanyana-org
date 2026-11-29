@@ -335,7 +335,7 @@
   background: var(--header-gradient);
 }
 /* Larger reading labels need room beside the original-style wordmark. */
-@media (min-width: 1280px) and (max-width: 1399px) {
+@media (min-width: 1280px) and (max-width: 1499px) {
   .header-inner .desktop-nav {
     display: none;
   }
@@ -377,7 +377,10 @@
 }
 @media (max-width: 600px) {
   .site-header .theme-toggle,
-  .admin-header .theme-toggle {
+  .site-header .account-trigger,
+  .admin-header .theme-toggle,
+  .admin-header .language-trigger,
+  .admin-header .account-chevron {
     display: none;
   }
   .login-page > header > .site-controls {

@@ -1,5 +1,27 @@
 # Duplicate code audit
 
+## 29 November 2026 — Production release preparation
+
+The owner explicitly authorized deploying the accepted account-menu/password-recovery and scroll changes. Reuse the existing feature branch, GitHub Verify workflow and Vercel/Render Git deployments. The production main branch contains only the already-merged handoff commit beyond this feature's base; retain that history. Inspect/stage the accepted application, migration and documentation changes while excluding the pre-existing backend/.env.example edit. Do not implement the future security roadmap as part of this release. Repeat release checks against an isolated local database and follow the PR/CI/merge workflow; verify production health, anonymous authorization and served frontend assets after deployment.
+
+## 29 November 2026 — Future administrator security plan (documentation only)
+
+Inspected the existing auth guard, rate limits, User/Session schema, account-creation CLI and security/deployment documentation. Current code uses bcrypt, opaque server-side sessions, a shared admin guard and a 10-attempt/IP/15-minute login limit; no public registration route, RBAC/active fields, TOTP or audit-log model exists. Record the owner's five requested future controls in one ADMIN_SECURITY_ROADMAP.md and link it from remaining work, continuation and README. Keep planned controls distinct from existing functionality and production verification. No application code, migration, configuration or account change is authorized by this documentation request.
+
+Result: one roadmap owns the detailed requirements and acceptance checklist; README, remaining work and continuation link to it rather than copying implementation rules. Local Markdown links/referenced anchors (25) and whitespace checks pass. No application checks are needed for this documentation-only batch.
+
+## 29 November 2026 — Scroll position after administrator sign-in
+
+Inspected AdminLayout, AuthPage/AuthProvider, the public section-navigation hook and existing root/admin scroll styles. AdminLayout's route-only scroll effect does not rerun when sign-in changes the rendered view at the same `/admin` path. The root also enables smooth scrolling. Extend the owning admin effect to respond to session readiness and user identity, before paint, and temporarily use automatic scrolling to reset immediately. Keep public section scrolling and the Overview landing destination unchanged; do not add another router, scroll listener or authentication check. Preserve existing account-recovery work and the owner's environment-example edit.
+
+Result: changed only AdminLayout's existing lifecycle handling; the reset depends on pathname, checking state and user ID rather than the mutable user object. No polling-triggered reset, duplicated navigation or global CSS override was added. Frontend typecheck/build and diff checks pass. Browser host unavailable; real desktop/mobile verification remains pending.
+
+## 29 November 2026 — Account dropdown and password recovery
+
+Inspected AdminLayout, PublicLayout, Controls, DropdownMenu, FormFeedback, API paths, auth/session middleware, SMTP transport, admin setup validation and existing API/PostgreSQL tests. Reuse the shared non-modal DropdownMenu, Brand, SiteControls and form feedback. Extract the existing password field and centralize browser session state so public/admin account menus share sign-in/sign-out. Extend shared auth contracts/API paths, the SMTP service and auth module; keep authorization mounted once in app.ts. Add a dedicated one-per-user hashed reset-token table with an additive migration. Preserve the owner's existing backend/.env.example change. Implement on a feature branch for owner review; do not merge or deploy production.
+
+Result: AccountMenu, AuthProvider, AuthPage and PasswordField replace duplicated login/session UI; existing DropdownMenu supplies keyboard/focus/click-away behavior. SMTP transport, email/password validation, token hashing and user-row locking each have one implementation. Admin authorization remains mounted once. New token expiry/cooldown logic belongs in recovery.ts; PostgreSQL tests verify atomic consumption and session revocation. No new package, duplicated theme tokens, logo assets or production auth bypass was added. API/contract/setup/theme tests (20), isolated database workflows (2) and typecheck pass; browser host unavailable, so visual/device QA remains pending.
+
 ## 28 November 2026 — Delivery closeout and owner-written PR workflow
 
 Inspected deployment, workflow, continuation, migration and history documents plus the CI trigger and GitHub directory. Existing deployment guides own configuration/commands; reuse them by link. No PR template exists. Add one remaining-work/status checklist, one copy-ready description for the documentation-only handoff PR, and one reusable future PR template. Correct the stale production-admin status instead of duplicating setup instructions. Preserve unrelated local environment-example edits outside the commit.

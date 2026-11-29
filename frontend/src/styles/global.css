@@ -997,6 +997,11 @@ svg {
   align-self: center;
   font-size: var(--text-label);
 }
+.login-form > .forgot-password-link {
+  align-self: flex-end;
+  margin: -3px 0 24px;
+  text-align: right;
+}
 .login-page > footer {
   text-align: center;
   padding: 24px;

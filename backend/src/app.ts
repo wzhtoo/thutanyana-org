@@ -12,12 +12,16 @@ import { authRouter, requireAdmin } from './modules/auth/auth.js';
 import { publicPosts, adminPosts } from './modules/posts/posts.js';
 import { contactRouter, messageRouter } from './modules/messages/messages.js';
 import { notificationsRouter } from './modules/notifications/notifications.js';
-import type { MailReply } from './services/mail.js';
+import type { MailReply, OutgoingMail } from './services/mail.js';
 import content from '../../shared/content/wordpress.json' with { type: 'json' };
 
 export function createApp(
   db: PrismaClient,
-  options: { mailer?: (mail: MailReply) => Promise<void>; emailReady?: boolean } = {},
+  options: {
+    mailer?: (mail: MailReply) => Promise<void>;
+    accountMailer?: (mail: OutgoingMail) => Promise<void>;
+    emailReady?: boolean;
+  } = {},
 ) {
   const app = express();
   app.disable('x-powered-by');
@@ -93,7 +97,10 @@ export function createApp(
       res.json({ status: 'ready' });
     }),
   );
-  app.use(apiUrl(apiPaths.auth), authRouter(db));
+  app.use(
+    apiUrl(apiPaths.auth),
+    authRouter(db, { mailer: options.accountMailer, emailReady: options.emailReady }),
+  );
   app.use(apiUrl(apiPaths.posts), publicPosts(db));
   app.get(
     `${apiUrl(apiPaths.pages)}/:slug`,

@@ -21,7 +21,12 @@ function fixture() {
     passwordHash: bcrypt.hashSync('correct-password-2026', 4),
   };
   const db = {
-    user: { findUnique: async ({ where }: any) => (where.email === user.email ? user : null) },
+    user: {
+      findUnique: async ({ where }: any) =>
+        where.email === user.email || where.id === user.id ? user : null,
+    },
+    $queryRaw: async () => [{ id: user.id }],
+    $transaction: async (action: any) => action(db),
     session: {
       findUnique: async ({ where }: any) => {
         const s = sessions.find((s) => s.tokenHash === where.tokenHash);
@@ -275,4 +280,26 @@ test('social share HTML escapes titles and emits absolute Open Graph and Twitter
   assert.ok(result.includes('twitter:card'));
   assert.ok(!result.includes('<script>'));
   assert.ok(result.includes('&lt;script&gt;'));
+});
+
+test('password recovery is explicit when unavailable, rejects foreign origins, and limits anonymous requests', async () => {
+  const disabled = createApp(fixture().db, { emailReady: false });
+  await request(disabled).get('/api/auth/options').expect(200).expect({ passwordReset: false });
+  for (const email of ['editor@example.test', 'unknown@example.test'])
+    await write(request(disabled).post('/api/auth/forgot-password')).send({ email }).expect(503);
+  const app = createApp(fixture().db, { emailReady: true, accountMailer: async () => {} });
+  await request(app).get('/api/auth/options').expect(200).expect({ passwordReset: true });
+  await request(app)
+    .post('/api/auth/forgot-password')
+    .set('Origin', 'https://untrusted.example')
+    .set('X-Requested-With', 'ThutaNyana')
+    .send({ email: 'unknown@example.test' })
+    .expect(403);
+  for (let i = 0; i < 5; i++)
+    await write(request(app).post('/api/auth/forgot-password'))
+      .send({ email: 'unknown@example.test' })
+      .expect(202);
+  await write(request(app).post('/api/auth/forgot-password'))
+    .send({ email: 'unknown@example.test' })
+    .expect(429);
 });

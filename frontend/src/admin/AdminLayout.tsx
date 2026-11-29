@@ -1,20 +1,7 @@
 import { LoadingState } from '../components/ui/LoadingState';
-import { FormFeedback } from '../components/ui/FormFeedback';
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useState, useCallback } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import {
-  Alert,
-  Avatar,
-  Badge,
-  Button,
-  Container,
-  Drawer,
-  IconButton,
-  InputAdornment,
-  Menu,
-  MenuItem,
-  TextField,
-} from '@mui/material';
+import { Alert, Avatar, Badge, Button, Drawer, IconButton, Menu, MenuItem } from '@mui/material';
 import MenuOutlined from '@mui/icons-material/MenuOutlined';
 import NotificationsNoneOutlined from '@mui/icons-material/NotificationsNoneOutlined';
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
@@ -23,21 +10,18 @@ import MailOutline from '@mui/icons-material/MailOutline';
 import OpenInNewOutlined from '@mui/icons-material/OpenInNewOutlined';
 import LogoutOutlined from '@mui/icons-material/LogoutOutlined';
 import CloseOutlined from '@mui/icons-material/CloseOutlined';
-import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
-import VisibilityOffOutlined from '@mui/icons-material/VisibilityOffOutlined';
 import { Brand } from '../components/Brand';
 import { SiteControls } from '../components/Controls';
 import { usePreferences } from '../theme/Preferences';
 import { api, ApiError, apiPaths, errorMessage } from '../lib/api';
 import type { Post, Message, Notification } from '../types';
 import product from '../../../shared/config/product.json';
-interface User {
-  id: string;
-  name: string;
-  email: string;
-}
+import type { AuthUser } from '../../../shared/contracts/auth';
+import { useAuth } from '../auth/AuthProvider';
+import { AuthPage } from '../auth/AuthPage';
+import { AccountMenu } from '../components/AccountMenu';
 const AdminContext = createContext({
-  user: null as User | null,
+  user: null as AuthUser | null,
   posts: [] as Post[],
   messages: [] as Message[],
   alerts: [] as Notification[],
@@ -48,87 +32,9 @@ const AdminContext = createContext({
 });
 export const useAdmin = () => useContext(AdminContext);
 
-function Login({ onLogin }: { onLogin: (user: User) => void }) {
-  const { t } = usePreferences();
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy(true);
-    setError('');
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    try {
-      onLogin(await api<User>(apiPaths.login, { method: 'POST', body: JSON.stringify(data) }));
-    } catch (e) {
-      setError(errorMessage(e, t('unavailable')));
-    } finally {
-      setBusy(false);
-    }
-  }
-  return (
-    <div className="login-page">
-      <header>
-        <Brand />
-        <SiteControls />
-      </header>
-      <Container maxWidth="sm">
-        <form className="login-form panel" onSubmit={(e) => void submit(e)}>
-          <div className="login-mark">
-            <ArticleOutlined />
-          </div>
-          <span className="overline">THUTA NYANA · {t('admin')}</span>
-          <h1>{t('welcome')}</h1>
-          <p>{t('loginIntro')}</p>
-          <FormFeedback error={error} />
-          <TextField
-            type="email"
-            name="email"
-            label={t('email')}
-            autoComplete="username"
-            required
-          />
-          <TextField
-            type={showPassword ? 'text' : 'password'}
-            name="password"
-            label={t('password')}
-            autoComplete="current-password"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
-                    type="button"
-                    edge="end"
-                    aria-label={t(showPassword ? 'hidePassword' : 'showPassword')}
-                    aria-pressed={showPassword}
-                    onClick={() => setShowPassword((visible) => !visible)}
-                    onMouseDown={(event) => event.preventDefault()}
-                  >
-                    {showPassword ? <VisibilityOffOutlined /> : <VisibilityOutlined />}
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-            required
-          />
-          <Button variant="contained" type="submit" disabled={busy}>
-            {busy ? t('loading') : t('signIn')}
-          </Button>
-          <Link to="/" className="text-link">
-            {t('backHome')}
-          </Link>
-        </form>
-      </Container>
-      <footer lang="en">
-        {product.legalName} · {product.tagline}
-      </footer>
-    </div>
-  );
-}
 export function AdminLayout() {
   const { t } = usePreferences();
-  const [user, setUser] = useState<User | null>(null);
-  const [checking, setChecking] = useState(true);
+  const { user, checking, busy, error: authError, signOut, invalidate } = useAuth();
   const [posts, setPosts] = useState<Post[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);
   const [alerts, setAlerts] = useState<Notification[]>([]);
@@ -139,14 +45,6 @@ export function AdminLayout() {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
-  useEffect(() => {
-    api<User>(apiPaths.me)
-      .then(setUser)
-      .catch((e) => {
-        if (!(e instanceof ApiError && e.status === 401)) setError(e.message);
-      })
-      .finally(() => setChecking(false));
-  }, []);
   const refresh = useCallback(async () => {
     if (!user) return;
     try {
@@ -161,12 +59,12 @@ export function AdminLayout() {
       setAlerts(n);
       setError('');
     } catch (e) {
-      if (e instanceof ApiError && e.status === 401) setUser(null);
+      if (e instanceof ApiError && e.status === 401) invalidate();
       setError(errorMessage(e, t('unavailable')));
     } finally {
       setLoading(false);
     }
-  }, [user, t]);
+  }, [user, t, invalidate]);
   useEffect(() => {
     if (!user) return;
     void refresh();
@@ -177,19 +75,22 @@ export function AdminLayout() {
   }, [user, refresh]);
   useEffect(() => {
     setDrawer(false);
-    window.scrollTo(0, 0);
   }, [location.pathname]);
-  async function logout() {
+  useLayoutEffect(() => {
+    if (checking) return;
+    // Sign-in can replace the login view at the same URL. Reset after that DOM change,
+    // before paint, without inheriting the public site's smooth scrolling.
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
     try {
-      await api(apiPaths.logout, { method: 'POST' });
-      setUser(null);
-      navigate('/admin');
-    } catch (e) {
-      setError(errorMessage(e, t('unavailable')));
+      window.scrollTo(0, 0);
+    } finally {
+      root.style.scrollBehavior = previousBehavior;
     }
-  }
+  }, [location.pathname, checking, user?.id]);
   if (checking) return <LoadingState />;
-  if (!user) return <Login onLogin={setUser} />;
+  if (!user) return <AuthPage />;
   const nav = [
     { path: '/admin', label: t('dashboard'), icon: <DashboardOutlined />, end: true },
     { path: '/admin/resources', label: t('posts'), icon: <ArticleOutlined />, end: false },
@@ -233,7 +134,12 @@ export function AdminLayout() {
           <OpenInNewOutlined />
           {t('website')}
         </Link>
-        <button onClick={() => void logout()}>
+        <button
+          disabled={busy}
+          onClick={() => {
+            void signOut().catch(() => {});
+          }}
+        >
           <LogoutOutlined />
           {t('signOut')}
         </button>
@@ -284,20 +190,7 @@ export function AdminLayout() {
                   <NotificationsNoneOutlined />
                 </Badge>
               </IconButton>
-              <Avatar
-                className="header-avatar"
-                sx={{
-                  width: 34,
-                  height: 34,
-                  bgcolor: 'primary.main',
-                  color: 'primary.contrastText',
-                  borderRadius: '11px',
-                  fontSize: 15,
-                  fontWeight: 750,
-                }}
-              >
-                {user.name.slice(0, 1)}
-              </Avatar>
+              <AccountMenu />
             </div>
           </header>
           <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)}>
@@ -325,13 +218,13 @@ export function AdminLayout() {
             </MenuItem>
           </Menu>
           <main className="admin-content">
-            {error && (
+            {(error || authError) && (
               <Alert
                 severity="error"
                 action={<Button onClick={() => void refresh()}>{t('retry')}</Button>}
                 sx={{ mb: 3 }}
               >
-                {error}
+                {error || authError}
               </Alert>
             )}
             <Outlet />

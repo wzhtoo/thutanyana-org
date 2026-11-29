@@ -63,6 +63,16 @@ Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP
 
 Until those settings are present, the admin inbox shows a configuration notice and disables Send. Replies are sent as plain text, with delivery failures recorded. If a send times out, check provider delivery logs before retrying.
 
+### Administrator password recovery
+
+The account dropdown shares browser session state across the public site and admin panel. Signed-out visitors see Sign in; signed-in administrators see their name/email, Admin panel, View website and Sign out. The mobile public menu includes the account control; mobile admin keeps its avatar in the header and language/appearance in the existing left drawer.
+
+The login page links to `/admin/forgot-password`; emailed links open `/admin/reset-password`. Recovery reuses the SMTP settings above and the exact Render `FRONTEND_URL` to construct trusted links. No new credential or environment variable is required. Without SMTP, the recovery page explains that recovery is unavailable rather than claiming an email was sent. Mail transport readiness means configured settings; delivery still needs a provider/inbox smoke test.
+
+Apply migration `20261129000000_password_recovery` before the updated API starts (the Render start command already runs checked-in migrations). It adds only the `PasswordReset` table. New accounts and reset passwords share a minimum of 15 Unicode characters and maximum of 72 UTF-8 bytes; existing passwords continue to work until changed. Token hashes are stored in the database, links expire after 15 minutes, and consumption/password update/session revocation happen in one transaction. All existing sessions are revoked after a successful reset. Links use a URL fragment, are removed from the address bar after loading, and are not consumed by GET/email scanners. Recovery responses do not disclose account existence; requests are throttled per IP and per account (the latter persists in PostgreSQL).
+
+Review and merge the feature PR before production release. Deploy the backend/migration first, then the frontend. Verify with a dedicated administrator account: request a reset email, open the actual inbox link, reject an expired/reused link, set a matching strong password, confirm old sessions are rejected, and sign in/out with the new password through the account dropdown. Inspect mail-provider logs for accepted/delivered messages; an HTTP 202 is an accepted request, not proof of delivery. On rollback, retain the additive table and roll back application releases; do not drop data or reset the database.
+
 ## 5. Verify before domain cutover
 
 1. `/api/ready` returns 200 on the deployed service.

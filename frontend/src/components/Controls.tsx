@@ -4,6 +4,7 @@ import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 import WbSunnyOutlined from '@mui/icons-material/WbSunnyOutlined';
 import { DropdownMenu } from './ui/DropdownMenu';
+import { AccountMenu } from './AccountMenu';
 import LanguageOutlined from '@mui/icons-material/LanguageOutlined';
 import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
 import CheckRounded from '@mui/icons-material/CheckRounded';
@@ -82,11 +83,12 @@ export function ThemeSwitcher() {
   );
 }
 
-export function SiteControls() {
+export function SiteControls({ account = false }: { account?: boolean }) {
   return (
     <div className="site-controls">
       <ThemeSwitcher />
       <LanguageSwitcher />
+      {account && <AccountMenu />}
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { sectionAliases, sectionIds, sectionPaths } from './lib/sections';
 const AdminLayout = lazy(() =>
   import('./admin/AdminLayout').then((m) => ({ default: m.AdminLayout })),
 );
+const AuthPage = lazy(() => import('./auth/AuthPage').then((m) => ({ default: m.AuthPage })));
 const DashboardPage = lazy(() =>
   import('./admin/DashboardPage').then((m) => ({ default: m.DashboardPage })),
 );
@@ -41,6 +42,8 @@ export default function App() {
           <Route path=":slug" element={<ContentPage />} />
           <Route path="*" element={<ContentPage />} />
         </Route>
+        <Route path="admin/forgot-password" element={<AuthPage key="forgot" mode="forgot" />} />
+        <Route path="admin/reset-password" element={<AuthPage key="reset" mode="reset" />} />
         <Route path="admin" element={<AdminLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="resources" element={<PostsPage />} />

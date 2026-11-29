@@ -21,7 +21,7 @@ npm.cmd run db:migrate
 npm.cmd run db:seed
 ```
 
-Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (at least 12 characters) and `ADMIN_NAME` in `backend/.env`, then:
+Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (at least 15 characters, at most 72 UTF-8 bytes) and `ADMIN_NAME` in `backend/.env`, then:
 
 ```powershell
 npm.cmd run admin:create -w backend
@@ -82,6 +82,8 @@ The database integration test needs an isolated, migrated and seeded test databa
 See [deployment](document/DEPLOYMENT.md), [project history](document/PROJECT_HISTORY.md), [workflow](document/WORKFLOW.md), [content migration](document/CONTENT_MIGRATION.md) and [future Codex sessions](document/CODEX_CONTINUATION.md).
 
 For current delivery status and launch tasks, read [remaining work](document/REMAINING_WORK.md). Use the [prepared Pull Request title and description](document/PULL_REQUEST_DRAFT.md) before merging the handoff branch; future changes follow the documented branch/PR workflow.
+
+For the owner's planned protections for three administrators, read the [Admin security roadmap](document/ADMIN_SECURITY_ROADMAP.md). It records future TOTP, provisioning, role/active checks, account lockout and audit-log requirements separately from implemented features.
 
 For the current machine-local admin preview, see [local preview](document/LOCAL_PREVIEW.md).
 
