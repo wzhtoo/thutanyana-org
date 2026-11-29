@@ -9,7 +9,7 @@
 1. GitHub repository `wzhtoo/thutanyana-org` ၏ `main` branch ကို အသုံးပြုပါ။ နောက်ဆုံး UI revision GitHub သို့ ရောက်ပြီးကြောင်း စစ်ပါ။
 2. WordPress files/database ကို backup သိမ်းပါ။ Domain ကို အဆင့် 8 အထိ မပြောင်းသေးပါနှင့်။
 3. Vercel၊ Render နှင့် Neon account များတွင် sign in ဝင်ပါ။ Repository ချိတ်ရန် GitHub access ပေးပါ။
-4. Production admin အတွက် မိမိအသုံးပြုမည့် email နှင့် password manager တွင် သိမ်းထားသော သီးခြား password ကို ပြင်ဆင်ပါ။ Password သည် 12–128 characters ဖြစ်ရမည်။ Local preview password သည် production account မဟုတ်ပါ။
+4. Production admin အတွက် မိမိအသုံးပြုမည့် email နှင့် password manager တွင် သိမ်းထားသော သီးခြား password ကို ပြင်ဆင်ပါ။ Password သည် 15+ characters (maximum 72 UTF-8 bytes) ဖြစ်ရမည်။ Local preview password သည် production account မဟုတ်ပါ။
 5. ဤ guide မှ example domain များကို copy မလုပ်ဘဲ dashboard တွင် တကယ်ရလာသော URL ဖြင့် အစားထိုးပါ။ URL origin ဆိုသည်မှာ `https://example.com` အထိသာ ဖြစ်ပြီး `/admin`၊ `/api` နှင့် နောက်ဆုံး `/` မထည့်ပါနှင့်။
 
 Project သည် Node 22.12+ နှင့် 24 ကို support လုပ်ထားသည်။ ဤ production လမ်းညွှန်တွင် **Node `24.x`** ကို Vercel/Render နှစ်ခုလုံး၌ ရွေးပါ။ Provider default သည် အနာဂတ်တွင် ပြောင်းနိုင်သဖြင့် version ကို တိတိကျကျ ရွေးထားပါ။ [Vercel Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions), [Render Node version](https://render.com/docs/node-version)။
@@ -102,7 +102,7 @@ Free service တွင် Shell မရပါ။ ဤ repository ကို ဖွ�
 npm.cmd run production:admin
 ```
 
-မေးလာသည့် numbered steps အတိုင်း **admin email → display name → production Neon DIRECT_URL → password → password အတည်ပြုချက်** ကို ဖြည့်ပါ။ Email မမှန်/လွတ်နေလျှင် step 1 မှ မကျော်ပါ။ URL နှင့် password သည် screen ပေါ် မပေါ်ပါ။ Paste/type ပြီး Enter နှိပ်ပါ။ URL လက်ခံပြီးလျှင် `Production Neon URL received` ပြမည်။ Password သည် 12–128 characters ဖြစ်ရပါမည်။ URL/password ကို chat၊ command arguments သို့မဟုတ် .env.example ထဲ မရေးပါနှင့်။ Git Bash မှ repository root သို့ ဝင်ရန် `cd /d/GitHub_Wzhtoo/thutanyana-org` သုံးပါ။
+မေးလာသည့် numbered steps အတိုင်း **admin email → display name → production Neon DIRECT_URL → password → password အတည်ပြုချက်** ကို ဖြည့်ပါ။ Email မမှန်/လွတ်နေလျှင် step 1 မှ မကျော်ပါ။ URL နှင့် password သည် screen ပေါ် မပေါ်ပါ။ Paste/type ပြီး Enter နှိပ်ပါ။ URL လက်ခံပြီးလျှင် `Production Neon URL received` ပြမည်။ Password သည် 15+ characters (maximum 72 UTF-8 bytes) ဖြစ်ရပါမည်။ URL/password ကို chat၊ command arguments သို့မဟုတ် .env.example ထဲ မရေးပါနှင့်။ Git Bash မှ repository root သို့ ဝင်ရန် `cd /d/GitHub_Wzhtoo/thutanyana-org` သုံးပါ။
 
 ဤ helper သည် local .env ကို မပြင်ဘဲ မိမိထည့်သော Neon URL ကို child processes အတွက်သာ သုံးမည်။ ရှိပြီးသား account ကို reset မလုပ်ဘဲ လက်ရှိ create-admin CLI ကို ပြန်သုံးသည်။ Account အသစ်ရပြီးနောက် မူရင်း WordPress content ကို existing seed ဖြင့် import လုပ်ပေးမည်။ Local database/account များကို မပြောင်းပါ။ Neon schema migrations ကို Render start command က ပြုလုပ်ပြီးဖြစ်ရပါမည်။
 
@@ -126,7 +126,7 @@ Admin အတွက် Render → Environment တွင် ယာယီထည့�
 | ---------------- | ------------------------------------------------------- |
 | `ADMIN_EMAIL`    | မိမိ၏ production admin email                              |
 | `ADMIN_NAME`     | Admin display name                                      |
-| `ADMIN_PASSWORD` | Password manager တွင် သိမ်းထားသော 12–128 character password |
+| `ADMIN_PASSWORD` | Password manager တွင် သိမ်းထားသော 15+ character password (maximum 72 UTF-8 bytes) |
 
 Environment ကို Save/deploy လုပ်ပြီး အသစ်ဖွင့်သော Shell မှ run ပါ:
 

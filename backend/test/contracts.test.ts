@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import content from '../../shared/content/wordpress.json' with { type: 'json' };
 import { postInput, contactInput } from '../../shared/contracts/content.js';
+import { passwordInput, resetPasswordInput, loginInput } from '../../shared/contracts/auth.js';
 import {
   navigation,
   navigationItems,
@@ -15,6 +16,25 @@ import {
   sectionAliases,
   scrollToSection,
 } from '../../frontend/src/lib/sections.js';
+
+test('auth contracts normalize email, preserve passwords and enforce matching, byte-safe new passwords', () => {
+  const password = '  a unique passphrase  ';
+  assert.deepEqual(loginInput.parse({ email: ' EDITOR@EXAMPLE.TEST ', password }), {
+    email: 'editor@example.test',
+    password,
+  });
+  assert.equal(passwordInput.parse(password), password);
+  for (const invalid of ['short', 'x'.repeat(14), 'x'.repeat(73), '密'.repeat(25), '😀'.repeat(8)])
+    assert.equal(passwordInput.safeParse(invalid).success, false);
+  assert.equal(passwordInput.safeParse('密'.repeat(24)).success, true);
+  const valid = { token: 'a'.repeat(64), password, confirmPassword: password };
+  assert.equal(resetPasswordInput.safeParse(valid).success, true);
+  assert.equal(
+    resetPasswordInput.safeParse({ ...valid, confirmPassword: 'different' }).success,
+    false,
+  );
+  assert.equal(resetPasswordInput.safeParse({ ...valid, token: 'invalid' }).success, false);
+});
 
 test('the shared contact contract trims input and rejects invalid or oversized messages', () => {
   const contact = {

@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { Preferences } from './theme/Preferences';
 import App from './App';
+import { AuthProvider } from './auth/AuthProvider';
 import { MotionEffects } from './components/MotionEffects';
 import '@fontsource-variable/manrope';
 import '@fontsource/noto-sans-myanmar/myanmar-400.css';
@@ -22,7 +23,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <Preferences>
         <MotionEffects />
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </Preferences>
     </BrowserRouter>
   </React.StrictMode>,

@@ -1,5 +1,32 @@
 # Project history
 
+## 29 November 2026 — Production release authorized
+
+- The owner approved deployment of the accepted account dropdown, SMTP-backed password recovery and admin sign-in scroll correction, and asked whether the result is ready to show a software-engineer reviewer. The five-control admin security roadmap remains planned follow-up work.
+- Release scope is the existing feat/account-recovery application/schema/docs work. Preserve the owner's unrelated backend/.env.example change; do not export local environments, administrator credentials or local database data. Use the current GitHub PR/Verify workflow and existing Vercel/Render deployments; retain the additive PasswordReset migration for rollback compatibility.
+- Deployment evidence and remaining SMTP/device verification are to be recorded with the release result. This authorization entry alone is not proof that production deployment has completed.
+
+## 29 November 2026 — Recorded future administrator security requirements
+
+- The owner requested a written plan for three admins: TOTP 2FA, closed public registration/internal provisioning, database role/active authorization, five failed passwords followed by a 15-minute account lockout, bcrypt/Argon2id password hashing and security/action audit logs.
+- Added ADMIN_SECURITY_ROADMAP.md as the single requirements source with current-code status, shared-guard/session integration, bcrypt reuse, 2FA-safe password recovery and acceptance checks. Distinguished today's 10-attempt/IP limit from the planned per-account lockout and existing opaque sessions from JWTs; no guarantee of production security is claimed merely from a feature list.
+- Linked the plan from remaining work, continuation and README so later sessions find it. This batch edits documentation only; previous account-recovery/scroll work and the owner's environment-example edit are preserved. Validation is local Markdown links, relevant anchors and whitespace/diff review; application checks are not rerun or claimed for these prose-only edits.
+
+## 29 November 2026 — Administrator sign-in scroll position
+
+- The owner reported desktop sign-in arriving at Overview without returning to the document top; mobile appeared to start at the top. Overview is the intended post-login destination.
+- AdminLayout's previous scroll effect depended only on the pathname, so replacing the login form with the dashboard at the same `/admin` URL did not trigger a reset. The owning effect now also responds to session readiness and user ID, runs before paint, and temporarily disables smooth scrolling for an immediate top reset. Background account/data refreshes do not reset the viewport. Public section navigation is unchanged.
+- Validation: frontend typecheck and modern/legacy production build passed, as did `git diff --check`. Browser availability was checked again; the browser access host remains unavailable, so desktop/mobile visual confirmation is pending. The existing Vite preview picks up the source change. No backend, database or production deployment change is part of this correction.
+
+## 29 November 2026 — Account menu and administrator password recovery
+
+- Replaced the inert admin avatar with the shared accessible account dropdown: identity, Admin panel, View website and Sign out. Guests see Sign in; browser session state is shared across public/admin headers and mobile drawers, with cross-tab refresh. Existing Light/Warm/Dark, all three languages and original brand assets are retained. Mobile admin keeps account access visible and moves language/appearance to its existing drawer.
+- Extracted reusable PasswordField/AuthPage components and added Forgot password and Reset password pages. Shared auth validation owns normalized email and new-password policy (15 Unicode characters minimum, bcrypt-safe 72 UTF-8 byte maximum), also used by setup CLIs. Existing passwords continue to authenticate.
+- Added an additive PasswordReset migration, hashed 15-minute single-use tokens, trusted-origin fragment links, consistent account-agnostic responses, IP throttles and persisted per-account cooldown. User-row locking serializes login/reset operations; reset consumption, password change and all-session revocation commit together. SMTP and mail transport are reused, without sending passwords in email. Recovery explains unavailable SMTP instead of claiming delivery.
+- Prepared on `feat/account-recovery` from the current checkout. Preserved the owner's unrelated `backend/.env.example` edit. No production database, cloud setting, credential or deployment has been changed; the owner-review PR workflow remains in force. Operational notes and the API-process email job reliability boundary are recorded in ARCHITECTURE/DEPLOYMENT.
+- Validation: root typecheck passed; all 20 root tests passed; both real PostgreSQL integration workflows passed against a newly created disposable loopback-only database after both migrations and two seeds. Recovery tests cover replay, expiry, confirmation/password validation, concurrent consumption, all-session revocation, cooldown persistence, failed delivery invalidation and canonical link construction. Final modern/legacy frontend and backend production builds passed, as did `git diff --check`. Browser QA was attempted but the browser access host is unavailable; desktop/mobile/physical Safari and real SMTP delivery are not claimed.
+- Local preview closeout: applied the additive migration only to the validated loopback development database on port 15432 and restarted this checkout's API through the existing launcher. The existing frontend at `http://127.0.0.1:5189` was reused. Its proxy returns ready (200), recovery configuration (200, disabled because local SMTP is absent), and unauthorized (401) for anonymous account/admin data. Both recovery SPA routes return 200. Existing account passwords/content were not changed. No production rollout or PR submission has occurred.
+
 ## 28 November 2026 — Delivery handoff and next-release PR preparation
 
 - The owner accepted the current result and requested a wrap-up, Markdown record of remaining work, and prepared GitHub PR text to edit before the next production release.

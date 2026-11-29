@@ -101,9 +101,9 @@ export async function readProductionInputs(prompts, schema, write = console.log)
   write('Production Neon URL received.');
   const password = await field(
     'ADMIN_PASSWORD',
-    '[4/5] Choose admin password (12-128 characters; hidden): ',
+    '[4/5] Choose admin password (15+ characters, at most 72 UTF-8 bytes; hidden): ',
     true,
-    'Password must contain 12-128 characters.',
+    'Password must contain 15+ characters and fit within 72 UTF-8 bytes.',
   );
   while ((await prompts.ask('[5/5] Repeat password (hidden): ', true)) !== password) {
     write('Passwords did not match. Repeat the password chosen in step 4.');
@@ -153,7 +153,7 @@ export async function main() {
     throw new Error('This production admin already exists. Its password was not changed.');
   if (result.code !== 0)
     throw new Error(
-      'Account creation failed. Check the Neon URL, email and 12-128 character password.',
+      'Account creation failed. Check the Neon URL, email and password (15+ characters, at most 72 UTF-8 bytes).',
     );
   console.log('Administrator created. Sign in using the email and password you just entered.');
   const seed = await runCli('prisma/seed.ts', env);

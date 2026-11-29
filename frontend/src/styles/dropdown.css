@@ -21,6 +21,67 @@
 .dropdown-paper.theme-menu {
   width: 200px;
 }
+.account-trigger.MuiButton-root {
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 5px 6px;
+  gap: 3px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--ink);
+}
+.account-trigger.MuiButton-root:hover,
+.account-trigger.MuiButton-root[aria-expanded='true'] {
+  border-color: var(--line);
+  background: var(--soft);
+}
+.account-avatar.MuiAvatar-root {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--action);
+  color: var(--on-action);
+  font-size: var(--text-label);
+  font-weight: 700;
+}
+.account-chevron {
+  opacity: 0.65;
+}
+.dropdown-paper.account-menu {
+  width: 290px;
+}
+.account-summary.MuiListSubheader-root {
+  padding: 13px 12px 15px;
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.account-summary > span,
+.account-summary > strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.account-summary > strong {
+  margin: 6px 0 2px;
+  font-size: var(--text-body);
+}
+.account-eyebrow,
+.account-email {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+.account-menu .MuiListItemIcon-root {
+  min-width: 33px;
+  color: var(--accent-ink);
+}
+.account-menu .MuiDivider-root {
+  margin: 4px 7px;
+  border-color: var(--line);
+}
+.account-feedback {
+  padding: 8px;
+  list-style: none;
+}
 .theme-option-icon {
   display: inline-flex;
   align-items: center;

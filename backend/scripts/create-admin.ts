@@ -5,7 +5,7 @@ import { adminSetupSchema } from './admin-input.js';
 const input = adminSetupSchema.safeParse(process.env);
 if (!input.success) {
   console.error(
-    'Set ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters) in backend/.env, then run again.',
+    'Set ADMIN_EMAIL and ADMIN_PASSWORD (15+ characters, at most 72 UTF-8 bytes) in backend/.env, then run again.',
   );
   process.exit(1);
 }

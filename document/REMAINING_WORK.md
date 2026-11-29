@@ -1,15 +1,20 @@
 # လွှဲပြောင်းမှတ်တမ်းနှင့် နောက်လုပ်ရန်
 
-နောက်ဆုံးပြင်ဆင်ရက် — 28 November 2026
+နောက်ဆုံးပြင်ဆင်ရက် — 29 November 2026
 
 ## လက်ရှိအခြေအနေ
 
 - Website: https://thutanyana-org.vercel.app/
 - Admin: https://thutanyana-org.vercel.app/admin
+- Pending local feature, 29 November 2026: `feat/account-recovery` implements the account dropdown and SMTP-based Forgot password / Reset password. Automated checks pass; production release, actual inbox delivery and browser/device QA remain pending. See [release and recovery instructions](DEPLOYMENT.md#administrator-password-recovery) and [local preview](LOCAL_PREVIEW.md). This feature is not on the live URL above yet.
 - Vercel frontend၊ Render API နှင့် Neon database ချိတ်ဆက်ပြီးဖြစ်သည်။ `/api/ready` မှ HTTP 200 ရရှိခဲ့ပြီး ပိုင်ရှင်က production admin ဖန်တီးခြင်းနှင့် ဝင်ရောက်နိုင်ခြင်းကို အတည်ပြုပြီးဖြစ်သည်။ Password ကို ပိုင်ရှင်ကိုယ်တိုင် သတ်မှတ်ထားသည်။ Repository တွင် production password မသိမ်းထားပါ။
 - လက်ရှိ application baseline သည် `7390801` ဖြစ်သည်။ ထို batch အတွက် root tests 18 ခု၊ frontend typecheck နှင့် modern/legacy build အောင်မြင်ခဲ့ပြီး GitHub CI နှင့် Vercel deployment အောင်မြင်ခဲ့သည်။ ဤစာရင်းသည် ပြီးခဲ့သည့် batch ၏ စစ်ဆေးချက်ဖြစ်သည်။
 - Light / Warm / black Dark၊ မပြောင်းလဲသော logo အရောင်၊ transparent logo symbol နှင့် သီးခြား company name/descriptor ကို main/Admin တွင် တူညီစွာ အသုံးပြုထားသည်။
 - `thutanyana.org` custom domain သို့ DNS ပြောင်းခြင်း မလုပ်ရသေးပါ။ Production deployment ရှိပြီးဖြစ်ခြင်းနှင့် မူရင်း domain လွှဲပြောင်းခြင်းသည် သီးခြားအဆင့်များဖြစ်သည်။
+
+## နောက် Admin security batch
+
+- [ ] Admin ၃ ယောက်အတွက် ပိုင်ရှင်သတ်မှတ်ထားသော [Admin security roadmap](ADMIN_SECURITY_ROADMAP.md) ကို အကောင်အထည်ဖော်ရန် — TOTP 2FA၊ public registration ပိတ်ထားမှု၊ database role/active check၊ password မှားမှု ၅ ကြိမ်အတွက် ၁၅ မိနစ် lockout နှင့် audit log။ အသေးစိတ်သတ်မှတ်ချက်နှင့် acceptance checklist ကို ထိုဖိုင်တစ်ခုတည်းတွင် ထိန်းသိမ်းမည်။ ယခု မှတ်တမ်းတင်ထားခြင်းသာဖြစ်ပြီး feature များ ထည့်ပြီးပြီဟု မသတ်မှတ်ရ။
 
 ## Custom domain မပြောင်းမီ လုပ်ရန်
 
