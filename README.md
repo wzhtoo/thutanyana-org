@@ -4,6 +4,8 @@ React + TypeScript + MUI website and an Express + Prisma API for Thuta Nyana Res
 
 Frontend ကို Vercel၊ backend ကို Render၊ PostgreSQL database ကို Neon အတွက် ပြင်ဆင်ထားပါသည်။ Logo အခြေခံ #F27534 gradient theme၊ EN/မြန်မာ/中文 interface၊ resources publishing၊ contact inbox၊ email replies နှင့် notifications ပါဝင်ပါသည်။
 
+Latest application release: [PR #2](https://github.com/wzhtoo/thutanyana-org/pull/2), deployed 29 November 2026. See the [production verification record](document/PROJECT_HISTORY.md#29-november-2026--account-recovery-application-deployed-to-production) for the account menu, password recovery and scroll correction. Email recovery still needs production SMTP; the three-admin security roadmap remains planned work.
+
 ## Run locally
 
 Use Node.js 22.12+ (or Node 24) and PostgreSQL 16+. Run commands from the repository root. In Windows PowerShell use `npm.cmd` when execution policy blocks `npm`.

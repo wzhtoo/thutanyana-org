@@ -2,7 +2,7 @@
 
 Owner-approved future security work (29 November 2026): read [ADMIN_SECURITY_ROADMAP.md](ADMIN_SECURITY_ROADMAP.md) before the next admin-security batch. It specifies TOTP for three individually provisioned admins, no public admin registration, database role/active checks, five-failure/15-minute account lockout, bcrypt reuse and audit logging. This is a documented future plan, not implemented functionality. Keep one shared backend authorization guard and follow its acceptance checklist.
 
-Latest local feature (29 November 2026): `feat/account-recovery` adds the shared account dropdown and SMTP-based password recovery. See the latest PROJECT_HISTORY entry and DEPLOYMENT's Administrator password recovery section before continuing. It is not yet released to production. Preserve the unrelated owner edit in `backend/.env.example`. Browser host and real SMTP delivery verification remain outstanding.
+Latest application release (29 November 2026): account dropdown, password recovery and admin sign-in scroll correction are deployed in production as `d9149b9` through [PR #2](https://github.com/wzhtoo/thutanyana-org/pull/2). Read the [verified release result](PROJECT_HISTORY.md#29-november-2026--account-recovery-application-deployed-to-production) and DEPLOYMENT's Administrator password recovery section. Production SMTP is absent, so recovery is unavailable until configured. Preserve the unrelated owner edit in `backend/.env.example`. Browser/device, actual SMTP receipt and authenticated production smoke verification remain outstanding; the future security roadmap is still planned.
 
 နောက် Codex session မှာ ဤ repository ကိုဖွင့်ပြီး အောက်ပါစာသားကို အသုံးပြုနိုင်ပါသည်။
 

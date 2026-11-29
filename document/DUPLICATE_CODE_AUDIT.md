@@ -1,5 +1,11 @@
 # Duplicate code audit
 
+## 29 November 2026 — Verified production release closeout
+
+Reuse the merged application PR and the existing PROJECT_HISTORY deployment record as evidence. Update stale pending-local-release notices in README, deployment, continuation, remaining work and local-preview documents; link to the release result instead of duplicating implementation details. This closeout changes documentation only and preserves the owner's backend/.env.example edit. The future admin-security roadmap remains unimplemented. Validate local Markdown links/anchors and diff whitespace; no application code or schema changes are needed.
+
+Result: release evidence is recorded once in PROJECT_HISTORY and linked from current-status/continuation documents. All 31 local Markdown links/referenced anchors and whitespace checks pass. No application tests were rerun for these prose-only edits; the application release's successful CI and live verification are linked explicitly.
+
 ## 29 November 2026 — Production release preparation
 
 The owner explicitly authorized deploying the accepted account-menu/password-recovery and scroll changes. Reuse the existing feature branch, GitHub Verify workflow and Vercel/Render Git deployments. The production main branch contains only the already-merged handoff commit beyond this feature's base; retain that history. Inspect/stage the accepted application, migration and documentation changes while excluding the pre-existing backend/.env.example edit. Do not implement the future security roadmap as part of this release. Repeat release checks against an isolated local database and follow the PR/CI/merge workflow; verify production health, anonymous authorization and served frontend assets after deployment.
